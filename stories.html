@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>霜炎传说2 · stories</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23257de0'/><path d='M9 8h14M9 14h14M9 20h9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>">
+<style>
+:root{
+  color-scheme:light;
+  --plane:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#666666; --line:#e7e7e7; --axis:#c2c2c2; --accent:#257de0; --wash:rgba(37,125,224,.10); --ring:rgba(11,11,11,.10); --lift:rgba(11,11,11,.035); --warn:#fbb315;
+  --s-script:#8db8ea; --s-read:#6a9ee0; --s-built:#4682cf; --s-tested:#2b66b0; --s-game:#154784;
+  --t-script:#101820; --t-read:#101820; --t-built:#ffffff; --t-tested:#ffffff; --t-game:#ffffff;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --plane:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --line:#303030; --axis:#474747; --accent:#338ced; --wash:rgba(51,140,237,.14); --ring:rgba(255,255,255,.10); --lift:rgba(255,255,255,.05); --warn:#fbb315;
+  --s-script:#2c5a94; --s-read:#3b74bd; --s-built:#5290dc; --s-tested:#7db0ee; --s-game:#b3d3f8;
+  --t-script:#ffffff; --t-read:#ffffff; --t-built:#0b1118; --t-tested:#0b1118; --t-game:#0b1118;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--plane);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.15;font-weight:650}
+h2{font-size:20px;line-height:1.35;font-weight:650;text-wrap:balance}
+h3{font-size:15px;line-height:1.35;font-weight:650}
+a{color:var(--accent)}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+main,body>header{max-width:1320px;margin:0 auto;padding:20px}
+body>header{padding-bottom:0;display:grid;gap:8px}
+main{display:grid;gap:20px;padding-bottom:56px}
+.card{background:var(--surface);box-shadow:0 0 0 1px var(--ring);border-radius:14px;padding:20px;min-width:0}
+.note{color:var(--ink2);font-size:14px}
+.pages{display:flex;gap:4px;overflow-x:auto;margin:-6px 0 2px}
+.pages a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15px}
+.pages a:hover{background:var(--lift)}
+.pages a[aria-current]{background:var(--wash);font-weight:650}
+.lead{max-width:105ch}
+.indark{display:none}
+@media (prefers-color-scheme:dark){.indark{display:inline}.inlight{display:none}}
+.narrow{display:none}
+@media (max-width:1000px){.narrow{display:inline}.wide{display:none}}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tiles b{display:block;font-size:30px;line-height:1.2;font-weight:650;margin:2px 0 6px}
+.tiles p + p{margin-top:4px}
+
+/* the states: one hue from light to dark, and always the word beside it */
+.key{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.key button{display:inline-flex;gap:8px;align-items:center;background:none;border:1px solid var(--line);border-radius:99px;padding:6px 13px 6px 9px;font-size:14px;cursor:pointer;min-height:36px}
+.key button:hover{background:var(--lift)}
+.key button[aria-pressed=true]{border-color:var(--accent);background:var(--wash)}
+.sw{width:16px;height:16px;border-radius:4px;flex:none;border:2px solid var(--axis);background:var(--surface)}
+.s-idea.sw{border-style:dashed}
+.s-script.sw,.s-script.it{background:var(--s-script);border-color:var(--s-script)} .s-read.sw,.s-read.it{background:var(--s-read);border-color:var(--s-read)}
+.s-built.sw,.s-built.it{background:var(--s-built);border-color:var(--s-built)} .s-tested.sw,.s-tested.it{background:var(--s-tested);border-color:var(--s-tested)} .s-game.sw,.s-game.it{background:var(--s-game);border-color:var(--s-game)}
+.s-script.it{color:var(--t-script)} .s-read.it{color:var(--t-read)} .s-built.it{color:var(--t-built)} .s-tested.it{color:var(--t-tested)} .s-game.it{color:var(--t-game)}
+
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:14px}
+.bar select{border:1px solid var(--axis);border-radius:9px;background:var(--surface);padding:7px 10px;min-height:38px;max-width:100%}
+.bar label{font-size:14px;color:var(--ink2);display:inline-flex;gap:8px;align-items:center}
+.plain{background:none;border:0;color:var(--accent);cursor:pointer;padding:8px 4px;font-size:14px}
+
+/* the map */
+.map{position:relative;margin-top:18px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 14px}
+.act{display:grid;grid-template-rows:subgrid;grid-row:span 5;align-content:start;min-width:0}
+.act>header{padding:0 0 8px;display:block;border-bottom:2px solid var(--axis);margin-bottom:12px}
+.act>header span{display:block;font-size:13px;color:var(--ink2)}
+.row{display:grid;gap:7px;align-content:start;padding-bottom:18px;position:relative;z-index:1}
+.row>h4{margin:0;font-size:12.5px;font-weight:500;color:var(--ink2);min-height:19px}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 8px;text-align:left;border:2px solid var(--axis);border-radius:9px;background:var(--surface);padding:6px 9px;font-size:13.5px;line-height:1.3;cursor:pointer;width:100%;align-content:start;transition:opacity .15s}
+.it b{font-weight:650;font-variant-numeric:tabular-nums}
+.it .m{grid-column:2;font-size:12px;opacity:.88}
+.it.s-idea{border-style:dashed}
+.it:hover{filter:brightness(1.07)}
+.it.off{opacity:.16}
+.it.on{outline:3px solid var(--warn);outline-offset:1px}
+.it.tied{outline:2px solid var(--ink);outline-offset:1px}
+.it .late{grid-column:2;font-size:12px;font-weight:600}
+svg.ties{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+svg.ties path{fill:none;stroke:var(--ink);stroke-width:1.6}
+svg.ties path.soft{stroke-dasharray:5 4}
+svg.ties .halo{stroke:var(--surface);stroke-width:4.5}
+
+ol.tale{margin:12px 0 0;padding-left:28px;display:grid;gap:7px;max-width:85ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.rank{list-style:none;margin:12px 0 0;padding:0}
+.rank li{border-top:1px solid var(--line);padding:10px 0}
+.rank button{background:none;border:0;padding:0;text-align:left;cursor:pointer;font-weight:600}
+.rank button:hover{text-decoration:underline}
+.scroll{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--ink2);white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.lands{display:grid;gap:2px;margin-top:12px}
+.land{display:grid;grid-template-columns:170px minmax(0,1fr) 210px;gap:14px;align-items:center;background:none;border:0;border-radius:8px;text-align:left;padding:7px 8px;cursor:pointer;width:100%}
+.land:hover,.land[aria-expanded=true]{background:var(--lift)}
+.land .g{display:flex;gap:2px;height:14px}
+.land .g i{display:block;border-radius:3px;min-width:2px}
+.land .g .a{background:var(--s-game)} .land .g .x{background:repeating-linear-gradient(135deg,var(--warn) 0 4px,var(--surface) 4px 7px);box-shadow:inset 0 0 0 1px var(--warn)} .land .g .w{background:var(--s-script)}
+.land .t{font-size:13.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.keys{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px}
+.keys span{display:inline-flex;gap:7px;align-items:center}
+.keys i{width:16px;height:12px;border-radius:3px}
+.tales{padding:6px 8px 18px;display:grid;gap:10px}
+.tales .find{display:flex;flex-wrap:wrap;gap:10px}
+.tales input,.tales select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--axis);border-radius:9px;padding:7px 10px;min-height:38px;min-width:0}
+.tales input{flex:1 1 200px}
+.tale1{border-top:1px solid var(--line);padding-top:8px;font-size:14.5px}
+.tale1 ol{margin:4px 0 0;padding-left:22px}
+.tale1 li{padding:1px 0}
+.tag{font-size:12.5px;color:var(--ink2)}
+.tag.x{color:var(--ink);background:color-mix(in srgb,var(--warn) 30%,transparent);border-radius:5px;padding:0 6px}
+
+.wish{list-style:none;margin:12px 0 0;padding:0}
+.wish li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;border-top:1px solid var(--line);padding:10px 0}
+.wish .w{font-weight:600;font-size:14.5px;display:flex;gap:8px;align-items:center;align-self:start}
+.wish svg{width:17px;height:17px;flex:none}
+
+dialog{border:0;padding:0;background:var(--surface);color:var(--ink);box-shadow:0 18px 60px rgba(0,0,0,.35),0 0 0 1px var(--ring);border-radius:16px;width:min(720px,calc(100vw - 32px));max-height:min(88vh,900px);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(0,0,0,.42)}
+.sheet{padding:22px 24px 28px;display:grid;gap:14px}
+.sheet .shut{position:sticky;top:10px;justify-self:end;margin:-8px -10px -40px 0;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:20px;line-height:1;z-index:2}
+.sheet h2{font-size:24px;padding-right:46px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0;font-size:15px}
+.facts dt{color:var(--ink2)} .facts dd{margin:0}
+.facts dd button,.list button{background:none;border:0;color:var(--accent);padding:0;cursor:pointer;text-align:left}
+.sheet ul{margin:4px 0 0;padding-left:20px;display:grid;gap:5px;font-size:15px}
+.warn{border-left:4px solid var(--warn);padding:2px 0 2px 12px;font-size:15px}
+.marks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.marks div{font-size:13px;color:var(--ink2)} .marks b{display:block;font-size:20px;color:var(--ink);font-weight:650}
+.marks i{display:block;height:5px;border-radius:3px;background:var(--line);margin-top:3px;overflow:hidden} .marks i::after{content:"";display:block;height:100%;width:calc(var(--v)*10%);background:var(--accent);border-radius:3px}
+
+@media (max-width:1000px){
+  .map{display:block} .act{display:block;margin-bottom:8px} .act .row:has(>h4:only-child){display:none}
+  .row{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))} .row>h4{grid-column:1/-1}
+  svg.ties{display:none}
+}
+@media (max-width:760px){
+  main,body>header{padding-left:14px;padding-right:14px} .card{padding:16px 14px}
+  .tiles,.two{grid-template-columns:minmax(0,1fr)} .tiles{gap:12px} main{gap:14px}
+  .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .it{min-height:46px}
+  .land{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:9px 4px} .land .g{grid-column:1/-1;grid-row:2} .land .t{text-align:right}
+  .wish li{grid-template-columns:minmax(0,1fr)}
+  dialog{width:100vw;max-width:100vw;max-height:92vh;margin:auto 0 0;border-radius:16px 16px 0 0}
+  .sheet{padding:18px 16px 28px} .marks{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .facts{grid-template-columns:minmax(0,1fr);gap:0} .facts dd{margin-bottom:8px}
+  .hidephone{display:none}
+}
+body.shot .pages,body.shot .plain,body.shot .bar{display:none}
+</style>
+</head>
+<body>
+<header>
+  <nav class="pages" aria-label="Pages"><a href="./">Progress</a><a href="stories.html" aria-current="page">Stories</a><a href="places.html">Places</a><a href="models.html">3D models</a><a href="factories.html">Factories</a><a href="puzzles.html">Puzzles</a></nav><script>/* own entry in sight on a phone */{const n=document.querySelector('nav[aria-label="Pages"]'),a=n.querySelector('[aria-current]');for(const e of n.querySelectorAll('a'))e.style.whiteSpace='nowrap',e.style.flex='none';for(let b=a.parentNode;b&&b!==document.body;b=b.parentNode)if(b.scrollWidth>b.clientWidth+1){const r=a.getBoundingClientRect(),q=b.getBoundingClientRect();b.scrollLeft+=r.left+r.width/2-q.left-q.width/2;break}}</script>
+  <h1>Stories of 霜炎传说2</h1>
+  <p class="note" id="made">Loading …</p>
+</header>
+<main id="all" hidden>
+  <section class="tiles" id="tiles" aria-label="In one look"></section>
+
+  <section class="card" id="mapcard">
+    <h2>How the stories hang together</h2>
+    <p class="note lead"><span class="wide">Time runs from left to right, one column for each act.</span><span class="narrow">Time runs from top to bottom, act by act.</span> A side mission stands under the act in which it opens. <span class="inlight">The darker</span><span class="indark">The brighter</span> the blue, the nearer it is to your hands. <span class="wide">A line means: this one must be played first.</span> Press a story to read about it.</p>
+    <ul class="key" id="key"></ul>
+    <div class="bar">
+      <label>Region <select id="region"><option value="">all regions</option></select></label>
+      <label>Kind of play <select id="kind"><option value="">all kinds</option></select></label>
+      <button class="plain" id="clear" hidden>Show all again</button>
+      <span class="note" id="found" role="status"></span>
+    </div>
+    <div class="map" id="map"></div>
+  </section>
+
+  <section class="card">
+    <h2>The long main story in fifteen sentences</h2>
+    <ol class="tale" id="tale"></ol>
+  </section>
+
+  <section class="card">
+    <h2>Counted</h2>
+    <div class="scroll"><table id="table"></table></div>
+    <p class="note" style="margin-top:10px">Hours are estimates: talk and film are measured from the text, the time for playing is guessed. Nobody has yet played any of it with a watch in hand.</p>
+  </section>
+
+  <section class="two">
+    <div class="card"><h2>The five best</h2><ol class="rank" id="best"></ol></div>
+    <div class="card"><h2>The five weakest</h2><ol class="rank" id="weakest"></ol></div>
+  </section>
+
+  <section class="card">
+    <h2>The short side quests, region by region</h2>
+    <p class="note lead" id="qnote"></p>
+    <div class="keys"><span><i style="background:var(--s-game)"></i>in the game, can be finished</span><span><i style="background:repeating-linear-gradient(135deg,var(--warn) 0 4px,var(--surface) 4px 7px);box-shadow:inset 0 0 0 1px var(--warn)"></i><span id="kx">in the game, but stuck</span></span><span><i style="background:var(--s-script)"></i>written, waits for its region</span></div>
+    <div class="lands" id="lands"></div>
+  </section>
+
+  <section class="card">
+    <h2>What the author asked for, and how far it is</h2>
+    <ul class="wish" id="wishes"></ul>
+  </section>
+
+  <section class="card">
+    <h2>What comes next</h2>
+    <ol class="tale" id="next"></ol>
+  </section>
+</main>
+<dialog id="box" aria-labelledby="boxname"><div class="sheet" id="sheet"></div></dialog>
+<script>
+const $ = (q, e = document) => e.querySelector(q), esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const hours = m => m >= 90 ? (m / 60).toFixed(1).replace('.0', '') + ' h' : m + ' min';
+document.querySelectorAll('.pages a[hidden]').forEach(a => fetch(a.href, {method: 'HEAD'}).then(r => { if (r.ok) a.hidden = false; }).catch(() => {}));
+if (location.search.includes('shot')) document.body.classList.add('shot');
+let D, by = {}, state = '', word = {}, land = {}, open = null;
+const phone = () => matchMedia('(max-width:1000px)').matches;
+
+function item(i) {
+  const time = i.min ? '~' + hours(i.min) : '', side = i.group === 'side' || i.group === 'letters' || i.id > 's38' && i.id !== 'city';
+  const b = document.createElement('button'); b.className = 'it s-' + i.state; b.dataset.id = i.id; b.type = 'button';
+  b.setAttribute('aria-label', `${i.n} ${i.en}, ${word[i.state]}`);
+  b.innerHTML = `<b>${esc(i.n)}</b><span>${esc(i.en)}</span>` + (time || i.ship ? `<span class="m">${[time, i.ship ? 'by ship' : ''].filter(Boolean).join(' · ')}</span>` : '') + (i.late ? `<span class="late">${i.late < -2 ? 'opened late: right in the next version' : i.late < 0 ? 'opens late: mended, not tested' : i.late > 1 ? '⚠ opens only after the end' : '⚠ opens too late'}</span>` : '');
+  b.title = i.en + ' · ' + i.zh + ' · ' + word[i.state]; b.onclick = () => show(i.id); return b;
+}
+function map() {
+  const acts = [...new Set(D.items.filter(i => i.group === 'long').map(i => i.act))], actOf = {};
+  D.items.filter(i => i.group === 'long').forEach(i => actOf[+i.n.slice(0, 2)] = acts.indexOf(i.act));
+  const col = i => i.group === 'orig' ? actOf[{1: 1, 2: 2, 3: 5, 4: 12, 5: 14, 6: 16, 7: 24}[i.order]] : i.order > 27 ? 5 : actOf[Math.floor(i.order)];
+  const rows = [['The original story, 2004', i => i.group === 'orig'], ['The long main story', i => i.group === 'long'], ['Long side missions that open here', i => i.group === 'side'], ['Planned', i => i.group === 'letters' || i.group === 'capital']];
+  acts.forEach((a, n) => {
+    const all = D.items.filter(i => col(i) === n), one = all.find(i => i.group === 'long'), min = all.filter(i => i.group === 'long').reduce((s, i) => s + i.min, 0);
+    const e = document.createElement('section'); e.className = 'act'; const [head, name] = a.split(': ');
+    e.innerHTML = `<header><span>${esc(head)} · ${esc(one.act_zh.split(' ').pop())} · ~${hours(min)}</span><h3>${esc(name)}</h3></header>`;
+    for (const [title, want] of rows) {
+      const r = document.createElement('div'); r.className = 'row'; r.innerHTML = `<h4>${all.some(want) ? title + (title === 'Planned' && n === 5 ? ', no place in time yet' : '') : ''}</h4>`;
+      all.filter(want).sort((x, y) => x.order - y.order || (x.id < y.id ? -1 : 1)).forEach(i => r.append(item(i))); e.append(r);
+    }
+    $('#map').append(e);
+  });
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'ties'); s.setAttribute('aria-hidden', 'true'); $('#map').append(s); lines();
+}
+const chip = id => document.querySelector(`.it[data-id="${id}"]`);
+function lines() {
+  const s = $('svg.ties'); if (!s || phone()) return; const o = $('#map').getBoundingClientRect(); let h = '';
+  const at = id => { const e = chip(id), r = e.getBoundingClientRect(); return {l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top, y: (r.top + r.bottom) / 2 - o.top, x: (r.left + r.right) / 2 - o.left}; };
+  const draw = (a, b, soft) => {
+    const A = at(a), B = at(b); let d;
+    if (Math.abs(A.x - B.x) < 20) { const right = A.r + 7; d = B.t - A.b < 14 ? `M${A.x} ${A.b}V${B.t}` : `M${A.r} ${A.y}C${right + 6} ${A.y} ${right + 6} ${B.y} ${B.r} ${B.y}`; }
+    else {                                                    // down the gap between the columns, then across where it is free
+      const back = B.l < A.r, x = back ? A.l - 5 : A.r + (B.l - A.r > 40 ? 5 : (B.l - A.r) / 2), from = back ? A.l : A.r, to = back ? B.r : B.l, q = Math.min(5, Math.abs(x - from)), v = B.y > A.y ? 1 : -1, u = back ? -1 : 1;
+      d = Math.abs(A.y - B.y) < 12 ? `M${from} ${A.y}L${to} ${B.y}` : `M${from} ${A.y}H${x - u * q}Q${x} ${A.y} ${x} ${A.y + v * q}V${B.y - v * q}Q${x} ${B.y} ${x + u * q} ${B.y}H${to}`; B.end = to;
+    }
+    const down = B.end === undefined && d.includes('V'), cx = B.end ?? (down ? B.x : B.r), cy = down ? B.t : B.y;
+    h += `<path class="halo" d="${d}"/><path class="${soft ? 'soft' : ''}" d="${d}"/><circle cx="${cx}" cy="${cy}" r="3.5" fill="var(--ink)"/>`;
+  };
+  D.items.forEach(i => (i.needs || []).forEach(n => chip(n) && draw(n, i.id)));
+  if (open) { const i = by[open]; (i.leans || []).forEach(n => draw(n, i.id, 1)); D.items.filter(x => (x.leans || []).includes(open)).forEach(x => draw(open, x.id, 1)); }
+  s.innerHTML = h;
+}
+function filter() {
+  const r = $('#region').value, k = $('#kind').value; let n = 0;
+  D.items.forEach(i => { const ok = (!state || i.state === state) && (!r || (i.region || []).includes(r)) && (!k || (i.kinds || []).includes(k)); chip(i.id).classList.toggle('off', !ok); n += ok; });
+  $('#clear').hidden = !(state || r || k); $('#found').textContent = state || r || k ? n + (n === 1 ? ' story' : ' stories') : '';
+  document.querySelectorAll('#key button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === state));
+}
+const ref = id => by[id] ? `<button data-go="${id}">${by[id].group === 'long' ? 'Chapter ' : ''}${esc(by[id].n)} ${esc(by[id].en)}</button>` : '';
+const list = (name, a) => a && a.length ? `<div><h3>${name}</h3><ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
+function show(id) {
+  const i = by[id]; if (!i) return; open = id; const opens = D.items.filter(x => (x.needs || []).includes(id)).map(x => x.id), changes = D.items.filter(x => (x.leans || []).includes(id)).map(x => x.id);
+  const f = [], st = D.states.find(s => s[0] === i.state);
+  f.push(['State', `<span style="display:inline-flex;gap:8px;align-items:center"><span class="sw s-${i.state}"></span><b>${esc(st[1])}</b></span><br><span class="note">${esc(st[2])}</span>`]);
+  if (i.min) f.push(['Length', `about ${hours(i.min)}, ${i.time === 'wish' ? 'wished for in the plan' : 'by estimate'}${i.talk ? `; ${i.talk} min of it talk and film` : ''}`]); else if (i.group === 'orig') f.push(['Length', esc(i.time)]);
+  if (i.steps) f.push(['Tasks', i.steps + (i.climbs ? `, ${i.climbs} with climbing` : '')]);
+  if (i.days > 1 && i.group !== 'long') f.push(['Game days', i.days]);
+  if (i.kinds && i.kinds.length) f.push(['Kinds of play', esc(i.kinds.join(', '))]);
+  if (i.region && i.region.length || i.where) f.push(['Where', esc(i.where || i.region.map(r => land[r] || r).join(', ')) + (i.ship ? ' (needs the ship)' : '')]);
+  if (i.old) f.push(['Your scenes', `${i.old} of your 82 original scenes stand in it, word for word`]);
+  if (i.group === 'side') f.push(['Opens', `from chapter ${i.order} of the long main story`]); else if (i.opens) f.push(['Opens', esc(i.opens)]);
+  if (i.needs && i.needs.length) f.push(['Needs first', i.needs.map(ref).join('<br>')]);
+  if (opens.length) f.push(['Opens the way to', opens.map(ref).join('<br>')]);
+  if (i.leans && i.leans.length) f.push(['Changes if you played', i.leans.map(ref).join('<br>')]);
+  if (changes.length) f.push(['Is remembered in', changes.map(ref).join('<br>')]);
+  if (i.ties && i.ties.length) f.push(['Touches chapters', i.ties.map(n => { const c = D.items.find(x => x.group === 'long' && +x.n === n); return c ? ref(c.id) : n; }).join('<br>')]);
+  if (i.endings && i.endings.length) f.push(['Endings', esc(i.endings.join(' / '))]);
+  if (i.proof) f.push(['Tested', esc(i.proof)]);
+  const m = i.scores, names = {pull: 'makes curious', play: 'play', fresh: 'new', heart: 'heart', tie: 'main story'};
+  $('#sheet').innerHTML = `<button class="shut" aria-label="Close" data-shut>×</button><div><p class="note">${esc({orig: 'Original story, part', long: 'Main story, chapter', side: 'Side mission', letters: 'Planned mission', capital: 'Planned for the capital'}[i.group])} ${esc(i.n)}</p><h2 id="boxname">${esc(i.en)} <span lang="zh">${esc(i.zh)}</span></h2></div>
+    ${i.about ? `<p><b style="font-weight:600">${esc(i.about)}</b></p>` : ''}${i.telling ? `<p>${esc(i.telling)}</p>` : ''}${i.note ? `<p class="warn">${esc(i.note)}</p>` : ''}
+    <dl class="facts">${f.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>
+    ${i.verdict ? `<div><h3>Judged as a strict reader</h3><p style="margin-top:4px">${esc(i.verdict)}</p></div>` : ''}
+    ${m ? `<div class="marks">${Object.keys(names).map(k => `<div><b>${m[k] ?? '–'}</b>${names[k]}<i style="--v:${m[k] || 0}"></i></div>`).join('')}</div>` : ''}
+    ${i.best ? `<div><h3>Best moment</h3><p style="margin-top:4px">${esc(i.best)}</p></div>` : ''}
+    ${list('Weak', i.weak)}${list('Does not hold together', i.breaks)}${list('Too much like', i.alike)}${i.tie ? `<div><h3>Tie to the main story</h3><p style="margin-top:4px">${esc(i.tie)}</p></div>` : ''}${i.parts ? list('Its eight parts', i.parts) : ''}
+    ${i.changed ? '<p class="note">The script has changed since it was judged.</p>' : ''}`;
+  document.querySelectorAll('.it').forEach(e => { const x = by[e.dataset.id]; e.classList.toggle('on', x.id === id); e.classList.toggle('tied', x.id !== id && ((i.needs || []).concat(i.leans || [], opens, changes).includes(x.id))); });
+  const b = $('#box'); if (!b.open) b.showModal(); b.scrollTop = 0; history.replaceState(null, '', '#' + id); lines();
+}
+$('#box').addEventListener('click', e => { if (e.target === $('#box') || e.target.closest('[data-shut]')) $('#box').close(); const g = e.target.closest('[data-go]'); if (g) show(g.dataset.go); });
+$('#box').addEventListener('close', () => { open = null; document.querySelectorAll('.it').forEach(e => e.classList.remove('on', 'tied')); history.replaceState(null, '', location.pathname); lines(); });
+
+const Q = {g: 'in the game', p: 'in the game, tested', x: 'mended, waiting for the game test', w: 'waits for its region'};
+function tales(r, box) {
+  box.innerHTML = `<div class="find"><input type="search" placeholder="Search a title, English or 中文" aria-label="Search a title"><select aria-label="State"><option value="">all states</option><option value="gp">in the game</option><option value="x">mended, waiting for the test</option><option value="w">waiting</option></select></div><p class="note"></p><div class="out"></div>`;
+  const out = $('.out', box), draw = () => {
+    const q = $('input', box).value.trim().toLowerCase(), s = $('select', box).value, hit = r.tales.filter(t => t.some(x => (!q || (x[0] + x[1]).toLowerCase().includes(q)) && (!s || s.includes(x[3]))));
+    $('.note', box).textContent = `${hit.reduce((n, t) => n + t.length, 0)} quests in ${hit.length} small stories` + (hit.length > 60 ? ', the first 60 are shown; search for the others' : '');
+    out.innerHTML = hit.slice(0, 60).map(t => `<div class="tale1"><b style="font-weight:600">${esc(t[0][0] || t[0][1])}</b> <span lang="zh" class="tag">${esc(t[0][1])}</span>${t[0][4] ? `<br><span class="note">${esc(t[0][4])}${t[0][4].length > 168 ? ' …' : ''}</span>` : ''}<ol>${t.map(x => `<li>${esc(x[0] || x[1])} <span class="tag">${esc(x[2])}</span> <span class="tag ${x[3]}">${Q[x[3]]}</span></li>`).join('')}</ol></div>`).join('');
+  };
+  $('input', box).oninput = draw; $('select', box).onchange = draw; draw();
+}
+function lands() {
+  const top = Math.max(...D.regions.map(r => r.all));
+  D.regions.forEach(r => {
+    const ok = r.game - r.blocked, b = document.createElement('button'); b.className = 'land'; b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = `<span>${esc(r.en)}</span><span class="g">${[['a', ok], ['x', r.blocked], ['w', r.waits]].filter(x => x[1]).map(([c, n]) => `<i class="${c}" style="width:${100 * n / top}%"></i>`).join('')}</span><span class="t">${r.game ? `${ok} play, ${r.blocked} ${D.mended_next ? 'mended' : 'stuck'}, ${r.waits} wait` : `${r.all} wait`}</span>`;
+    b.title = `${r.zh}: ${r.all} quests. Most often: ${r.kinds.slice(0, 5).map(k => k[0] + ' ' + k[1]).join(', ')}`;
+    const box = document.createElement('div'); box.className = 'tales'; box.hidden = true;
+    b.onclick = () => { box.hidden = !box.hidden; b.setAttribute('aria-expanded', !box.hidden); if (!box.hidden && !box.firstChild) tales(r, box); }; $('#lands').append(b, box);
+  });
+}
+const MARK = {yes: ['Met', '<circle cx="9" cy="9" r="8" fill="var(--s-game)"/><path d="M5 9.4l2.7 2.6L13 6.6" fill="none" stroke="var(--t-game)" stroke-width="2"/>'], half: ['Partly', '<circle cx="9" cy="9" r="7.4" fill="none" stroke="var(--s-tested)" stroke-width="1.6"/><path d="M9 1.6a7.4 7.4 0 0 1 0 14.8z" fill="var(--s-tested)"/>'], no: ['Not yet', '<circle cx="9" cy="9" r="7.4" fill="none" stroke="var(--axis)" stroke-width="1.6" stroke-dasharray="3 2.4"/>']};
+
+fetch('stories.json' + location.search).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => {
+  D = d; d.items.forEach(i => by[i.id] = i); d.states.forEach(s => word[s[0]] = s[1]); d.regions.forEach(r => land[r.key] = r.en); land.capital = 'The Capital';
+  $('#made').textContent = 'Counted from the project’s own files on ' + new Date(d.made * 1000).toLocaleString('en-GB', {day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'});
+  const S = d.items.filter(i => i.group === 'side'), inG = S.filter(i => i.state === 'game'), w = d.items.filter(i => ['script', 'read'].includes(i.state)), p = d.items.filter(i => ['outline', 'idea'].includes(i.state)), sum = a => a.reduce((n, i) => n + (i.min || 0), 0), Rs = k => d.regions.reduce((n, r) => n + r[k], 0);
+  $('#tiles').innerHTML = `<div class="card"><p class="note">In the game</p><b>1 + ${inG.length}</b><p>your original story and ${inG.length} long side missions</p><p class="note">${Rs('game') - Rs('blocked')} short quests can be finished${Rs('blocked') ? `, ${Rs('blocked')} ${d.mended_next ? 'are mended and wait for the game test' : 'are stuck'}` : ''}</p></div>
+    <div class="card"><p class="note">Written, not yet built</p><b>~${Math.round(sum(w) / 60)} hours</b><p>the long main story and ${w.filter(i => i.group === 'side').length} side missions</p><p class="note">${Rs('waits').toLocaleString('en-GB')} short quests wait for their regions</p></div>
+    <div class="card"><p class="note">Only planned</p><b>${p.length} stories</b><p>the prison, the grey letters, the capital</p><p class="note">people, places and turns; no script yet</p></div>`;
+  $('#key').innerHTML = d.states.slice().reverse().map(s => `<li><button type="button" data-s="${s[0]}" aria-pressed="false" title="${esc(s[2])}"><span class="sw s-${s[0]}"></span>${esc(s[1])} <span class="tag">${d.items.filter(i => i.state === s[0]).length}</span></button></li>`).join('');
+  $('#key').onclick = e => { const b = e.target.closest('button'); if (b) { state = state === b.dataset.s ? '' : b.dataset.s; filter(); } };
+  const has = new Set(d.items.flatMap(i => i.region || [])); $('#region').innerHTML += [...has].map(k => [land[k] || k, k]).sort().map(([n, k]) => `<option value="${k}">${esc(n)}</option>`).join('');
+  const ks = {}; d.items.forEach(i => (i.kinds || []).forEach(k => ks[k] = (ks[k] || 0) + 1)); $('#kind').innerHTML += Object.keys(ks).filter(k => ks[k] > 1).sort().map(k => `<option>${esc(k)}</option>`).join('');
+  $('#region').onchange = $('#kind').onchange = filter; $('#clear').onclick = () => { state = ''; $('#region').value = $('#kind').value = ''; filter(); };
+  map();
+  $('#tale').innerHTML = (d.hand.tale || []).map(t => `<li>${esc(t)}</li>`).join('');
+  $('#next').innerHTML = (d.hand.next || []).map(t => `<li>${esc(t)}</li>`).join('');
+  for (const k of ['best', 'weakest']) $('#' + k).innerHTML = (d.hand[k] || []).map(([id, why]) => `<li><button type="button" data-go="${id}">${by[id].group === 'long' ? 'Chapter' : 'Side mission'} ${esc(by[id].n)}: ${esc(by[id].en)} <span lang="zh">${esc(by[id].zh)}</span></button><p>${esc(why)}</p></li>`).join('');
+  document.querySelectorAll('.rank').forEach(e => e.onclick = v => { const b = v.target.closest('[data-go]'); if (b) show(b.dataset.go); });
+  const shown = d.states.filter(s => d.groups.some(g => g.states[s[0]]) || s[0] !== 'tested' && s[0] !== 'built').reverse();
+  $('#table').innerHTML = `<tr><th>Group</th><th class="n">Stories</th><th class="n">Length</th>${shown.map(s => `<th class="n">${esc(s[1])}</th>`).join('')}</tr>` + d.groups.map(g => `<tr><td>${esc(g.name)}<br><span class="note">${esc(g.about)}</span></td><td class="n">${g.count}</td><td class="n">${g.min ? '~' + Math.round(g.min / 60) + ' h' : 'under 2 h'}</td>${shown.map(s => `<td class="n">${g.states[s[0]] || '–'}</td>`).join('')}</tr>`).join('') + `<tr><td>Short side quests<br><span class="note">in 19 regions and islands</span></td><td class="n">${Rs('all').toLocaleString('en-GB')}</td><td class="n">not counted</td>${shown.map(s => `<td class="n">${s[0] === 'game' ? Rs('game') : s[0] === 'script' ? Rs('waits').toLocaleString('en-GB') : '–'}</td>`).join('')}</tr>`;
+  $('#qnote').textContent = `${Rs('all').toLocaleString('en-GB')} are written, ${Rs('game')} are in the game. The test player did ${Rs('tested')} of these one by one, with the things it needed put into its bag. ${Rs('blocked') ? `In the version in the playable version ${Rs('blocked')} cannot be finished, because a step before them asks for something nobody can get. ${d.mended_next ? 'They are mended in the next version, which waits for the game test.' : ''}` : ''} Press a region to read its quests.`;
+  if (d.mended_next) $('#kx').textContent = 'mended, waiting for the game test'; else Q.x = 'stuck: cannot be finished yet';
+  lands();
+  $('#wishes').innerHTML = d.wishes.map(([n, s, t]) => `<li><span class="w"><svg viewBox="0 0 18 18" aria-hidden="true">${MARK[s][1]}</svg>${MARK[s][0]}</span><div><b style="font-weight:600">${esc(n)}</b><br>${esc(t)}</div></li>`).join('');
+  $('#all').hidden = false; lines(); new ResizeObserver(lines).observe($('#map')); if (document.fonts) document.fonts.ready.then(lines);
+  if (by[location.hash.slice(1)]) show(location.hash.slice(1));
+}).catch(e => { $('#made').textContent = 'The list of stories could not be read (' + e + '). Try again in a minute.'; });
+</script>
+</body>
+</html>

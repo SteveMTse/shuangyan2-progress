@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>霜炎传说2 · puzzles</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23257de0'/><path d='M4 24l8-12 5 7 3-4 8 9z' fill='white'/></svg>">
+<style>
+:root{
+  color-scheme:light;
+  --plane:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#5f5f5f; --line:#e7e7e7; --accent:#257de0; --ring:rgba(11,11,11,.10); --wash:rgba(37,125,224,.10);
+  --game:#2fb457; --test:#f0a020; --build:#b061e6; --plan:#8b9099;
+  --p-bg:#f1efea; --p-rock:#c9c3b8; --p-floor:#e4dfd5; --p-room:#fbfaf7; --p-water:#a9cbe4; --p-wood:#a98258; --p-load:#87807a; --p-dark:#5b5750; --p-man:#191919; --p-ghost:#a39d92; --p-use:#b07800; --p-now:#1f6fd0; --p-fire:#d9620e; --p-ray:#cf9200; --p-mud:#d3c8b4;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --plane:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#a4a4a4; --line:#303030; --accent:#58a4f5; --ring:rgba(255,255,255,.10); --wash:rgba(51,140,237,.14);
+  --p-bg:#22211f; --p-rock:#4b4741; --p-floor:#33302c; --p-room:#1b1a18; --p-water:#27516f; --p-wood:#8a673f; --p-load:#86807a; --p-dark:#0d0c0b; --p-man:#f0ede6; --p-ghost:#77726a; --p-use:#e2ab3c; --p-now:#5aa9ff; --p-fire:#ff8a3a; --p-ray:#e7bd4d; --p-mud:#3a342a;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--plane);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1{font-size:clamp(28px,4.6vw,42px);line-height:1.12;font-weight:650}
+h2{font-size:22px;line-height:1.3;font-weight:650}
+h3{font-size:16px;line-height:1.35;font-weight:650}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.note{color:var(--ink2);font-size:14px}
+main,.nav ul{max-width:1160px;margin:0 auto;padding:0 20px}
+main{padding-top:26px;padding-bottom:64px;display:grid;gap:34px;grid-template-columns:minmax(0,1fr)}
+.nav{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.nav ul{display:flex;gap:4px;overflow-x:auto}
+.nav a{display:flex;align-items:center;min-height:48px;padding:0 12px;color:var(--ink2);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+.nav a[aria-current]{color:var(--ink);font-weight:650;border-color:var(--accent)}
+.nav li:first-child a{margin-left:-12px}
+.lead{max-width:62ch;margin-top:10px}
+.card{background:var(--surface);box-shadow:0 0 0 1px var(--ring);border-radius:14px;padding:20px;min-width:0}
+.rules{display:grid;gap:22px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.rules p{margin-top:5px;font-size:15px}
+.index{display:grid;gap:0 28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));margin-top:16px}
+.index a{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 8px;align-items:baseline;padding:11px 0;min-height:48px;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.index a:hover b{color:var(--accent)}
+.index .num{color:var(--ink2);font-variant-numeric:tabular-nums}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink2);white-space:nowrap}
+.tag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.s-game{--c:var(--game)}.s-test{--c:var(--test)}.s-build{--c:var(--build)}.s-plan{--c:var(--plan)}
+.puz{display:grid;gap:18px;scroll-margin-top:64px}
+.head{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.zh{font-weight:400;color:var(--ink2);margin-left:6px}
+.idea{font-size:19px;line-height:1.4;max-width:60ch}
+.body{display:grid;gap:22px 30px;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}
+@media (max-width:900px){.body{grid-template-columns:minmax(0,1fr)}}
+.plan{background:var(--p-bg);border-radius:12px;overflow-x:auto}
+.plan svg{display:block;width:100%;min-width:620px;height:auto}
+.facts{display:grid;gap:13px;font-size:15px}
+.facts dt{color:var(--ink2);font-size:14px}
+.help{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:14px 28px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:700px){.help{grid-template-columns:minmax(0,1fr)}}
+.help h3 span{color:var(--ink2);font-weight:400}
+.help p{margin-top:4px}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:650}
+details summary::before{content:"";border:5px solid transparent;border-left-color:currentColor;margin-right:-3px}
+details[open] summary::before{transform:rotate(90deg)}
+.how{grid-column:1/-1}
+.how ol{counter-reset:n;display:grid;gap:8px;max-width:78ch}
+.how li{counter-increment:n;display:grid;grid-template-columns:26px minmax(0,1fr)}
+.how li::before{content:counter(n) ".";color:var(--ink2);font-variant-numeric:tabular-nums}
+.how .other{margin-top:12px;max-width:78ch}
+.pics{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.pics img{display:block;width:100%;height:auto;border-radius:10px}
+.pics figcaption{font-size:14px;color:var(--ink2);margin-top:5px}
+/* plans */
+.rock{fill:var(--p-rock)}.chalk{fill:#f4f2ec;stroke:var(--p-ghost)}.floor{fill:var(--p-floor)}.room,.shaft{fill:var(--p-room)}.shaft{stroke:none}.water{fill:var(--p-water)}.wood{fill:var(--p-wood)}.board{fill:var(--p-wood);opacity:.65}.mat{fill:var(--p-dark)}.load{fill:var(--p-load)}.dark{fill:var(--p-dark);opacity:.86}.mud{fill:var(--p-mud)}.sand{fill:var(--p-mud)}
+.now{fill:var(--p-now)}.usel{fill:none;stroke:var(--p-use);stroke-width:3}.use2{fill:var(--p-use)}.fire{fill:var(--p-fire)}.man{fill:var(--p-man)}.folk{fill:var(--p-use)}.ghost{fill:var(--p-ghost)}.sheet{fill:#fff;stroke:var(--p-man)}.cow{fill:var(--p-ghost)}.shade{fill:var(--p-dark)}.shade2{fill:var(--p-dark);opacity:.6}.beam{fill:var(--p-ray);opacity:.4}
+.dyeb{fill:#2f7fd6}.dyey{fill:#dfb21a}.dyer{fill:#cc3a33}.dyeg{fill:#3f9b4a}.brookd{fill:var(--p-water);stroke:var(--p-now)}
+polyline{fill:none!important;stroke-linejoin:round;stroke-linecap:round}
+polyline.ln3{stroke-width:3.5;stroke-dasharray:7 5}polyline.dyeb{stroke:#2f7fd6}polyline.dyey{stroke:#dfb21a}polyline.dyer{stroke:#cc3a33}polyline.dyeg{stroke:#3f9b4a}
+.ln{fill:none;stroke:var(--p-ghost);stroke-width:1.5}.quay{stroke:var(--p-load);stroke-width:6}.edge{stroke:var(--p-ghost);stroke-width:1.5}.nowl{stroke:var(--p-now);stroke-width:3}.use{stroke:var(--p-use);stroke-width:3}.go{stroke:var(--p-now);stroke-width:3}.ghosta{stroke:var(--p-ghost);stroke-width:3;stroke-dasharray:3 6}.waterl{stroke:var(--p-now);stroke-width:3}.brook{stroke:var(--p-now);stroke-width:3}.ray{stroke:var(--p-ray);stroke-width:2.2}.ray2{stroke:var(--p-ray);stroke-width:1.4;stroke-dasharray:5 5}.rope{stroke:var(--p-man);stroke-width:1.6}.trail{stroke:var(--p-ghost);stroke-width:1.4;opacity:.6}.wave{stroke:var(--p-now);stroke-width:1.8}.axle{stroke:var(--p-dark);stroke-width:5}.drip{stroke:var(--p-now);stroke-width:2;stroke-dasharray:2 7}.trunk{stroke:var(--p-wood);stroke-width:6}.tree{fill:#6f9a63}.thread{stroke:var(--p-man);stroke-width:.9}.string{stroke:var(--p-man);stroke-width:2}.cord{stroke:var(--p-man);stroke-width:4}.ropet{stroke:var(--p-man);stroke-width:8}
+.dim{stroke:var(--p-man);stroke-width:1;fill:none}.dimd{stroke:var(--p-ghost);stroke-width:1.5;stroke-dasharray:4 5}
+.t{fill:var(--p-man);font-size:15px}.t.b{font-weight:650}.t.s{font-size:14px}
+.plate{fill:#d9cbb0}.platem{fill:#3f3222}.platel{fill:none;stroke:#7a6950;stroke-width:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Pages"><ul><li><a href="./">Progress</a></li><li><a href="stories.html">Stories</a></li><li><a href="places.html">Places</a></li><li><a href="models.html">3D models</a></li><li><a href="factories.html">Factories</a></li><li><a href="puzzles.html" aria-current="page">Puzzles</a></li></ul></nav><script>/* own entry in sight on a phone */{const n=document.querySelector('nav[aria-label="Pages"]'),a=n.querySelector('[aria-current]');for(const e of n.querySelectorAll('a'))e.style.whiteSpace='nowrap',e.style.flex='none';for(let b=a.parentNode;b&&b!==document.body;b=b.parentNode)if(b.scrollWidth>b.clientWidth+1){const r=a.getBoundingClientRect(),q=b.getBoundingClientRect();b.scrollLeft+=r.left+r.width/2-q.left-q.width/2;break}}</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="h-go" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--p-now)"/></marker><marker id="h-waterl" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--p-now)"/></marker><marker id="h-ghosta" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--p-ghost)"/></marker><marker id="h-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9" fill="none" stroke="var(--p-man)" stroke-width="1.4"/></marker>
+</defs></svg>
+<main>
+  <section><h1>Fourteen puzzles</h1><p class="lead">Each one rests on a single idea from the real world. The plans are drawn to scale from the design. <span id="count"></span></p>
+    <div class="legend"><span><i style="background:var(--p-now)"></i>what matters now</span><span><i style="background:var(--p-use)"></i>what can be used, and people</span><span><i style="background:var(--p-man)"></i>the hero</span></div>
+    <div class="index" id="index"></div></section>
+  <section class="card"><h2>The same in all of them</h2><div class="rules" style="margin-top:14px">
+    <div><h3>Help on one button</h3><p>Y on the keyboard, cross right on the controller. First he looks at the thing that matters, then he says what is odd about it, then a list tells how to complete the puzzle. Asking costs nothing.</p></div>
+    <div><h3>Real physics</h3><p>Weights, water, ropes and light are calculated from real numbers. Nothing is marked "right": any way the numbers allow is a solution.</p></div>
+    <div><h3>No starting over</h3><p>Every change and every safe place is saved at once. After a death he stands at the last safe place inside the puzzle, and everything lies as he left it.</p></div></div></section>
+  <div id="list" style="display:grid;gap:34px"></div>
+  <p class="note" id="made"></p>
+</main>
+<script>
+const STATE = {plan: 'Designed', build: 'Being built', test: 'Playable in the test copy', game: 'In the game'};
+const h = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const fact = (k, v) => v ? `<div><dt>${k}</dt><dd>${h(v)}</dd></div>` : '';
+fetch('pages/puzzles.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
+  const L = d.puzzles, n = s => L.filter(p => p.state === s).length, say = Object.keys(STATE).filter(n).map(s => `${n(s)} ${STATE[s].toLowerCase()}`);
+  document.getElementById('count').textContent = `Now: ${say.join(', ')}.`;
+  document.getElementById('index').innerHTML = L.map(p => `<a href="#p${p.n}"><span class="num">${p.n}</span><span><b>${h(p.en)}</b><br><span class="note">${h(p.line)}</span></span><span class="tag s-${p.state}">${STATE[p.state]}</span></a>`).join('');
+  document.getElementById('list').innerHTML = L.map(p => `<article class="card puz" id="p${p.n}"><div><div class="head"><h2>${p.n}. ${h(p.en)}<span class="zh" lang="zh">${h(p.zh)}</span></h2><span class="tag s-${p.state}">${STATE[p.state]}</span></div>
+    <p class="idea" style="margin-top:8px">${h(p.line)}</p>${p.now ? `<p class="note" style="margin-top:6px">${h(p.now)}</p>` : ''}${p.later ? '<p class="note" style="margin-top:6px">Waits for jumping, rope and wind, which come with version C.</p>' : ''}</div>
+    <div class="body"><div class="plan" tabindex="0">${p.plan}</div><dl class="facts">${fact('Place', p.place)}${fact('Why he does it', p.who)}${fact('Takes', p.long)}${fact('Reward', p.reward)}</dl></div>
+    ${p.pics.length ? `<div class="pics">${p.pics.map(q => `<figure><a href="${q.src}"><img loading="lazy" src="${q.src}" alt="${h(q.words)}"></a><figcaption>${h(q.words)}</figcaption></figure>`).join('')}</div>` : ''}
+    <div class="help"><div><h3>First help <span>he looks at it</span></h3><p>${h(p.look)}</p></div><div><h3>Second help <span>he says why</span></h3><p>${h(p.why)}</p></div>
+      <details class="how"><summary>Last help: how to complete it (${p.steps.length} steps)</summary><ol>${p.steps.map(s => `<li><span>${h(s)}</span></li>`).join('')}</ol>${p.other ? `<p class="other"><b>Another way that works:</b> ${h(p.other)}</p>` : ''}</details>
+      <details class="how"><summary>Mistakes, checkpoints and physics</summary><dl class="facts" style="max-width:78ch">${fact('When he does it wrong', p.mistake)}${fact('Saved', p.kept)}${fact('Does it hold in the real world?', p.true)}${fact('What the physics check changed', p.changed)}</dl></details></div></article>`).join('');
+  document.getElementById('made').textContent = `Made ${d.made} from the design paper.`;
+  if (location.hash) { const e = document.querySelector(location.hash); if (e) e.scrollIntoView(); }
+}).catch(() => { document.getElementById('list').innerHTML = '<p>The page has no data yet.</p>'; });
+</script>
+</body>
+</html>

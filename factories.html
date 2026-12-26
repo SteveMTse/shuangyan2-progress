@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>霜炎传说2 · Factories</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23257de0'/><path d='M6 25V13l7 4v-4l7 4V7h5v18z' fill='none' stroke='white' stroke-width='2.6' stroke-linejoin='round'/></svg>">
+<style>
+:root{
+  color-scheme:light;
+  --plane:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#5f5f5f;--line:#e7e7e7;--accent:#1f6fca;--track:#e9eff6;--ring:rgba(11,11,11,.10);--wash:rgba(37,125,224,.10);--pic:#d6d6d0;
+  --planned:#a3a3a3;--making:#4a9cf0;--made:#a35be0;--mend:#e8622a;--good:#e0a800;--game:#2fa84f;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --plane:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#a8a8a8;--line:#303030;--accent:#6db0f7;--track:#262b32;--ring:rgba(255,255,255,.10);--wash:rgba(51,140,237,.16);--pic:#2a2a2a;
+}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:var(--plane);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
+h1,h2,h3,p,ul{margin:0}h1{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:650}h2{font-size:20px;line-height:1.3;font-weight:650}h3{font-size:16px;font-weight:650}
+button,input{font:inherit;color:inherit}a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+main{max-width:1160px;margin:0 auto;padding:20px max(20px,env(safe-area-inset-right)) 56px max(20px,env(safe-area-inset-left));display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.card{background:var(--surface);box-shadow:0 0 0 1px var(--ring);border-radius:14px;padding:20px;min-width:0}
+.note{color:var(--ink2);font-size:14px}
+.top{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;border:0;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);border-radius:20px;min-height:40px;padding:6px 14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:15px;text-align:left;text-decoration:none;color:var(--ink)}
+.chip:hover{background:var(--wash)}.chip[aria-pressed=true]{background:var(--wash);box-shadow:inset 0 0 0 2px var(--accent);font-weight:600}
+.chip i{font-style:normal;color:var(--ink2);font-variant-numeric:tabular-nums;font-weight:400}
+#find{width:100%;max-width:420px;min-height:44px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;margin-top:14px}
+
+:root{--tile:#efefeb;--tilet:#555}
+nav.pages{display:flex;gap:4px;margin:-6px 0 2px;overflow-x:auto;scrollbar-width:none}nav.pages::-webkit-scrollbar{display:none}
+nav.pages a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;font-size:15px;color:var(--ink);text-decoration:none}
+nav.pages a:hover{background:var(--wash)}nav.pages a[aria-current]{background:var(--wash);font-weight:650}
+#list{display:grid;gap:20px;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr))}
+.f{scroll-margin-top:12px;padding:0;overflow:hidden}
+.f .ph{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--pic)}
+.f .in{padding:16px 18px 18px}
+.f h2 span{font-weight:400;color:var(--ink2);font-size:15px;margin-left:8px}
+.f .d{margin-top:4px;font-size:15px;color:var(--ink2)}
+.f h3{margin:16px 0 6px;font-size:14px;color:var(--ink2);font-weight:600}
+.r{display:grid;grid-template-columns:minmax(0,1fr) 34px 84px;gap:4px 6px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.r .from{display:flex;flex-wrap:wrap;gap:6px 4px}.r .to{display:flex;flex-direction:column;align-items:center}
+.r .ar{text-align:center;color:var(--ink2);font-size:12px;line-height:1.2;font-variant-numeric:tabular-nums}.r .ar b{display:block;font-size:22px;font-weight:400;color:var(--accent);line-height:1}
+.r .lt{grid-column:1/-1;font-size:13px;color:var(--ink2)}
+.r.later .g img{opacity:.6}
+.g{appearance:none;border:0;background:none;padding:4px 2px;border-radius:10px;width:80px;cursor:pointer;text-align:center;position:relative;display:block}
+.g:hover{background:var(--wash)}
+.g .pic{display:grid;place-items:center;width:68px;height:60px;margin:0 auto;border-radius:10px;background:var(--tile);padding:4px}
+.g img{width:60px;height:52px;object-fit:contain;display:block}
+.g .no{font-size:11px;line-height:1.2;color:var(--tilet);width:60px;height:52px;display:grid;place-items:center}
+.g .c{position:absolute;right:4px;top:2px;background:var(--accent);color:var(--surface);border-radius:10px;font-size:12px;line-height:18px;min-width:20px;padding:0 5px;font-weight:650;font-variant-numeric:tabular-nums}
+.g .n{display:block;font-size:12.5px;line-height:1.25;margin-top:2px;overflow-wrap:anywhere}
+.cost{display:flex;flex-wrap:wrap;gap:4px}
+.lk{font-size:14px;margin-top:10px;color:var(--ink2)}.lk a{white-space:nowrap}
+.steps{list-style:none;padding:0;display:grid;gap:12px;margin-top:12px}.steps li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 14px;align-items:start;border-top:1px solid var(--line);padding-top:12px}
+.steps b{font-weight:600;padding-top:8px}
+.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+#good{border:0;padding:0;width:min(640px,calc(100% - 24px));max-height:calc(100% - 40px);border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4);overscroll-behavior:contain}
+#good::backdrop{background:rgba(0,0,0,.55)}
+#gb{padding:18px 20px 22px}
+#good .pics{display:flex;gap:10px;overflow-x:auto}#good .pics figure{margin:0;flex:1 1 0;min-width:200px;background:var(--pic);border-radius:12px;padding:10px;text-align:center;color:#333}
+#good .pics img{width:100%;height:210px;object-fit:contain}#good figcaption{font-size:13px;color:#3d3d3d}
+@media (prefers-color-scheme:dark){#good .pics figure{background:#cfcfc9}}
+#good h2{margin-top:14px;font-size:24px}#good h2 span{font-weight:400;color:var(--ink2);font-size:17px;margin-left:8px}
+#good h3{margin-top:16px}#good ul{padding-left:20px;margin-top:4px}#good li{margin:3px 0}
+#x{position:sticky;float:right;top:10px;margin:10px 10px 0 0;width:44px;height:44px;border-radius:22px;border:0;background:var(--wash);font-size:24px;line-height:1;cursor:pointer;z-index:2}
+.tree,.tree ul{list-style:none;padding:0;margin:0}.tree ul{margin-left:13px;border-left:2px solid var(--line);padding-left:12px}
+#good .tree{padding-left:0;margin-top:8px}#good .tree ul{padding-left:12px;margin-top:0}
+.tree li{margin:0!important;padding:3px 0}.tree .l{display:flex;gap:8px;align-items:center;font-size:15px;line-height:1.3}.tree img{width:42px;height:36px;object-fit:contain;flex:none;background:var(--tile);border-radius:7px;padding:2px}.tree small{color:var(--ink2);font-size:13px}
+.lnk{appearance:none;border:0;background:none;padding:0;color:var(--accent);cursor:pointer;text-decoration:underline;font:inherit;text-align:left}
+@media (max-width:640px){main{padding:16px 14px 48px;gap:14px}.card{padding:16px 14px}.f{padding:0}.f .in{padding:14px 12px 16px}#list{gap:14px}.g{width:72px}.r{grid-template-columns:minmax(0,1fr) 30px 76px}.steps li{grid-template-columns:1fr}.steps b{padding:0}#good .pics img{height:160px}#good .pics figure{min-width:150px}}
+@media (prefers-color-scheme:dark){:root{--tile:#c4c5c0;--tilet:#333}}
+</style>
+</head>
+<body>
+<main>
+  <nav class="pages" aria-label="Pages"><a href="./">Progress</a><a href="stories.html">Stories</a><a href="places.html">Places</a><a href="models.html">3D models</a><a href="factories.html" aria-current="page">Factories</a><a href="puzzles.html">Puzzles</a></nav><script>/* own entry in sight on a phone */{const n=document.querySelector('nav[aria-label="Pages"]'),a=n.querySelector('[aria-current]');for(const e of n.querySelectorAll('a'))e.style.whiteSpace='nowrap',e.style.flex='none';for(let b=a.parentNode;b&&b!==document.body;b=b.parentNode)if(b.scrollWidth>b.clientWidth+1){const r=a.getBoundingClientRect(),q=b.getBoundingClientRect();b.scrollLeft+=r.left+r.width/2-q.left-q.width/2;break}}</script>
+  <header class="top"><div><h1>Factories</h1></div><p class="note" id="when">…</p></header>
+  <section class="card" aria-labelledby="h-all">
+    <h2 id="h-all">…</h2>
+    <p class="note" style="margin:6px 0 12px">All factories take from the Storehouse and bring back to it, so what one makes, the next can use. Tap a good to see where it comes from and what needs it.</p>
+    <div class="chips" id="which"></div>
+    <input id="find" type="search" placeholder="Look for a factory or a good" aria-label="Look for a factory or a good" autocomplete="off">
+    <p class="note" id="found" role="status" style="margin-top:8px" hidden></p>
+  </section>
+  <section class="card" id="order" aria-labelledby="h-order"><h2 id="h-order">A good order to build them</h2><p class="note">Each row can be paid with what you gather and what the rows above make.</p><ol class="steps" id="steps"></ol></section>
+  <div id="list"></div>
+  <div class="two" id="rest"><section class="card"><h2>Upgrades</h2><p style="margin-top:6px">In the game a factory has 5 levels. Each level adds half of the first speed, so level 5 works three times as fast. The Storehouse holds 40 of each good per level.</p><p style="margin-top:8px">the author asked for up to 50 levels, for speed and for storage. That is planned, nothing of it is built yet.</p></section>
+  <section class="card"><h2>Where the numbers come from</h2><p style="margin-top:6px">Straight from the tables of the game in the playable version. The times are for level 1. Pictures show the 3D models. “Planned” is not in the game yet.</p></section></div>
+</main>
+<dialog id="good" aria-labelledby="gname"><button id="x" aria-label="Close">×</button><div id="gb"></div></dialog>
+<script>
+const $ = i => document.getElementById(i), el = (t, c, ...x) => { const e = document.createElement(t); if (c) e.className = c; for (const y of x) if (y != null) e.append(y); return e; };
+let D = null, show = 'now', word = '', MADE = {}, USED = {}, LOOT = {}, trail = [];
+const day = t => { const d = new Date(t * 1000), n = new Date(), h = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); return d.toDateString() === n.toDateString() ? 'today, ' + h : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }) + ', ' + h; };
+const name = k => (D.goods[k] || {}).n || k, img = (k, big) => { const g = D.goods[k]; if (!g || !g.i) return null; const i = el('img'); i.src = 'pages/good' + (big ? 'big' : '') + '_' + g.i + '.webp?' + D.v; i.alt = ''; i.loading = 'lazy'; return i; };
+const time = s => s >= 60 ? (s % 60 ? Math.floor(s / 60) + ' min ' + s % 60 + ' s' : s / 60 + ' min') : s + ' s';
+function tile(k, n) { const b = el('button', 'g', el('span', 'pic', img(k) || el('span', 'no', 'no model yet')), n != null && k !== 'money' ? el('span', 'c', String(n)) : null, el('span', 'n', k === 'money' ? n + ' money' : name(k))); b.type = 'button'; b.setAttribute('aria-label', (n != null ? n + ' ' : '') + name(k)); b.onclick = () => good(k); return b; }
+function row(r, later) {
+  const to = r.g ? el('div', 'to', el('span', 'g', el('span', 'pic', r.m ? Object.assign(el('img'), { src: 'pages/good_' + r.m + '.webp?' + D.v, alt: '', loading: 'lazy' }) : null), el('span', 'n', r.g))) : el('div', 'to', tile(r.o, r.n));
+  return el('div', 'r' + (r.later && !later ? ' later' : ''), r.later && !later ? el('div', 'lt', 'Planned, not in the game yet') : null, el('div', 'from', ...r.t.map(([k, n]) => tile(k, n))), el('div', 'ar', el('b', '', '→'), r.s ? time(r.s) : null), to);
+}
+const links = (a, l) => { if (!l.length) return null; const p = el('p', 'lk', a + ' '); l.forEach((f, i) => { const x = el('a', '', f.n); x.href = '#f-' + f.k; x.onclick = e => { e.preventDefault(); jump(f.k); }; p.append(i ? ', ' : '', x); }); return p; };
+function jump(k) { const f = D.factories.find(f => f.k === k); if (good_.open) shut(1); if (f) show = f.later ? (show === 'now' ? 'all' : show) : (show === 'plan' ? 'all' : show); word = ''; $('find').value = ''; draw(); const c = $('f-' + k); if (c) { c.scrollIntoView(); c.focus({ preventScroll: true }); } history.replaceState(null, '', '#f-' + k); }
+function gives(f) { const s = new Set(); for (const r of f.r) if (r.o) s.add(r.o); return s; }
+function card(f, own) {
+  const s = el('section', 'card f'), b = el('div', 'in'), p = (f.p || [])[0]; s.id = 'f-' + f.k; s.tabIndex = -1; s.setAttribute('aria-label', f.n);
+  if (p) { const i = el('img', 'ph'); i.src = 'pages/models_' + p[0] + '.jpg'; i.alt = f.n; i.loading = 'lazy'; i.width = p[2]; i.height = p[3]; s.append(i); }
+  b.append(el('h2', '', f.n, el('span', '', f.z))); if (f.later) b.append(el('p', 'd', 'Planned, not in the game yet.' + (p ? ' The house is modeled.' : ''))); if (f.d) b.append(el('p', 'd', f.d));
+  if (f.c && f.c.length) b.append(el('h3', '', 'To build it' + (f.s ? ', ' + f.s : '')), el('div', 'cost', ...f.c.map(([k, n]) => tile(k, n))));
+  if (f.r.length) { b.append(el('h3', '', own ? 'What you make there' : 'What goes in, and what comes out')); const hit = r => !word || own || fit(f) || [r.o, ...r.t.map(t => t[0])].some(k => k && has(k)); f.r.filter(hit).forEach(r => b.append(row(r, f.later))); }
+  else if (!own) b.append(el('p', 'd', f.k === 'trader' ? 'Takes any finished good and gives you money.' : f.k === 'store' ? 'Holds the goods of all factories.' : ''));
+  if (!own && f.r.length) {
+    const ins = new Set(f.r.flatMap(r => r.t.map(t => t[0]))), outs = gives(f), A = D.factories.filter(q => q !== f && (!q.later || f.later) && q.r.some(r => (!r.later || f.later) && ins.has(r.o))), B = D.factories.filter(q => q !== f && (!q.later || f.later) && q.r.some(r => (!r.later || f.later) && r.t.some(t => outs.has(t[0]))));
+    for (const x of [links('Gets goods from:', A), links('Sends goods to:', B)]) if (x) b.append(x);
+  }
+  s.append(b); return s;
+}
+const has = k => (name(k) + ' ' + ((D.goods[k] || {}).z || '')).toLowerCase().includes(word), fit = f => (f.n + ' ' + f.z).toLowerCase().includes(word);
+function draw() {
+  const now = D.factories.filter(f => !f.later), plan = D.factories.filter(f => f.later), all = D.hand;
+  $('h-all').textContent = now.length + ' factories in the game, with ' + now.reduce((a, f) => a + f.r.filter(r => !r.later).length, 0) + ' recipes';
+  $('which').replaceChildren(...[['now', 'In the game', now.length], ['plan', 'Planned', plan.length], ['own', 'You make it yourself', all.length], ['all', 'All', now.length + plan.length + all.length]].map(([k, t, n]) => { const b = el('button', 'chip', t, el('i', '', String(n))); b.type = 'button'; b.setAttribute('aria-pressed', show === k); b.onclick = () => { show = k; draw(); }; return b; }));
+  let l = [...(show === 'now' || show === 'all' ? now : []), ...(show === 'plan' || show === 'all' ? plan : [])], h = show === 'own' || show === 'all' ? all : [];
+  if (word) { const ok = f => fit(f) || (f.c || []).some(c => has(c[0])) || f.r.some(r => (r.g || '').toLowerCase().includes(word) || (r.o && has(r.o)) || r.t.some(t => has(t[0]))); l = l.filter(ok); h = h.filter(ok); }
+  $('found').hidden = !word; $('found').textContent = l.length + h.length + (l.length + h.length === 1 ? ' factory fits' : ' factories fit'); $('order').hidden = !!word || show !== 'now'; $('rest').hidden = !!word;
+  $('list').replaceChildren(...l.map(f => card(f)), ...h.map(f => card(f, 1))); if (!l.length && !h.length) $('list').append(el('p', 'card', 'Nothing fits. Empty the field or tap “All”.'));
+  $('when').textContent = 'Last change ' + day(D.changed);
+}
+function order() {
+  const got = new Set(D.loot.filter(x => x.w.some(w => w[0] < 6)).map(x => x.k)); ['money', '@fruit', '@seed', '@fish', '@crop'].forEach(k => got.add(k)); let left = D.factories.filter(f => !f.later); const rows = [], up = [];
+  while (left.length && rows.length < 9) { const can = left.filter(f => f.c.every(([k]) => got.has(k))); if (!can.length) break; rows.push(can); up.push(...can); left = left.filter(f => !can.includes(f)); for (let go = 1; go;) { go = 0; for (const f of up) for (const r of f.r) if (!r.later && !got.has(r.o) && r.t.every(t => got.has(t[0]))) { got.add(r.o); go = 1; } } }
+  if (left.length) rows.push(left);
+  $('steps').replaceChildren(...rows.map((l, i) => el('li', '', el('b', '', i ? (i === rows.length - 1 && i > 1 ? 'Last' : 'Then') : 'Build first'), el('div', 'chips', ...l.map(f => { const a = el('a', 'chip', f.n); a.href = '#f-' + f.k; a.onclick = e => { e.preventDefault(); jump(f.k); }; return a; })))));
+}
+// ---- one good: its model, where it comes from, what needs it, and the whole chain down to what you gather
+const natural = k => LOOT[k] && LOOT[k].w.some(w => w[0] < 4), first = k => (MADE[k] || []).find(([f, r]) => !f.later && !r.later) || (MADE[k] || [])[0];
+function tree(k, n, path) {
+  const m = first(k), line = el('div', 'l', img(k)), li = el('li', '', line), c = Math.ceil(n - 1e-6), t = el('span', '', (k === 'money' ? c + ' money' : c + ' ' + name(k)) + ' '); line.append(t);
+  if (path.length && natural(k)) { t.append(el('small', '', LOOT[k].w.find(w => w[0] < 4)[1])); return li; }
+  if (!m || path.includes(k)) { t.append(el('small', '', LOOT[k] ? LOOT[k].w[0][1] : k[0] === '@' ? 'whichever you have' : '')); return li; }
+  t.append(el('small', '', 'made in: ' + m[0].n)); li.append(el('ul', '', ...m[1].t.map(([q, a]) => tree(q, a * n / m[1].n, [...path, k])))); return li;
+}
+const good_ = $('good');
+function good(k, back) {
+  const g = D.goods[k]; if (!g) return; if (good_.open && !back) trail.push(good_.dataset.k); if (!good_.open) trail = []; good_.dataset.k = k;
+  const b = $('gb'), pics = (LOOT[k] && LOOT[k].p) || (g.i ? [[g.i, '']] : []), part = [];
+  if (trail.length) { const q = el('button', 'lnk', '‹ Back to ' + name(trail[trail.length - 1])); q.type = 'button'; q.onclick = () => good(trail.pop(), 1); part.push(q); }
+  part.push(el('div', 'pics', ...(pics.length ? pics.map(([p, w]) => { const i = el('img'); i.src = 'pages/goodbig_' + p + '.webp?' + D.v; i.alt = g.n; return el('figure', '', i, w ? el('figcaption', '', w) : null); }) : [el('figure', '', 'There is no 3D model of it yet. In the game it is only a drawing in the bag.')])));
+  const h = el('h2', '', g.n, el('span', '', g.z || '')); h.id = 'gname'; part.push(h); if (g.later) part.push(el('p', 'note', 'Planned, not in the game yet.')); if (g.d) part.push(el('p', '', g.d)); if (g.p) part.push(el('p', 'note', 'Worth ' + g.p + ' money'));
+  if (LOOT[k]) part.push(el('h3', '', 'You find it'), el('ul', '', ...LOOT[k].w.map(w => el('li', '', w[1]))));
+  if (k === 'money') part.push(el('h3', '', 'You find it'), el('ul', '', el('li', '', D.money)));
+  const at = (f, x) => { const a = el('button', 'lnk', f.n); a.type = 'button'; a.onclick = () => jump(f.k); return el('li', '', a, x, f.later ? ' (planned)' : ''); };
+  const mk = MADE[k] || [], us = USED[k] || []; if (mk.length) part.push(el('h3', '', 'Made in'), el('ul', '', ...mk.map(([f, r]) => at(f, ': ' + r.n + ' from ' + r.t.map(([q, n]) => n + ' ' + name(q).toLowerCase()).join(' + ') + (r.s ? ', ' + time(r.s) : '') + (r.later && !f.later ? ' (planned)' : '')))));
+  if (us.length) part.push(el('h3', '', 'Needed for'), el('ul', '', ...us.slice(0, 60).map(([f, r]) => { if (!r) return at(f, ': to build it'); const a = r.g ? document.createTextNode(r.g) : el('button', 'lnk', name(r.o)); if (!r.g) { a.type = 'button'; a.onclick = () => good(r.o); } const li = at(f, ': '); li.insertBefore(a, li.childNodes[2]); return li; })));
+  if (mk.length && k !== 'money') part.push(el('h3', '', 'Everything it needs'), el('ul', 'tree', tree(k, first(k)[1].n, [])));
+  b.replaceChildren(...part); if (!good_.open) { good_.showModal(); history.pushState({ good: 1 }, ''); } good_.scrollTop = 0;
+}
+function shut(stay) { if (good_.open) good_.close(); trail = []; if (history.state && history.state.good) { if (stay) history.replaceState(null, ''); else history.back(); } }
+$('x').onclick = () => shut(); good_.addEventListener('cancel', e => { e.preventDefault(); shut(); }); good_.addEventListener('click', e => { if (e.target === good_) shut(); }); addEventListener('popstate', () => { if (good_.open) { good_.close(); trail = []; } });
+if (history.state && history.state.good) history.replaceState(null, '');
+let typing; $('find').oninput = e => { clearTimeout(typing); typing = setTimeout(() => { word = e.target.value.trim().toLowerCase(); draw(); }, 150); };
+async function load() {
+  try {
+    const d = await (await fetch('pages/goods.json', { cache: 'no-store' })).json(); if (D && d.sig === D.sig || good_.open) return; const start = !D; D = d; MADE = {}; USED = {}; LOOT = Object.fromEntries(D.loot.map(x => [x.k, x]));
+    for (const f of [...D.factories, ...D.hand.map(h => (h.r.forEach(r => r.hand = 1), h))]) { for (const r of f.r) { if (r.o) (MADE[r.o] = MADE[r.o] || []).push([f, r]); for (const [k] of r.t) (USED[k] = USED[k] || []).push([f, r]); } for (const [k] of f.c || []) if (k !== 'money') (USED[k] = USED[k] || []).push([f, null]); }
+    draw(); order(); const h = decodeURIComponent(location.hash.slice(1)); if (start && h.startsWith('f-')) jump(h.slice(2)); else if (start && h.startsWith('good-')) { history.replaceState(null, '', location.pathname); good(h.slice(5)); }
+  } catch (e) { if (!D) $('h-all').textContent = 'The list cannot be read at this moment'; }
+}
+load(); setInterval(() => document.hidden || load(), 60000);
+</script>
+</body>
+</html>

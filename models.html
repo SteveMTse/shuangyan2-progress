@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>霜炎传说2 · 3D models</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23257de0'/><path d='M16 5l9 5v11l-9 6-9-6V10z' fill='none' stroke='white' stroke-width='2.6' stroke-linejoin='round'/><path d='M7 10l9 5 9-5M16 15v12' fill='none' stroke='white' stroke-width='2.6' stroke-linejoin='round'/></svg>">
+<style>
+:root{
+  color-scheme:light;
+  --plane:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#5f5f5f;--line:#e7e7e7;--accent:#1f6fca;--track:#e9eff6;--ring:rgba(11,11,11,.10);--wash:rgba(37,125,224,.10);--pic:#d6d6d0;
+  --planned:#a3a3a3;--making:#4a9cf0;--made:#a35be0;--mend:#e8622a;--good:#e0a800;--game:#2fa84f;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --plane:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#a8a8a8;--line:#303030;--accent:#6db0f7;--track:#262b32;--ring:rgba(255,255,255,.10);--wash:rgba(51,140,237,.16);--pic:#2a2a2a;
+}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:var(--plane);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
+h1,h2,h3,p,ul{margin:0}h1{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:650}h2{font-size:20px;line-height:1.3;font-weight:650}h3{font-size:16px;font-weight:650}
+button,input{font:inherit;color:inherit}a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+main{max-width:1160px;margin:0 auto;padding:20px max(20px,env(safe-area-inset-right)) 56px max(20px,env(safe-area-inset-left));display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.card{background:var(--surface);box-shadow:0 0 0 1px var(--ring);border-radius:14px;padding:20px;min-width:0}
+.note{color:var(--ink2);font-size:14px}
+.top{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end;justify-content:space-between}
+.top a{display:inline-block;padding:6px 0;text-decoration:none}
+.bar{display:flex;gap:2px;height:12px;border-radius:6px;overflow:hidden;background:var(--track);margin:14px 0 10px}
+.bar b{display:block;height:100%;min-width:3px}
+.bar.thin{height:8px;margin:8px 0 6px;border-radius:4px}
+.s0{--c:var(--planned)}.s1{--c:var(--making)}.s2{--c:var(--made)}.s3{--c:var(--mend)}.s4{--c:var(--good)}.s5{--c:var(--game)}
+.bar b,.dot{background:var(--c)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;border:0;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);border-radius:20px;min-height:40px;padding:6px 14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:15px;text-align:left}
+.chip:hover{background:var(--wash)}.chip[aria-pressed=true]{background:var(--wash);box-shadow:inset 0 0 0 2px var(--accent);font-weight:600}
+.chip i{font-style:normal;color:var(--ink2);font-variant-numeric:tabular-nums;font-weight:400}
+#find{width:100%;max-width:360px;min-height:44px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;margin-top:14px}
+nav{position:sticky;top:0;z-index:3;background:var(--plane);margin:0 -20px;padding:8px 20px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);border-radius:20px;padding:9px 14px;font-size:14px;line-height:1.5}
+nav a:hover{background:var(--wash)}
+nav.pages{position:static;gap:4px;margin:-6px 0 2px;padding:0}
+nav.pages a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;font-size:15px;background:none;box-shadow:none}
+nav.pages a:hover{background:var(--wash)}nav.pages a[aria-current]{background:var(--wash);font-weight:650}
+.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.two ul{list-style:none;padding:0;margin-top:8px}.two li{padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;gap:16px 12px;align-items:start;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));margin-top:14px}
+.m{appearance:none;border:0;background:none;padding:0;text-align:left;cursor:pointer;display:block;min-width:0;width:100%}
+.m .p{position:relative;display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--pic)}
+.m img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s}
+.m:hover img{transform:scale(1.03)}
+.m .none{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px;font-size:13px;color:var(--ink2)}
+.m .tag{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.68);color:#fff;border-radius:6px;font-size:12px;line-height:1.3;padding:2px 7px}
+.m .nm{display:block;font-weight:600;font-size:15px;line-height:1.3;margin-top:7px;overflow-wrap:anywhere}
+.m .st{display:flex;gap:6px;align-items:baseline;font-size:13px;line-height:1.35;color:var(--ink2);margin-top:2px}.m .st .dot{width:8px;height:8px}
+.more{appearance:none;border:0;background:var(--wash);color:var(--accent);font-weight:600;border-radius:10px;min-height:44px;padding:8px 18px;margin-top:16px;cursor:pointer}
+@media (max-width:640px){main{padding:16px 14px 48px;gap:14px}.card{padding:16px 14px}nav{margin:0 -14px;padding:8px 14px}.grid,.grid.small{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.m .nm{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.m img{transition:none}#track.glide{transition:none!important}}
+.grid.small{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.m .p.cut{background:var(--tile);padding:8px}.m .p.cut img{object-fit:contain}.m .p.cut .none{color:var(--tilet)}
+.m .wy{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.35;color:var(--ink2);margin-top:2px}
+:root{--tile:#efefeb;--tilet:#555}@media (prefers-color-scheme:dark){:root{--tile:#c4c5c0;--tilet:#333}}
+#track img.cut{background:#d6d6d0;padding:18px;width:min(100%,900px)!important;height:min(100%,680px)!important}#strip img.cut{background:#d6d6d0;object-fit:contain}
+#facts a{color:#8cc2ff}
+/* the large view */
+#big{border:0;padding:0;background:transparent;inset:0;max-width:none;max-height:none;width:100%;height:100%;margin:0;overflow:hidden;color:#fff;overscroll-behavior:contain}
+#big::backdrop{background:rgb(10,12,14)}
+#big[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#stage{position:relative;min-height:0;overflow:hidden;touch-action:pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none}
+#track{position:absolute;inset:0}#track.glide{transition:transform .24s ease-out}
+#track>div{position:absolute;inset:0;display:grid;place-items:center;padding:8px;color:#c9ccd2}
+#track>div:nth-child(1){transform:translateX(-100%)}#track>div:nth-child(3){transform:translateX(100%)}
+#track img{max-width:100%;max-height:100%;min-width:0;min-height:0;border-radius:8px;object-fit:contain;-webkit-user-drag:none}
+#big button{appearance:none;border:0;cursor:pointer;color:#fff}
+.rnd{position:absolute;z-index:2;width:48px;height:48px;border-radius:24px;background:rgba(0,0,0,.6);font-size:26px;line-height:1;display:grid;place-items:center}
+.rnd:hover{background:rgba(70,70,70,.9)}#big button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#prev{left:12px;top:calc(50% - 24px)}#next{right:12px;top:calc(50% - 24px)}#close{right:12px;top:12px}
+#at{position:absolute;z-index:2;left:12px;top:18px;padding:6px 12px;border-radius:16px;background:rgba(0,0,0,.6);font-variant-numeric:tabular-nums;font-size:14px}
+#words{max-height:46vh;overflow:auto;padding:10px 20px max(16px,env(safe-area-inset-bottom));background:rgb(20,22,25);font-size:15px}
+#words>div{max-width:900px;margin:0 auto}
+#words h3{font-size:19px;display:inline;margin-right:10px}#words .st{display:inline-flex;gap:7px;align-items:center;color:#e4e6ea}
+#words p{color:#d6d8dc;margin-top:3px}#words p b{color:#fff;font-weight:600}
+#strip{display:flex;align-items:flex-start;gap:8px;overflow-x:auto;padding:4px 2px 8px}
+#strip button{flex:none;width:96px;background:none;padding:0;text-align:left;font-size:12px;line-height:1.25;color:#d6d8dc}
+#strip img{display:block;width:96px;height:72px;object-fit:cover;border-radius:6px;margin-bottom:3px}
+#strip button[aria-pressed=true] img{box-shadow:0 0 0 3px #6db0f7}#strip button[aria-pressed=true]{color:#fff}
+@media (max-width:640px){.rnd{width:44px;height:44px;background:rgba(0,0,0,.45)}#prev{left:6px}#next{right:6px}#words{padding:8px 14px max(14px,env(safe-area-inset-bottom));font-size:14px}#strip button,#strip img{width:80px}#strip img{height:60px}}
+</style>
+</head>
+<body>
+<main>
+  <nav class="pages" aria-label="Pages"><a href="./">Progress</a><a href="stories.html">Stories</a><a href="places.html">Places</a><a href="models.html" aria-current="page">3D models</a><a href="factories.html">Factories</a><a href="puzzles.html">Puzzles</a></nav><script>/* own entry in sight on a phone */{const n=document.querySelector('nav[aria-label="Pages"]'),a=n.querySelector('[aria-current]');for(const e of n.querySelectorAll('a'))e.style.whiteSpace='nowrap',e.style.flex='none';for(let b=a.parentNode;b&&b!==document.body;b=b.parentNode)if(b.scrollWidth>b.clientWidth+1){const r=a.getBoundingClientRect(),q=b.getBoundingClientRect();b.scrollLeft+=r.left+r.width/2-q.left-q.width/2;break}}</script>
+  <header class="top"><div><h1>3D models</h1></div><p class="note" id="when">…</p></header>
+  <section class="card" aria-labelledby="h-all">
+    <h2 id="h-all">…</h2><div class="bar" id="allbar" aria-hidden="true"></div>
+    <p class="note" style="margin-bottom:10px">Tap a state to see only those models.</p>
+    <div class="chips" id="states"></div>
+    <input id="find" type="search" placeholder="Look for a name" aria-label="Look for a name" autocomplete="off">
+    <p class="note" id="found" role="status" style="margin-top:8px" hidden></p>
+  </section>
+  <nav id="jump" aria-label="Groups"></nav>
+  <div class="two" id="pick"><section class="card" aria-labelledby="h-best"><h2 id="h-best">These look best</h2><div class="grid" id="best"></div></section><section class="card" aria-labelledby="h-weak"><h2 id="h-weak">These need the most work</h2><div class="grid" id="weak"></div></section></div>
+  <div class="two" id="hands"><section class="card" aria-labelledby="h-on"><h2 id="h-on">Somebody works on it</h2><ul id="on"></ul></section><section class="card" aria-labelledby="h-off"><h2 id="h-off">Nobody works on it now</h2><ul id="off"></ul></section></div>
+  <section class="card" id="g-loot" aria-labelledby="h-loot"><h2 id="h-loot">…</h2><p class="note" style="margin:4px 0 12px">Each picture is the 3D model. Tap it to see it large, with the model of the place where you find it. The numbers are the chance each time.</p><div class="chips" id="ways"></div><div class="grid small" id="loot"></div><div id="lootmore"></div></section>
+  <div id="groups" style="display:grid;gap:20px;grid-template-columns:minmax(0,1fr)"></div>
+  <p class="note" id="foot"></p>
+</main>
+<dialog id="big" aria-label="Models, one after the other"><span id="at"></span><button class="rnd" id="close" aria-label="Close">×</button><button class="rnd" id="prev" aria-label="The model before">‹</button><button class="rnd" id="next" aria-label="The next model">›</button>
+  <div id="stage"><div id="track"><div></div><div></div><div></div></div></div>
+  <div id="words"><div><div id="strip"></div><div aria-live="polite"><h3 id="nm"></h3><span class="st" id="bst"></span><div id="facts"></div></div></div></div></dialog>
+<script>
+const $ = i => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const file = (n, small) => 'pages/models_' + n + (small ? '_s' : '') + '.jpg';
+let L = null, way = null, D = null, only = null, word = '', reel = [], spot = 0, view = 0; const open = new Set();
+const day = t => { const d = new Date(t * 1000), n = new Date(), h = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); return d.toDateString() === n.toDateString() ? 'today, ' + h : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }) + ', ' + h; };
+const SHORT = ['Planned', 'Being made', 'Made, not judged yet', 'Needs mending', 'Good, not in the game yet', 'In the game'];
+const fits = m => (only === null || m.s === only) && (!word || (m.n + ' ' + m.i).toLowerCase().includes(word));
+function bar(box, c) { const all = c.reduce((a, b) => a + b, 0) || 1; box.replaceChildren(...[5, 4, 2, 3, 1, 0].filter(s => c[s]).map(s => { const b = el('b', 's' + s); b.style.width = 100 * c[s] / all + '%'; return b; })); }
+function card(m, list) {
+  const b = el('button', 'm'), p = el('span', 'p'); b.type = 'button';
+  if (m.p.length) { const i = el('img'); i.loading = 'lazy'; i.decoding = 'async'; i.width = 360; i.height = 270; i.alt = ''; i.src = file(m.p[0][0], 1) + '?' + m.v; p.append(i); if (m.p.some(x => /^Before/.test(x[1]))) p.append(el('span', 'tag', 'Before and after')); }
+  else p.append(el('span', 'none', m.s === 0 ? 'Nothing to see yet' : m.s === 1 ? 'Being built' : 'No picture yet'));
+  const s = el('span', 'st s' + m.s); s.append(el('span', 'dot'), el('span', '', SHORT[m.s])); b.append(p, el('span', 'nm', m.n), s); b.onclick = () => look(m, list()); return b;
+}
+function draw() {
+  const c = D.states.map((_, s) => D.count.reduce((a, g) => a + g[s], 0)), all = c.reduce((a, b) => a + b, 0), narrow = matchMedia('(max-width:640px)').matches, few = narrow ? 6 : 12;
+  $('h-all').textContent = all.toLocaleString('en-US') + ' models on this list, ' + D.items.filter(m => m.w === 0).length.toLocaleString('en-US') + ' of them in the game' + (n => n > 0 ? ' (' + n + ' of these need mending)' : '')(D.items.filter(m => m.w === 0).length - D.items.filter(m => m.w === 0 && m.s === 5).length); bar($('allbar'), c);
+  $('states').replaceChildren(...[null, 5, 4, 2, 3, 1, 0].map(s => { const b = el('button', 'chip' + (s === null ? '' : ' s' + s)); b.type = 'button'; if (s !== null) { b.append(el('span', 'dot')); b.title = D.states[s][2]; } b.append(el('span', '', s === null ? 'All' : SHORT[s]), el('i', '', s === null ? all.toLocaleString('en-US') : c[s])); b.setAttribute('aria-pressed', only === s); b.onclick = () => { only = s; draw(); }; return b; }));
+  const plain = only === null && !word; $('pick').hidden = $('hands').hidden = !plain;
+  const hits = D.items.filter(fits); $('found').hidden = plain; $('found').textContent = hits.length + (hits.length === 1 ? ' model' : ' models') + ' shown';
+  if (plain) {
+    for (const h of ['best', 'weak']) { let l = D.items.filter(m => m.h === h); if (h === 'weak') l = pickweak(l); else l = l.slice(0, 6); $(h).replaceChildren(...l.map(m => card(m, () => l))); }
+    $('on').replaceChildren(...D.now.filter(x => x[0]).map(x => el('li', '', x[1]))); $('off').replaceChildren(...D.now.filter(x => !x[0]).map(x => el('li', '', x[1])));
+  }
+  drawloot(); const boxes = [], jump = []; if (!$('g-loot').hidden) { const a = el('a', '', 'To loot and collect'); a.href = '#g-loot'; jump.push(a); }
+  D.groups.forEach((g, n) => {
+    const l = hits.filter(m => m.g === n).sort((a, b) => rank(a) - rank(b)); if (!l.length) return;
+    const s = el('section', 'card'), h = el('h2', '', g[1] + ' · ' + l.length), b = el('div', 'bar thin'), grid = el('div', 'grid'), wide = open.has(g[0]); s.id = 'g-' + g[0]; h.id = 'h-' + g[0]; s.setAttribute('aria-labelledby', h.id); s.append(h);
+    if (plain) { bar(b, D.count[n]); s.append(b, el('p', 'note', [5, 4, 2, 3, 1, 0].filter(x => D.count[n][x]).map(x => D.count[n][x] + ' ' + SHORT[x].toLowerCase()).join(' · ')), el('p', 'note', g[2])); }
+    grid.append(...(wide ? l : l.slice(0, few)).map(m => card(m, () => l))); s.append(grid);
+    if (l.length > few) { const m = el('button', 'more', wide ? 'Show fewer' : 'Show all ' + l.length); m.type = 'button'; m.onclick = () => { wide ? open.delete(g[0]) : open.add(g[0]); draw(); if (wide) s.isConnected || $('g-' + g[0]).scrollIntoView(); }; s.append(m); }
+    boxes.push(s); const a = el('a', '', g[1]); a.href = '#g-' + g[0]; jump.push(a);
+  });
+  $('groups').replaceChildren(...(boxes.length ? boxes : !$('g-loot').hidden ? [] : [el('p', 'card', 'No model fits. Tap "All" or empty the field.')])); $('jump').replaceChildren(...jump);
+  $('when').textContent = 'Last change ' + day(D.changed); $('foot').textContent = 'The files were read ' + day(D.checked) + '. “In the game” means the version in the playable version, made ' + day(D.game) + '.';
+}
+// ---- what can be looted and collected: every thing with its model; the same large view shows it
+const WAYNAME = ['Trees and plants', 'Stone, ore and earth', 'Fields', 'Fishing and diving', 'Monsters', 'Chests, jars and shelves', 'Gifts for helping people', 'Weapons and clothes', 'Not in the game yet'];
+let ITEMS = [];
+function items() {
+  const G = L.goods, used = {}; for (const f of L.factories) if (!f.later) for (const x of f.r) if (!x.later) for (const [k] of x.t) (used[k] = used[k] || new Set()).add(f.n);
+  const pic = p => (p || []).map(([n, w]) => [n, w, 640, 480, 'goodbig_' + n + '.webp']);
+  ITEMS = [{ i: 'money', n: 'Money', way: [0, 1, 4, 5, 6], s: 5, w: 0, p: pic([['money', 'A purse']]), wy: L.money, k: 'money' },
+    ...L.loot.map(x => ({ i: x.k + ' ' + (G[x.k].z || ''), n: G[x.k].n, way: x.w.map(w => w[0]), s: 5, w: 0, p: pic(x.p), wy: x.w.map(w => w[1]).join('. ') + '.', d: G[x.k].d, k: x.k, u: [...(used[x.k] || [])], z: G[x.k].z })),
+    ...L.gear.map(x => ({ i: x.z, n: x.n, way: [7], s: 5, w: 0, p: pic(x.m ? [[x.m, 'The model']] : []), wy: x.s + ' · ' + L.tiers[x.t] + ' · worth ' + x.p, d: L.gearwords, z: x.z })),
+    ...L.soon.map(x => ({ i: x.z + ' ' + x.g, n: x.n, way: [8], s: 0, w: 4, p: pic(x.p), wy: x.d, d: '', z: x.z, soon: 1 }))].map(m => Object.assign(m, { loot: 1, g: -1, v: L.v }));
+}
+function lootcard(m, list) {
+  const b = el('button', 'm'), p = el('span', 'p cut'); b.type = 'button';
+  if (m.p.length) { const i = el('img'); i.loading = 'lazy'; i.decoding = 'async'; i.alt = ''; i.src = 'pages/' + m.p[0][4].replace('goodbig', 'good') + '?' + m.v; p.append(i); } else p.append(el('span', 'none', m.soon ? 'No model yet' : 'No 3D model yet, only a drawing in the bag'));
+  b.append(p, el('span', 'nm', m.n), el('span', 'wy', m.wy)); b.onclick = () => look(m, list); return b;
+}
+function drawloot() {
+  if (!L) { $('g-loot').hidden = true; return; } if (!ITEMS.length) items();
+  const fit = m => !word || (m.n + ' ' + m.i + ' ' + m.wy).toLowerCase().includes(word), all = ITEMS.filter(fit), list = all.filter(m => way === null ? !m.soon || word : m.way.includes(way)), few = matchMedia('(max-width:640px)').matches ? 8 : 21, wide = open.has('loot') || word;
+  $('g-loot').hidden = only !== null || !all.length; const now = all.filter(m => !m.soon).length; $('h-loot').textContent = 'To loot and collect · ' + (now ? now : all.length + ', not in the game yet');
+  $('ways').replaceChildren(...[null, 0, 1, 2, 3, 4, 5, 6, 7, 8].map(w => { const n = all.filter(m => w === null ? !m.soon || word : m.way.includes(w)).length, b = el('button', 'chip'); b.type = 'button'; b.append(el('span', '', w === null ? 'Everything' : WAYNAME[w]), el('i', '', n)); b.setAttribute('aria-pressed', way === w); b.onclick = () => { way = w; drawloot(); }; return n || w === way ? b : ''; }).filter(Boolean));
+  $('loot').replaceChildren(...(wide ? list : list.slice(0, few)).map(m => lootcard(m, list)));
+  const more = el('button', 'more', wide ? 'Show fewer' : 'Show all ' + list.length); more.type = 'button'; more.onclick = () => { wide ? open.delete('loot') : open.add('loot'); drawloot(); if (wide) $('g-loot').scrollIntoView(); }; $('lootmore').replaceChildren(...(list.length > few && !word ? [more] : []));
+}
+const RANK = [5, 0, 3, 2, 1, 4], rank = m => (m.p.length ? 0 : m.s > 1 ? 50 : 0) + RANK[m.s] - (m.h === 'best' ? 10 : 0);
+const pickweak = l => { const most = [2, 0, 2, 1], seen = {}, out = []; for (const m of l) { const k = m.g; seen[k] = (seen[k] || 0) + 1; if (seen[k] <= (most[k] || 0)) out.push(m); } const gun = D.items.filter(m => m.i.startsWith('tools-gun') && m.s === 3)[0]; if (gun) out.push(gun); return out.slice(0, 6); };
+// ---- the large view: swipe, drag, arrow keys, buttons or a trackpad go from model to model; the small pictures below show the same model again
+const big = $('big'), track = $('track'), stage = $('stage'), cells = [...track.children], turn = n => (n % reel.length + reel.length) % reel.length;
+let drag = null, busy = false, wheel = 0, wheelAt = 0, held = 0;
+function fill(cell, m, v) {
+  const p = m.p[v], k = m.i + v; if (cell.dataset.k === k) return; cell.dataset.k = k;
+  if (!p) { cell.replaceChildren(el('p', '', m.s === 0 ? 'Planned: there is nothing to see yet' : m.s === 1 ? 'It is being built now' : 'No picture yet')); return; }
+  const i = el('img'); i.alt = m.n + '. ' + p[1]; i.draggable = false; i.width = p[2]; i.height = p[3]; i.style.width = 'auto'; i.style.height = 'auto'; if (p[2] < 700) i.style.minWidth = 'min(100%,' + Math.min(900, p[2] * 1.8) + 'px)'; if (m.loot) i.className = 'cut'; i.src = p[4] ? 'pages/' + p[4] + '?' + m.v : file(p[0]) + '?' + m.v; cell.replaceChildren(i);
+}
+function show(n, v = 0) {
+  spot = turn(n); view = v; const m = reel[spot]; track.className = ''; track.style.transform = '';
+  fill(cells[1], m, v); fill(cells[0], reel[turn(spot - 1)], 0); fill(cells[2], reel[turn(spot + 1)], 0);
+  $('at').textContent = (spot + 1) + ' of ' + reel.length; $('nm').textContent = m.n; const s = $('bst'); s.className = 'st s' + m.s; s.replaceChildren(el('span', 'dot'), document.createTextNode(SHORT[m.s] + (m.z ? ' · ' + m.z : '')));
+  const f = [], line = (a, b) => { if (!b) return; const p = el('p'); if (a) p.append(el('b', '', a + ' ')); p.append(b); f.push(p); };
+  line('', [m.d, m.p[v] ? m.p[v][1] + '.' : ''].filter(Boolean).join(' ')); if (m.loot) { line('', m.soon ? 'Not in the game yet.' : ''); line(m.way[0] === 7 ? '' : m.soon ? '' : 'You find it:', m.wy); if (m.u && m.u.length) line('Needed in:', m.u.join(', ') + '.'); if (m.k) { const a = el('a', '', 'What it is good for, and how it is made'); a.href = 'factories.html#good-' + encodeURIComponent(m.k); line('', a); } } else line('Where:', m.w === 4 ? '' : D.where[m.w] + (m.g === 0 && m.old ? '; the game still has the older figure' : '') + '.'); line('Seen:', m.r); line('Next:', m.x); line('', [m.by ? 'Made by ' + m.by + '.' : '', m.t ? 'Newest picture: ' + day(m.t) + '.' : ''].filter(Boolean).join(' ')); $('facts').replaceChildren(...f);
+  $('strip').hidden = m.p.length < 2; $('strip').replaceChildren(...(m.p.length < 2 ? [] : m.p.map((p, i) => { const b = el('button'), g = el('img'); b.type = 'button'; if (m.loot) g.className = 'cut'; g.src = m.loot ? 'pages/' + p[4].replace('goodbig', 'good') + '?' + m.v : file(p[4] ? m.p[0][0] : p[0], 1) + '?' + m.v; g.alt = ''; b.append(g, p[1]); b.setAttribute('aria-pressed', i === v); b.onclick = () => { const x = $('strip').scrollLeft; show(spot, i); $('strip').scrollLeft = x; }; return b; })));
+  $('words').scrollTop = 0;
+}
+function look(m, list) { reel = list; show(Math.max(0, list.indexOf(m))); if (!big.open) { big.showModal(); history.pushState({ big: 1 }, ''); } }
+function step(d) { if (busy || !big.open) return; busy = true; track.className = 'glide'; track.style.transform = 'translateX(' + -100 * d + '%)'; setTimeout(() => { busy = false; if (big.open) show(spot + d); }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 240); }
+function shut() { drag = null; busy = false; for (const c of cells) { c.replaceChildren(); delete c.dataset.k; } if (big.open) big.close(); if (history.state && history.state.big) history.back(); }
+big.addEventListener('cancel', e => { e.preventDefault(); shut(); }); big.addEventListener('close', shut);
+if (history.state && history.state.big) history.replaceState(null, '');
+addEventListener('popstate', () => { if (big.open) shut(); });       // the phone's back key closes the view, not the page
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('close').onclick = shut;
+big.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); step(d); } }, true);
+stage.addEventListener('pointerdown', e => { if (busy || !e.isPrimary || e.button) return; drag = { x: e.clientX, y: e.clientY, id: e.pointerId, t: performance.now(), on: false, target: e.target }; });
+stage.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x;
+  if (!drag.on && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - drag.y)) { drag.on = true; stage.setPointerCapture(e.pointerId); }
+  if (drag.on) { track.className = ''; track.style.transform = 'translateX(' + dx + 'px)'; }
+});
+const drop = e => {
+  if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x, on = drag.on, quick = performance.now() - drag.t < 350, empty = drag.target === cells[1]; drag = null;
+  if (!on) { if (e.type === 'pointerup' && empty) shut(); return; }                                      // a click beside the picture closes
+  held = performance.now(); if (e.type === 'pointerup' && Math.abs(dx) > (quick ? 30 : stage.clientWidth / 5)) step(dx < 0 ? 1 : -1); else { track.className = 'glide'; track.style.transform = ''; }
+};
+stage.addEventListener('pointerup', drop); stage.addEventListener('pointercancel', drop);
+stage.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); const t = performance.now(); if (t - wheelAt > 250) wheel = 0; wheelAt = t; if (wheel === null) return; wheel += e.deltaX; if (Math.abs(wheel) > 60) { step(wheel > 0 ? 1 : -1); wheel = null; } }, { passive: false });
+let typing; $('find').oninput = e => { clearTimeout(typing); typing = setTimeout(() => { word = e.target.value.trim().toLowerCase(); draw(); }, 150); };
+let phone = matchMedia('(max-width:640px)'); phone.onchange = () => D && draw();
+async function load() {
+  try { const g = await (await fetch('pages/goods.json', { cache: 'no-store' })).json(); if ((!L || g.sig !== L.sig) && !big.open) { L = g; ITEMS = []; if (D) draw(); } } catch (e) { }
+  try { const r = await fetch('pages/models.json', { cache: 'no-store' }), d = await r.json(); if (!D || d.sig !== D.sig) { if (big.open) return; D = d; draw(); } else { D.checked = d.checked; $('foot').textContent = 'The files were read ' + day(D.checked) + '. “In the game” means the version in the playable version, made ' + day(D.game) + '.'; } }
+  catch (e) { if (!D) $('h-all').textContent = 'The list cannot be read at this moment'; }
+}
+load(); setInterval(() => document.hidden || load(), 60000);
+</script>
+</body>
+</html>

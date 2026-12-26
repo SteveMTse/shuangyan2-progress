@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>霜炎传说2 · places</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23257de0'/><path d='M4 24l8-12 5 7 3-4 8 9z' fill='white'/></svg>">
+<style>
+:root{
+  color-scheme:light;
+  --plane:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#5f5f5f; --line:#e7e7e7; --accent:#257de0; --track:#e9eff6; --ring:rgba(11,11,11,.10); --wash:rgba(37,125,224,.10);
+  --game:#2fb457; --test:#f0a020; --new:#b061e6; --plan:#4a9cf0; --idea:#9a9a9a;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --plane:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#a4a4a4; --line:#303030; --accent:#58a4f5; --track:#262b32; --ring:rgba(255,255,255,.10); --wash:rgba(51,140,237,.14);
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--plane);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1{font-size:clamp(28px,4.6vw,42px);line-height:1.12;font-weight:650}
+h2{font-size:22px;line-height:1.3;font-weight:650}
+h3{font-size:17px;line-height:1.35;font-weight:650}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.note{color:var(--ink2);font-size:14px}
+main,.nav ul{max-width:1160px;margin:0 auto;padding:0 20px}
+main{padding-top:26px;padding-bottom:64px;display:grid;gap:34px;grid-template-columns:minmax(0,1fr)}
+.nav{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.nav ul{display:flex;gap:4px;overflow-x:auto}
+.nav a{display:flex;align-items:center;min-height:48px;padding:0 12px;color:var(--ink2);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+.nav a[aria-current]{color:var(--ink);font-weight:650;border-color:var(--accent)}
+.nav li:first-child a{margin-left:-12px}
+.card{background:var(--surface);box-shadow:0 0 0 1px var(--ring);border-radius:14px;padding:20px;min-width:0}
+
+.lead{max-width:62ch;margin-top:10px}
+.bar{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden;margin-top:20px}
+.bar i{display:block;min-width:6px;background:var(--c)}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.keys button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--surface);cursor:pointer}
+.keys button[aria-pressed=true]{border-color:var(--accent);background:var(--wash);font-weight:650}
+.keys b{font-variant-numeric:tabular-nums}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none;display:inline-block}
+.s-game{--c:var(--game)}.s-test{--c:var(--test)}.s-new{--c:var(--new)}.s-plan{--c:var(--plan)}.s-idea{--c:var(--idea)}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink2);white-space:nowrap}
+.tag .dot{width:10px;height:10px}
+.tags{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:3px}
+.newpic{position:absolute;left:8px;top:8px;padding:3px 10px;border-radius:12px;background:rgba(0,0,0,.66);color:#fff;font-size:13px;display:inline-flex;gap:7px;align-items:center}
+
+.jump{display:flex;gap:4px 18px;overflow-x:auto;margin-top:14px}
+.jump a{display:flex;align-items:center;min-height:44px;color:var(--accent);text-decoration:none;white-space:nowrap}.jump a:hover{text-decoration:underline;text-underline-offset:3px}
+@media (min-width:861px){.jump{flex-wrap:wrap}}
+
+.mapbox{overflow-x:auto;border-radius:14px;margin-top:14px;background:#1c3440;overscroll-behavior-x:contain}
+.map{position:relative;min-width:1000px}
+.map img,.map svg{display:block;width:100%;height:auto}
+.map svg{position:absolute;inset:0;height:100%}
+.map button{position:absolute;transform:translate(-50%,-50%);border:2px solid var(--c);border-radius:9px;background:rgba(12,16,18,.82);color:#fff;padding:3px 9px;min-height:44px;font-size:14px;line-height:1.2;font-weight:650;cursor:pointer;white-space:nowrap}
+.map button small{display:block;font-weight:400;font-size:13px;color:#d3dade}
+.map button:hover{background:#000}
+.map button[aria-pressed=true]{background:#fff;color:#111}.map button[aria-pressed=true] small{color:#444}
+.spot{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:22px;margin-top:16px;align-items:start}
+
+.shot{position:relative;display:block;width:100%;padding:0;border:0;background:var(--track);border-radius:12px;overflow:hidden;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.shot.film::after{content:"";position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:rgba(0,0,0,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/34px no-repeat}
+.more{position:absolute;right:8px;bottom:8px;padding:3px 10px;border-radius:12px;background:rgba(0,0,0,.66);color:#fff;font-size:13px}
+.grid{display:grid;gap:26px 20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));margin-top:16px}
+.place h3{margin-top:10px}
+.zh{font-weight:400;color:var(--ink2);margin-left:6px}
+.place p{margin-top:5px;font-size:15px}
+.facts{margin-top:8px;font-size:15px;display:grid;gap:7px}
+.facts div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px}
+.facts dt{color:var(--ink2);font-size:14px;line-height:1.6}
+.rows li{padding:13px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,2.4fr);gap:4px 20px}
+.rows .note{display:block}
+.rows{margin-top:16px}
+.rows+.rows{margin-top:0}
+.head{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline}
+.head+.note{font-size:15px;margin-top:3px}
+
+.three{display:grid;gap:26px 34px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.three ol{margin-top:12px;display:grid;gap:12px}
+.three li{font-size:15px}.three li a{color:inherit;font-weight:650;text-decoration-color:var(--line);text-underline-offset:3px}
+.three li a:hover{text-decoration-color:currentColor}
+.three li .why{display:block;color:var(--ink2)}
+
+.pairs{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));margin-top:16px}
+.cmp{position:relative;border-radius:12px;overflow:hidden;--at:50%;touch-action:pan-y}
+.cmp img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.cmp .b{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+.cmp i{position:absolute;top:0;bottom:0;left:var(--at);width:3px;margin-left:-1px;background:#fff;pointer-events:none}
+.cmp i::after{content:"";position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23222' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/24px no-repeat}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cmp:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.cmp span{position:absolute;top:10px;padding:3px 10px;border-radius:12px;background:rgba(0,0,0,.66);color:#fff;font-size:13px;pointer-events:none}
+.cmp .l{left:10px}.cmp .r{right:10px}
+figcaption{margin-top:7px;font-size:14px;color:var(--ink2)}
+details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";width:9px;height:9px;border:solid var(--ink2);border-width:0 2px 2px 0;transform:rotate(-45deg);flex:none;margin-left:2px}
+details[open]>summary::before{transform:rotate(45deg)}
+.place details>summary{font-size:14px;color:var(--ink2)}
+.fail{padding:14px 18px;border-radius:12px;background:var(--wash)}
+
+#big{border:0;padding:0;background:transparent;inset:0;max-width:none;max-height:none;width:100%;height:100%;margin:0;overflow:hidden;color:#fff;overscroll-behavior:contain}
+#big::backdrop{background:rgba(8,10,12,.96)}
+#big[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#big-stage{position:relative;min-height:0;overflow:hidden;touch-action:pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none}
+#big-track{position:absolute;inset:0}#big-track.glide{transition:transform .24s ease-out}
+#big-track>div{position:absolute;inset:0;display:grid;place-items:center;padding:8px}
+#big-track>div:nth-child(1){transform:translateX(-100%)}#big-track>div:nth-child(3){transform:translateX(100%)}
+#big-track img,#big-track video{max-width:100%;max-height:100%;min-width:0;min-height:0;border-radius:8px;object-fit:contain;-webkit-user-drag:none}
+#big-track video{width:min(100%,1280px);background:#000}
+#big-words{padding:10px 16px max(14px,env(safe-area-inset-bottom));text-align:center;font-size:15px;min-height:74px}
+#big-words b{display:block}#big-words span{color:#d6d8dc}
+#big-words .tag{color:#d6d8dc;font-size:14px}
+#big button{appearance:none;border:0;position:absolute;z-index:2;width:48px;height:48px;border-radius:24px;background:rgba(0,0,0,.55);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center}
+#big button:hover{background:rgba(70,70,70,.85)}#big button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#big-prev{left:12px;top:calc(50% - 60px)}#big-next{right:12px;top:calc(50% - 60px)}#big-close{right:12px;top:12px}
+#big-count{position:absolute;z-index:2;left:12px;top:18px;padding:6px 12px;border-radius:16px;background:rgba(0,0,0,.55);font-variant-numeric:tabular-nums;font-size:14px}
+@media (prefers-reduced-motion:reduce){#big-track.glide{transition:none}}
+
+@media (max-width:860px){.three,.spot{grid-template-columns:minmax(0,1fr)}.rows li{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.nav ul{gap:0}.nav a{padding:0 7px;font-size:15px}.nav li:first-child a{margin-left:-7px}main,.nav ul{padding-left:16px;padding-right:16px}main{gap:30px;padding-top:20px}.card{padding:16px}.mapbox{margin-left:-16px;margin-right:-16px;border-radius:0}.map{min-width:1250px}.jump{margin-right:-16px}
+  #big-prev,#big-next{width:44px;height:44px;background:rgba(0,0,0,.4)}#big-prev{left:6px}#big-next{right:6px}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Pages"><ul><li><a href="./">Progress</a></li><li><a href="stories.html">Stories</a></li><li><a href="places.html" aria-current="page">Places</a></li><li><a href="models.html">3D models</a></li><li><a href="factories.html">Factories</a></li><li><a href="puzzles.html">Puzzles</a></li></ul></nav><script>/* own entry in sight on a phone */{const n=document.querySelector('nav[aria-label="Pages"]'),a=n.querySelector('[aria-current]');for(const e of n.querySelectorAll('a'))e.style.whiteSpace='nowrap',e.style.flex='none';for(let b=a.parentNode;b&&b!==document.body;b=b.parentNode)if(b.scrollWidth>b.clientWidth+1){const r=a.getBoundingClientRect(),q=b.getBoundingClientRect();b.scrollLeft+=r.left+r.width/2-q.left-q.width/2;break}}</script>
+<main>
+  <p class="fail" id="fail" hidden></p>
+  <header>
+    <h1>Places of the game</h1>
+    <p class="lead" id="lead"></p>
+    <div class="bar" id="bar" role="img"></div>
+    <div class="keys" id="keys" role="group" aria-label="Show only places in this state"></div>
+    <nav class="jump" id="jump" aria-label="Groups"></nav>
+  </header>
+
+  <section aria-labelledby="h-map">
+    <h2 id="h-map">The whole land</h2>
+    <p class="note" id="map-note">Tap a region. The green frame is the land you can walk in the game today.</p>
+    <div class="mapbox" id="mapbox" tabindex="0" role="group" aria-label="Map of the land, scrolls sideways on a small screen"><div class="map" id="map"></div></div>
+    <div class="spot" id="spot" aria-live="polite"></div>
+  </section>
+
+  <section class="card three" aria-label="Strongest, weakest, next">
+    <div><h2>Strongest today</h2><ol id="strong"></ol></div>
+    <div><h2>Weakest today</h2><ol id="weak"></ol></div>
+    <div><h2>What comes next</h2><ol id="next"></ol></div>
+  </section>
+
+  <section aria-labelledby="h-pairs" id="pairs-box"><h2 id="h-pairs">Before and after</h2><p class="note">Drag the line. Left: as it is in the game. Right: the new light under water, still in a test copy.</p><div class="pairs" id="pairs"></div></section>
+
+  <div id="groups" style="display:grid;gap:44px;grid-template-columns:minmax(0,1fr)"></div>
+
+  <section aria-labelledby="h-films" id="films-box"><h2 id="h-films">Short films</h2><div class="grid" id="films"></div></section>
+
+  <details class="card"><summary><h2>What I would mend, in this order</h2></summary><ul class="rows" id="mend"></ul></details>
+
+  <p class="note" id="foot" style="max-width:75ch"></p>
+</main>
+
+<dialog id="big" aria-label="Large picture">
+  <div id="big-stage"><div id="big-track"><div></div><div></div><div></div></div></div>
+  <div id="big-words"><b id="big-name"></b><span id="big-text"></span> <span id="big-state"></span></div>
+  <span id="big-count"></span>
+  <button id="big-prev" aria-label="Picture before">‹</button><button id="big-next" aria-label="Next picture">›</button><button id="big-close" aria-label="Close">×</button>
+</dialog>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id), el = (t, c, ...kids) => { const e = document.createElement(t); if (c) e.className = c; e.append(...kids.filter(k => k !== null && k !== undefined && k !== '')); return e; };
+let D, only = '', by = {}, chosen = 'hamlet';
+const ORDER = ['game', 'new', 'test', 'plan', 'idea'], url = f => 'pages/' + encodeURIComponent(f);
+// where a name stands on the map when it is not on its own place: metres
+const LABEL = { shore: [-130, -330], hamlet: [40, 385], plain: [580, -440], midland: [650, 130], eastland: [1160, 360], cliff: [-10, -850], lakes: [690, -1040], salt: [-900, 90], jade: [-1600, 1060], mist: [-2100, -170], fire: [-1960, 1330], wreck: [-2800, -560] };
+const tag = s => el('span', 'tag s-' + s, el('i', 'dot'), D.states[s]);
+const shown = p => !only || p.state === only || (only === 'new' && p.anew);
+const allPics = p => [...p.pics, ...(p.draw ? [p.draw] : [])];
+
+function shot(p, x, n) {                                                   // a picture that opens large
+  const i = el('img'); i.src = url(x.small); i.loading = 'lazy'; i.alt = p.en + ': ' + x.text; i.width = 720; i.height = 405;
+  const b = el('button', 'shot', i, x.state !== p.state && x.state !== 'plan' ? el('span', 'newpic s-' + x.state, el('i', 'dot'), x.state === 'new' ? 'new, not in the game yet' : D.states[x.state]) : null, n > 1 ? el('span', 'more', n + ' pictures') : null); b.type = 'button'; b.onclick = () => look(p.key, x.file); return b;
+}
+function facts(p) {
+  const d = el('dl', 'facts'), row = (t, v) => { if (v) d.append(el('div', '', el('dt', '', t), el('dd', '', v))); };
+  row('Now', p.anew); row('Weak', p.weak); row('Aim', p.plan); row('Next', p.next); return d;
+}
+const title = (p, t = 'h3') => el(t, '', p.en, p.zh ? el('span', 'zh', p.zh) : null);
+const tags = p => el('div', 'tags', tag(p.state), p.anew ? tag('new') : null);
+
+function card(p) {
+  const a = allPics(p), e = el('article', 'place', shot(p, a[0], a.length), title(p), tags(p), el('p', '', p.about)); e.id = p.key;
+  const f = facts(p); if (f.children.length) { const s = el('details', '', el('summary', '', 'Weak points, aim, next step'), f); e.append(s); }
+  return e;
+}
+function row(p) {
+  const e = el('li', '', el('div', '', title(p), tags(p)), el('div', '', p.about, p.plan ? el('span', 'note', p.plan) : null, p.weak ? el('span', 'note', 'Weak: ' + p.weak) : null, p.next ? el('span', 'note', 'Next: ' + p.next) : null, p.state === 'game' ? el('span', 'note', 'Picture follows.') : null)); e.id = p.key; return e;
+}
+function groups() {
+  $('groups').replaceChildren(...D.groups.map(g => {
+    const ps = D.places.filter(p => p.group === g.key && shown(p)); if (!ps.length) return null;
+    const seen = ps.filter(p => allPics(p).length), bare = ps.filter(p => !allPics(p).length), c = g.counts;
+    const s = el('section', '', el('div', 'head', el('h2', '', g.name), ...ORDER.filter(k => c[k]).map(k => { const t = tag(k); t.prepend(c[k] + ' '); return t; })), el('p', 'note', g.line));
+    s.id = 'g-' + g.key;
+    if (seen.length) s.append(el('div', 'grid', ...seen.map(card)));
+    if (bare.length) s.append(el('ul', 'rows', ...bare.map(row)));
+    return s;
+  }).filter(Boolean));
+  $('jump').replaceChildren(...D.groups.filter(g => $('g-' + g.key)).map(g => { const a = el('a', '', g.name); a.href = '#g-' + g.key; return a; }));
+}
+function keys() {
+  $('keys').replaceChildren(...['', ...ORDER].filter(k => !k || D.counts[k]).map(k => {
+    const b = el('button', 's-' + k, k ? el('i', 'dot') : null, k ? D.states[k] : 'All places', el('b', '', String(k ? D.counts[k] : D.total)));
+    b.type = 'button'; b.setAttribute('aria-pressed', String(only === k)); b.onclick = () => { only = only === k ? '' : k; keys(); map(); groups(); reelNew(); }; return b;
+  }));
+}
+function map() {
+  const L = D.land, W = L.x1 - L.x0, H = L.y1 - L.y0, i = el('img'); i.src = url(L.file); i.alt = 'The land from above, north is up'; i.width = L.w; i.height = L.h;
+  const px = (x, y) => [(x - L.x0) / W * 100, (y - L.y0) / H * 100], NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), add = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); svg.append(e); };
+  svg.setAttribute('viewBox', `${L.x0} ${L.y0} ${W} ${H}`); svg.setAttribute('aria-hidden', 'true');
+  const f = L.frame; add('rect', { x: f[0], y: f[1], width: f[2] - f[0], height: f[3] - f[1], fill: 'none', stroke: 'var(--game)', 'stroke-width': 9 });
+  const land = D.places.filter(p => p.group === 'land'), names = land.map(p => {
+    const at = LABEL[p.key] || p.at, [x, y] = px(...at), b = el('button', 's-' + p.state, p.en, el('small', '', p.zh)), far = f[0] <= p.at[0] && p.at[0] <= f[2] && f[1] <= p.at[1] && p.at[1] <= f[3];
+    if (LABEL[p.key] && far) { add('line', { x1: at[0], y1: at[1], x2: p.at[0], y2: p.at[1], stroke: `var(--${p.state})`, 'stroke-width': 7 }); add('circle', { cx: p.at[0], cy: p.at[1], r: 18, fill: `var(--${p.state})`, stroke: '#0c1012', 'stroke-width': 6 }); }
+    b.type = 'button'; b.style.left = x + '%'; b.style.top = y + '%'; b.style.opacity = shown(p) ? 1 : .35; b.setAttribute('aria-pressed', String(p.key === chosen)); b.onclick = () => { chosen = p.key; map.mark(); spot(); $('spot').scrollIntoView({ block: 'nearest' }); }; b.dataset.key = p.key; return b;
+  });
+  $('map').replaceChildren(i, svg, ...names); map.mark = () => names.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.key === chosen)));
+}
+function spot() {
+  const p = by[chosen], a = allPics(p); $('spot').replaceChildren(a.length ? shot(p, a[0], a.length) : el('div'), el('div', 'place', title(p), tags(p), el('p', '', p.about), facts(p)));
+}
+function pairs() {
+  const all = D.places.flatMap(p => p.pairs.map(x => [p, x])); $('pairs-box').hidden = !all.length;
+  $('pairs').replaceChildren(...all.map(([p, x]) => {
+    const a = el('img'), b = el('img', 'b'), r = el('input'), box = el('div', 'cmp'); a.src = url(x.after.file); b.src = url(x.before.file); a.alt = p.en + ', new'; b.alt = p.en + ', as it is in the game'; a.loading = b.loading = 'lazy';
+    r.type = 'range'; r.min = 0; r.max = 100; r.value = 50; r.setAttribute('aria-label', 'Before and after: ' + x.text); r.oninput = () => box.style.setProperty('--at', r.value + '%');
+    box.append(a, b, el('i'), el('span', 'l', 'in the game'), el('span', 'r', 'new'), r); return el('figure', '', box, el('figcaption', '', p.en + ': ' + x.text));
+  }));
+}
+function lists() {
+  const link = x => { const a = el('a', '', x.name); a.href = '#' + x.key; a.onclick = () => { if (only) { only = ''; keys(); map(); groups(); reelNew(); } }; return a; };
+  $('strong').replaceChildren(...D.strong.map(x => el('li', '', link(x), el('span', 'why', x.why), tag(by[x.key].anew && x.state === 'new' ? 'new' : by[x.key].state))));
+  $('weak').replaceChildren(...D.weak.map(x => el('li', '', link(x), el('span', 'why', x.why))));
+  $('next').replaceChildren(...D.next.map(x => el('li', '', x)));
+  $('mend').replaceChildren(...D.mend.map(x => el('li', '', el('div', '', el('h3', '', x.what), el('span', 'note', x.where)), el('div', '', x.do))));
+  $('films-box').hidden = !D.films.length;
+  $('films').replaceChildren(...D.films.map(f => { const i = el('img'); i.src = 'pics/' + encodeURIComponent(f.poster); i.alt = 'Film: ' + f.text; i.loading = 'lazy'; const b = el('button', 'shot film', i); b.type = 'button'; b.onclick = () => look('', f.file); return el('article', 'place', b, el('h3', '', f.text), el('p', '', f.about)); }));
+}
+// ---- the large view, the same as on the main page: every picture in one row, which goes round; swipe, drag, arrow keys, buttons or a trackpad
+let reel = [], at = 0, drag = null, busy = false, held = 0, wheel = 0, wheelAt = 0;
+const big = $('big'), track = $('big-track'), stage = $('big-stage'), cells = [...track.children], turn = n => (n % reel.length + reel.length) % reel.length;
+function reelNew() {
+  reel = D.places.filter(shown).flatMap(p => allPics(p).map(x => ({ key: p.key, file: x.file, src: url(x.file), name: p.en + (p.zh ? '  ' + p.zh : ''), text: x.text, state: x.state })));
+  if (!only || only === 'game') reel.push(...D.films.map(f => ({ key: '', file: f.file, src: 'pics/' + encodeURIComponent(f.file), poster: 'pics/' + encodeURIComponent(f.poster), name: f.text, text: f.about, state: f.state })));
+}
+function fill(cell, p, here) {
+  const id = p.key + '|' + p.file + '|' + here; if (cell.dataset.id === id) return; cell.dataset.id = id;
+  if (p.poster && here) { const v = el('video'); v.controls = v.playsInline = true; v.preload = 'metadata'; v.poster = p.poster; v.src = p.src; cell.replaceChildren(v); v.play().catch(() => {}); }
+  else { const i = el('img'); i.alt = p.name + ': ' + p.text; i.draggable = false; i.src = p.poster || p.src; cell.replaceChildren(i); }
+}
+function show(n) {
+  at = turn(n); const p = reel[at]; track.className = ''; track.style.transform = '';
+  fill(cells[1], p, true); fill(cells[0], reel[turn(at - 1)], false); fill(cells[2], reel[turn(at + 1)], false);
+  $('big-count').textContent = (at + 1) + ' of ' + reel.length; $('big-name').textContent = p.name; $('big-text').textContent = p.text; $('big-state').replaceChildren(tag(p.state));
+}
+function look(key, file) {
+  let n = reel.findIndex(p => p.key === key && p.file === file); if (n < 0) { only = ''; keys(); map(); groups(); reelNew(); n = Math.max(0, reel.findIndex(p => p.key === key && p.file === file)); }
+  show(n); if (!big.open) { big.showModal(); history.pushState({ big: 1 }, ''); }
+}
+function step(d) {
+  if (busy || !big.open) return; busy = true; const v = cells[1].querySelector('video'); if (v) v.pause();
+  track.className = 'glide'; track.style.transform = 'translateX(' + -100 * d + '%)'; setTimeout(() => { busy = false; if (big.open) show(at + d); }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 240);
+}
+function shut() {
+  drag = null; busy = false; for (const c of cells) { const v = c.querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } c.replaceChildren(); delete c.dataset.id; }
+  if (big.open) big.close(); if (history.state && history.state.big) history.back();
+}
+big.addEventListener('cancel', e => { e.preventDefault(); shut(); }); big.addEventListener('close', shut);
+if (history.state && history.state.big) history.replaceState(null, '');
+addEventListener('popstate', () => { if (big.open) shut(); });
+$('big-prev').onclick = () => step(-1); $('big-next').onclick = () => step(1); $('big-close').onclick = shut;
+big.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); step(d); } }, true);
+stage.addEventListener('pointerdown', e => {
+  if (busy || !e.isPrimary || e.button) return; const v = e.target.closest('video'); if (v && e.clientY > v.getBoundingClientRect().bottom - 64) return;
+  drag = { x: e.clientX, y: e.clientY, id: e.pointerId, t: performance.now(), on: false, target: e.target };
+});
+stage.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x;
+  if (!drag.on && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - drag.y)) { drag.on = true; stage.setPointerCapture(e.pointerId); }
+  if (drag.on) { track.className = ''; track.style.transform = 'translateX(' + dx + 'px)'; }
+});
+const drop = e => {
+  if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x, on = drag.on, quick = performance.now() - drag.t < 350, empty = drag.target === cells[1]; drag = null;
+  if (!on) { if (e.type === 'pointerup' && empty) shut(); return; }
+  held = performance.now(); if (e.type === 'pointerup' && Math.abs(dx) > (quick ? 30 : stage.clientWidth / 5)) step(dx < 0 ? 1 : -1); else { track.className = 'glide'; track.style.transform = ''; }
+};
+stage.addEventListener('pointerup', drop); stage.addEventListener('pointercancel', drop);
+stage.addEventListener('click', e => { if (performance.now() - held < 300) { e.preventDefault(); e.stopPropagation(); } }, true);
+stage.addEventListener('wheel', e => {
+  if (e.ctrlKey) return; e.preventDefault(); const now = performance.now(), d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  if (now - wheelAt > 250) wheel = 0; wheelAt = now; wheel += d; if (Math.abs(wheel) > 60 && !busy) { const s = Math.sign(wheel); wheel = -s * 240; step(s); }
+}, { passive: false });
+
+for (const a of document.querySelectorAll('.nav a[href*=".html"]:not([aria-current])')) fetch(a.href, { method: 'HEAD' }).then(r => { a.parentNode.hidden = !r.ok; }).catch(() => {});      // a sister page shows as soon as it exists
+fetch('pages/places.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => {
+  D = d; for (const p of D.places) by[p.key] = p; const c = D.counts;
+  $('lead').textContent = `${D.total} places in ten groups. ${c.game} stand in the game, ${c.test} are built but only in a test copy, ${c.plan + c.idea} are plans. ${c.new} of those in the game are being made anew.`;
+  $('bar').replaceChildren(...['game', 'test', 'plan', 'idea'].filter(k => c[k]).map(k => { const i = el('i', 's-' + k); i.style.flex = c[k]; return i; })); $('bar').setAttribute('aria-label', $('lead').textContent);
+  keys(); map(); spot(); lists(); pairs(); groups(); reelNew();
+  $('foot').textContent = `States are read from the game's own files. Page made ${D.made_at}. Pictures marked "test copy" show places that you cannot visit yet.`;
+  const box = $('mapbox'), L = D.land; box.scrollLeft = (600 - L.x0) / (L.x1 - L.x0) * box.scrollWidth - box.clientWidth / 2;
+  if (location.hash.length > 1) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+}).catch(e => { $('fail').hidden = false; $('fail').textContent = 'The list of places could not be read (' + e.message + '). Load the page again in a moment.'; });
+</script>
+</body>
+</html>

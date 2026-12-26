@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>霜炎传说2 · progress</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23257de0'/><path d='M8 17l6 6 11-13' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<style>
+:root{
+  color-scheme:light;
+  --plane:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#666666; --line:#e7e7e7; --axis:#c2c2c2;
+  --accent:#257de0; --making:#84b9f3; --track:#e9eff6; --wash:rgba(37,125,224,.10); --good:#0aac23; --good-ink:#006c10; --warn:#fbb315;
+  --ring:rgba(11,11,11,.10); --lift:rgba(11,11,11,.035);
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --plane:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --line:#303030; --axis:#474747;
+  --accent:#338ced; --making:#1757ac; --track:#262b32; --wash:rgba(51,140,237,.14); --good:#0aac23; --good-ink:#53c556; --warn:#fbb315;
+  --ring:rgba(255,255,255,.10); --lift:rgba(255,255,255,.05);
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--plane);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.15;font-weight:650;letter-spacing:.01em}
+h2{font-size:18px;line-height:1.35;font-weight:650;text-wrap:balance}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+.top{position:relative;background:#1c2a22;color:#fff;overflow:hidden}
+.top img{display:block;width:100%;height:clamp(190px,25vw,360px);object-fit:cover;object-position:60% 50%}
+.top .veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,14,11,.82),rgba(8,14,11,.30) 55%,rgba(8,14,11,.05))}
+.top .words{position:absolute;left:0;right:0;bottom:0;padding:0 max(20px,calc((100vw - 1160px)/2 + 20px)) 20px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end;justify-content:space-between}
+.top .sub{font-size:15px;opacity:.92}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:14px;opacity:.95}
+.live i{width:9px;height:9px;border-radius:50%;background:#53c556}
+.live.off i{background:var(--warn)}
+
+main{max-width:1160px;margin:0 auto;padding:20px 20px 56px;display:grid;gap:20px}
+.pair{display:grid;gap:20px;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}
+.stack{display:grid;gap:20px;min-width:0}
+.card{background:var(--surface);box-shadow:0 0 0 1px var(--ring);border-radius:14px;padding:20px;min-width:0}
+.note{color:var(--ink2);font-size:14px}
+.hero{font-size:clamp(48px,8vw,68px);line-height:1.08;font-weight:650;letter-spacing:-.02em;margin-top:6px}
+.big{font-size:30px;line-height:1.2;font-weight:650;letter-spacing:-.01em;margin-top:4px}
+.when{margin-top:4px}
+.small + .small{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+
+.steps{list-style:none;margin:18px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.steps .t{color:var(--ink2);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.steps .todo .n{color:var(--ink2)}
+.steps li .meter.thin{grid-column:2/-1;height:4px;margin-top:-4px}
+.steps .now .n{font-weight:600}
+.mark{width:20px;height:20px;flex:none}
+.spin{animation:turn 2.4s linear infinite;transform-origin:50% 50%}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+
+.head{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--ink2);font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:3px}
+
+.parts{margin-top:12px}
+.parts details{border-top:1px solid var(--line)}
+.parts summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(170px,1.15fr) minmax(0,2fr) 92px 112px 16px;gap:4px 18px;align-items:center;padding:12px 0}
+.parts summary::-webkit-details-marker{display:none}
+.parts summary:hover{background:var(--lift)}
+.parts .name{font-weight:600}
+.meter{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden;background:var(--track)}
+.meter b{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0;transition:width .6s}
+.meter b + b{background:var(--making);border-radius:0 4px 4px 0}
+.parts .count{font-variant-numeric:tabular-nums;white-space:nowrap}
+.parts .count em{font-style:normal;color:var(--ink2)}
+.parts .left{color:var(--ink2);font-size:14px;text-align:right}
+.parts .open{width:9px;height:9px;border:solid var(--ink2);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s;justify-self:end}
+.parts details[open] .open{transform:rotate(225deg) translate(-2px,-2px)}
+.parts .inside{padding:0 0 16px}
+.pieces{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.piece{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:7px;font-size:14px;box-shadow:inset 0 0 0 1px var(--line)}
+.piece svg{width:13px;height:13px}
+.piece.todo{color:var(--ink2)}
+.piece.now{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.twins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px 44px;margin-top:14px}
+.twins h3{font-size:16px;margin:0}
+.twins .steps li{align-items:start}
+.steps .sub{display:block;font-weight:400;font-size:14px;color:var(--ink2);margin-top:2px}
+.zh{font-style:normal;font-weight:400;color:var(--ink2)}
+.tales{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.tales li{display:flex;flex-wrap:wrap;gap:6px}
+.tales .piece.now{box-shadow:inset 0 0 0 1px var(--line)}
+.group{font-size:14px;line-height:1.35;font-weight:600;margin-top:16px}
+.group + .pieces{margin-top:6px}
+
+.chart{position:relative;margin-top:12px;touch-action:pan-y}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--ink2);font-size:13px;font-variant-numeric:tabular-nums}
+.chart .end{fill:var(--ink);font-weight:650;font-size:15px}
+.tip{position:absolute;top:0;left:0;pointer-events:none;background:var(--surface);box-shadow:0 0 0 1px var(--ring),0 6px 20px rgba(0,0,0,.16);border-radius:9px;padding:8px 12px;font-size:14px;max-width:270px;opacity:0;transition:opacity .12s}
+.tip strong{display:block;font-size:16px}
+.tip span{color:var(--ink2);display:block}
+.plain{appearance:none;border:0;background:none;color:var(--accent);padding:10px 0;text-align:left;cursor:pointer;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+td,th{text-align:left;padding:6px 12px 6px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{color:var(--ink2);font-weight:500}
+.scroll{max-height:300px;overflow:auto}
+
+.rows{list-style:none;margin:10px 0 0;padding:0}
+.rows li{padding:10px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px}
+.rows .who{color:var(--ink2);font-size:14px;grid-column:1}
+.rows .ago{color:var(--ink2);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+@media (min-width:861px){.rows.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px}}
+
+h3{font-size:15px;line-height:1.35;font-weight:600;color:var(--ink2)}
+.nowgrid{display:grid;gap:20px 44px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+.nowgrid .rows,#jobs-box .rows{margin-top:6px}
+.nowgrid .rows li,#jobs-box .rows li{grid-template-columns:20px minmax(0,1fr) auto;column-gap:12px;align-items:center}
+.nowgrid .rows .who,#jobs-box .rows .who{grid-column:2}
+.gauges{display:grid;gap:14px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.gauges .meter{margin-top:6px}
+.gauges h3{color:var(--ink)}
+.gauges p + .meter{margin-top:4px}
+.gauges .meter + p{margin-top:10px}
+.gauges h3 + p{margin-top:6px}
+.wide{grid-column:1/-1}
+.cores{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:3px;margin-top:8px}
+.cores i{display:flex;align-items:flex-end;height:30px;background:var(--track);border-radius:3px;overflow:hidden}
+.cores b{display:block;width:100%;background:var(--accent)}
+.gauges p{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-variant-numeric:tabular-nums}
+.gauges p span:last-child{color:var(--ink2);white-space:nowrap}
+.space{margin-top:8px}
+.space div{display:grid;grid-template-columns:minmax(170px,1.15fr) minmax(0,2fr) 204px;gap:4px 18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.space .name{font-weight:600}
+.space .count{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.space .count em{font-style:normal;color:var(--ink2)}
+
+.pics{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(46%,270px),1fr));margin-top:10px}
+.album{margin-top:18px}
+.album h3{font-size:16px;margin:0}
+.pics figure{margin:0;min-width:0}
+.pics button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden}
+.pics img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--track)}
+.pics figcaption{margin-top:7px;font-size:14px;color:var(--ink2)}
+.pics figcaption b{color:var(--ink);font-weight:600;display:block}
+#big{border:0;padding:0;background:transparent;inset:0;max-width:none;max-height:none;width:100%;height:100%;margin:0}
+#big::backdrop{background:rgba(8,10,12,.96)}
+#big{overflow:hidden;color:#fff;overscroll-behavior:contain}
+#big[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#big-stage{position:relative;min-height:0;overflow:hidden;touch-action:pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none}
+#big-track{position:absolute;inset:0}#big-track.glide{transition:transform .24s ease-out}
+#big-track>div{position:absolute;inset:0;display:grid;place-items:center;padding:8px}
+#big-track>div:nth-child(1){transform:translateX(-100%)}#big-track>div:nth-child(3){transform:translateX(100%)}
+#big-track img,#big-track video{max-width:100%;max-height:100%;min-width:0;min-height:0;border-radius:8px;object-fit:contain;-webkit-user-drag:none}
+#big-track video{width:min(100%,1280px);background:#000}
+#big-words{padding:10px 16px max(14px,env(safe-area-inset-bottom));text-align:center;font-size:15px;min-height:74px}
+#big-words b{display:block}#big-words span{color:#d6d8dc}
+#big button{appearance:none;border:0;position:absolute;z-index:2;width:48px;height:48px;border-radius:24px;background:rgba(0,0,0,.55);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center}
+#big button:hover{background:rgba(70,70,70,.85)}#big button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#big-prev{left:12px;top:calc(50% - 60px)}#big-next{right:12px;top:calc(50% - 60px)}#big-close{right:12px;top:12px}
+#big-count{position:absolute;z-index:2;left:12px;top:18px;padding:6px 12px;border-radius:16px;background:rgba(0,0,0,.55);font-variant-numeric:tabular-nums;font-size:14px}
+@media (max-width:640px){#big-prev,#big-next{width:42px;height:42px;background:rgba(0,0,0,.4)}#big-prev{left:6px}#big-next{right:6px}}
+@media (prefers-reduced-motion:reduce){#big-track.glide{transition:none}}
+.pics .film{position:relative}.pics .film::after{content:"";position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:rgba(0,0,0,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/34px no-repeat}
+.foot{color:var(--ink2);font-size:14px;max-width:75ch}
+[hidden]{display:none!important}
+
+@media (max-width:860px){.pair,.nowgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  main{padding:14px 12px 40px;gap:14px}.stack{gap:14px}.pair{gap:14px}.card{padding:16px}
+  .top .words{padding-left:16px;padding-right:16px;padding-bottom:14px}
+  .parts summary{grid-template-columns:minmax(0,1fr) auto 16px;gap:8px 12px}
+  .space div{grid-template-columns:minmax(0,1fr) auto}.space .meter{grid-column:1/-1;grid-row:2}
+  .parts .name{grid-column:1}.parts .count{grid-column:2;grid-row:1}.parts .open{grid-column:3;grid-row:1}
+  .parts .meter{grid-column:1/-1;grid-row:2}.parts .left{grid-column:1/-1;grid-row:3;text-align:left}
+}
+.who-works .state{font-size:22px;line-height:1.3;font-weight:650;margin-top:2px}
+.sleep{margin:12px 0;padding:12px 16px;border-radius:12px;border:2px solid var(--line,#8886)}.sleep b{font-size:20px;line-height:1.35}.sleep ul{margin:6px 0 0;padding-left:20px}.sleep.ok{border-color:#1f9d57;background:#1f9d5726}
+.who-works .note{margin-top:4px;max-width:70ch}
+.switch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.switch button{display:grid;gap:2px;align-content:start;text-align:left;min-height:76px;padding:12px 14px;border:1px solid var(--axis);border-radius:10px;background:var(--surface);cursor:pointer}
+.switch button:hover:not(:disabled){border-color:var(--accent);background:var(--wash)}
+.switch button b{font-weight:650}
+.switch button span{font-size:14px;color:var(--ink2)}
+.switch button:disabled{cursor:default;border-style:dashed}
+.switch button:disabled b{color:var(--ink2)}
+.switch button[aria-pressed=true]{border:2px solid var(--accent);border-style:solid;background:var(--wash);padding:11px 13px}
+.switch button[aria-pressed=true] b{color:var(--ink)}
+#ask{margin:auto;max-width:460px;width:calc(100vw - 40px);border:0;border-radius:14px;padding:22px;background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--ring),0 18px 50px rgba(0,0,0,.3)}
+#ask::backdrop{background:rgba(0,0,0,.45)}
+#ask p{margin-top:8px}
+#ask div{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#ask button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--axis);background:var(--surface);cursor:pointer}
+#ask-yes#ask-yes{background:#1f6cc4;border-color:#1f6cc4;color:#fff;font-weight:600}
+@media (max-width:1000px){.switch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.switch{grid-template-columns:1fr}.switch button{min-height:0}}
+.rows .ago b{display:block;color:var(--ink);font-weight:600}
+.rows .ago b.none{color:var(--ink2);font-weight:400}
+.model .state{font-size:22px;line-height:1.3;font-weight:650;margin-top:2px}
+.model .two{display:grid;gap:20px 44px;grid-template-columns:minmax(0,3fr) minmax(0,2fr);margin-top:16px}
+.model .gauges{border:0;padding:0;margin:0;display:block}
+.model .rows li{grid-template-columns:20px minmax(0,1fr) auto;column-gap:12px;align-items:center}.model .rows .who{grid-column:2}
+@media (max-width:860px){.model .two{grid-template-columns:minmax(0,1fr)}}
+#more-pages[hidden],#more-pages a[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="pics/banner.jpg" alt="青霜 rides through the plain towards a mill">
+  <div class="veil"></div>
+  <div class="words">
+    <div><h1>霜炎传说2</h1><p class="sub">Unreal version: what is done, and how long the rest will take</p></div>
+    <p class="live" id="live" role="status"><i></i><span>Loading…</span></p>
+  </div>
+</header>
+
+<main>
+  <!-- pages of their own (Tools/progress/pages); a link shows only when the server can give the page -->
+  <nav id="more-pages" aria-label="More pages" style="display:flex;flex-wrap:wrap;gap:12px">
+    <a href="stories.html" style="flex:1 1 260px;text-decoration:none;color:inherit;padding:14px 20px" class="card"><b style="color:var(--accent);font-weight:650">Stories →</b><br><span class="note">all chapters and missions on one map, what each is about, how far it is</span></a>
+    <a href="places.html" style="flex:1 1 260px;text-decoration:none;color:inherit;padding:14px 20px" class="card"><b style="color:var(--accent);font-weight:650">Places →</b><br><span class="note">regions, towns and houses in pictures, and how far each is</span></a>
+    <a href="models.html" style="flex:1 1 260px;text-decoration:none;color:inherit;padding:14px 20px" class="card"><b style="color:var(--accent);font-weight:650">3D models →</b><br><span class="note">every model with its picture and its state</span></a>
+    <a href="factories.html" style="flex:1 1 260px;text-decoration:none;color:inherit;padding:14px 20px" class="card"><b style="color:var(--accent);font-weight:650">Factories →</b><br><span class="note">what each one needs and what it makes</span></a>
+    <a href="puzzles.html" style="flex:1 1 260px;text-decoration:none;color:inherit;padding:14px 20px" class="card"><b style="color:var(--accent);font-weight:650">Puzzles →</b><br><span class="note">every puzzle with its plan, its hints and how far it is</span></a>
+  </nav>
+  
+  
+  
+  
+  <div class="pair">
+    <section class="card" aria-labelledby="h-first">
+      <h2 id="h-first">First version you can play</h2>
+      <p class="hero" id="first-left">…</p>
+      <p class="when" id="first-when"></p>
+      <p class="note" id="first-about" style="margin-top:8px"></p>
+      <ol class="steps" id="steps"></ol>
+    </section>
+    <div class="stack">
+      <section class="card">
+        <div class="small"><h2>Main story</h2><p class="big" id="story-left">…</p><p class="note" id="story-note"></p></div>
+        <div class="small"><h2>The land still missing</h2><p class="big" id="all-left">…</p><p class="note" id="all-note"></p></div>
+      </section>
+      <section class="card" aria-labelledby="h-news"><div class="head"><h2 id="h-news">News</h2><span class="note" id="checked"></span></div><ul class="rows" id="news"></ul></section>
+    </div>
+  </div>
+
+  <section class="card" aria-labelledby="h-pics" id="pics-card"><div class="head"><h2 id="h-pics">Pictures</h2><span class="note" id="pics-count"></span></div><div id="pics"></div></section>
+
+  <section class="card" aria-labelledby="h-after" id="after-card" hidden>
+    <h2 id="h-after">After that: everything else on the list</h2>
+    <div class="twins" id="after"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-quests" id="quests-card" hidden>
+    <div class="head"><h2 id="h-quests">Side quests in every region</h2>
+      <div class="legend"><span><i style="background:var(--accent)"></i>In the game</span><span><i style="background:var(--making)"></i>Written, not in the game yet</span><span><i style="background:var(--track)"></i>Still to write</span></div></div>
+    <p class="big" id="quests-all" style="margin-top:8px"></p>
+    <p class="note" id="quests-note"></p>
+    <div class="parts" id="quests"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-parts">
+    <div class="head"><h2 id="h-parts">Every part of the game</h2>
+      <div class="legend"><span><i style="background:var(--accent)"></i>Done</span><span><i style="background:var(--making)"></i>Being made now</span><span><i style="background:var(--track)"></i>To come</span></div></div>
+    <p class="note" style="margin-top:4px">Open a line to see every piece in it.</p>
+    <div class="parts" id="parts"></div>
+  </section>
+
+  <div class="pair">
+    <section class="card" aria-labelledby="h-pace">
+      <h2 id="h-pace">Models finished since the evening of 21 December</h2>
+      <p class="note">Monsters, people, clothes, weapons, workshops and buildings</p>
+      <div class="chart" id="chart" tabindex="0" role="img" aria-label="Models finished over time"><div class="tip" id="tip"></div></div>
+      <button class="plain" id="as-table" aria-expanded="false">Show as a table</button>
+      <div class="scroll" id="table" hidden></div>
+    </section>
+    <section class="card" aria-labelledby="h-just"><h2 id="h-just">Just finished</h2><ul class="rows" id="events"></ul></section>
+  </div>
+
+
+  
+
+  <p class="foot">The counts come straight from the game's files. Times are estimates: the next version is the sum of its remaining steps; the missing land follows the pace so far and assumes that the work goes on day and night. Faults found in tests can move them. The page renews itself every ten seconds.</p>
+</main>
+
+
+<dialog id="big" aria-label="Pictures and videos, one after the other"><span id="big-count"></span><button id="big-close" aria-label="Close">×</button><button id="big-prev" aria-label="The one before">‹</button><button id="big-next" aria-label="The next one">›</button><div id="big-stage"><div id="big-track"><div></div><div></div><div></div></div></div><div id="big-words" aria-live="polite"><b id="big-name"></b><span id="big-text"></span></div></dialog>
+
+<script>
+const none = {}, $ = id => document.getElementById(id) || (none[id] = none[id] || document.createElement('div')), NS = 'http://www.w3.org/2000/svg';
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function sv(tag, at, text) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text !== undefined) e.textContent = text; return e; }
+
+function mark(state) {
+  const s = sv('svg', { viewBox: '0 0 20 20', class: 'mark', 'aria-hidden': 'true' });
+  if (state === 'done') s.append(sv('circle', { cx: 10, cy: 10, r: 9, fill: 'var(--good)' }), sv('path', { d: 'M5.8 10.4l2.9 2.9 5.6-6.2', fill: 'none', stroke: '#fff', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  else if (state === 'now') s.append(sv('circle', { cx: 10, cy: 10, r: 8, fill: 'none', stroke: 'var(--track)', 'stroke-width': 3 }), sv('path', { d: 'M10 2a8 8 0 0 1 8 8', fill: 'none', stroke: 'var(--accent)', 'stroke-width': 3, 'stroke-linecap': 'round', class: 'spin' }));
+  else s.append(sv('circle', { cx: 10, cy: 10, r: 8, fill: 'none', stroke: 'var(--axis)', 'stroke-width': 1.6 }));
+  return s;
+}
+const SAYS = { done: 'done', now: 'being made now', todo: 'to come' };
+
+// ---- times in words
+const quarter = m => Math.max(5, m < 60 ? Math.round(m / 5) * 5 : m < 240 ? Math.round(m / 15) * 15 : Math.round(m / 30) * 30);
+const halves = h => { const w = Math.floor(h), f = h - w; return (w || '') + (f >= .75 ? '¾' : f >= .5 ? '½' : f >= .25 ? '¼' : '') || '0'; };
+function span(lo, hi) {                                     // minutes
+  if (hi <= 0) return 'Ready';
+  if (hi <= 90) { const a = quarter(lo), b = quarter(hi); return a === b ? a + ' min' : a + '–' + b + ' min'; }
+  if (hi < 36 * 60) {
+    const step = hi < 300 ? 30 : 60, a = Math.max(step, Math.round(lo / step) * step), b = Math.max(a, Math.round(hi / step) * step);
+    return (a === b ? halves(a / 60) : halves(a / 60) + '–' + halves(b / 60)) + (b === 60 ? ' hour' : ' hours');
+  }
+  const a = Math.max(1, Math.round(lo / 720) / 2), b = Math.max(a, Math.round(hi / 720) / 2);
+  return (a === b ? halves(a) : halves(a) + '–' + halves(b)) + ' days';
+}
+const round5 = t => new Date(Math.round(t / 300) * 300000);
+const clock = t => new Date(t * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+function day(t) {
+  const d = new Date(t * 1000), n = new Date(), days = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5);
+  return days === 0 ? 'today' : days === 1 ? 'tomorrow' : days === -1 ? 'yesterday' : d.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' });
+}
+function between(now, lo, hi) {                              // minutes from now
+  const a = round5(now + lo * 60) / 1000, b = round5(now + hi * 60) / 1000;
+  return day(a) === day(b) ? day(a) + ' between ' + clock(a) + ' and ' + clock(b) : 'between ' + day(a) + ' ' + clock(a) + ' and ' + day(b) + ' ' + clock(b);
+}
+function lasting(s) { const m = Math.floor(s / 60); return m < 1 ? 'just begun' : m < 60 ? 'for ' + m + ' min' : 'for ' + Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; }
+function ago(now, t) {
+  const m = Math.max(0, Math.round((now - t) / 60));
+  return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.floor(m / 60) + ' h' + (m % 60 && m < 600 ? ' ' + m % 60 + ' min' : '') + ' ago' : day(t);
+}
+
+// ---- drawing; every part is only touched when its own data changed
+const seen = {};
+function fresh(name, value) { const s = JSON.stringify(value); if (seen[name] === s) return false; seen[name] = s; return true; }
+
+function draw(d) {
+  const f = d.first, HELPERS = { c_water: ['Waves', 'Light under water', 'Physics of water'], c_map: ['Mini-map'], c_ride: ['Rides and clothes'], c_sit: ['Sitting and standing', 'Climbing'], c_view: ['Camera views'] };
+  for (const s of f.steps) {
+    const own = Math.max(0, ...(d.workers || []).filter(w => (HELPERS[s.id] || []).includes(w.name) && typeof w.until === 'number').map(w => (w.until - d.now) / 60));
+    if (s.state === 'now' && own > s.left) { if (!s.with) { f.low += own - s.left; f.high += 1.5 * (own - s.left); } s.left = own; }
+  }
+  $('h-first').textContent = f.name || 'Next version you can play';
+  $('first-left').textContent = span(f.low, f.high);
+  $('first-when').textContent = !(f.high > 0) ? 'It is in the playable version.' : f.date && f.steps.some(s => s.state === 'now') ? f.date : f.steps.some(s => s.state === 'now') ? 'Ready ' + between(d.now, f.low, f.high) + ', if the tests find nothing serious.' : 'Nobody is working on it at the moment. These are the hours of work left; a date comes back as soon as the work goes on.';
+  $('first-about').textContent = f.about;
+  const long = (d.after || []).flatMap(g => g.items).find(i => i.n.startsWith('Main story'));
+  $('story-left').textContent = d.story.left ? span(d.story.low * 60, d.story.high * 60) : (long && Array.isArray(long.left) ? span(long.left[0], long.left[1]) + (long.s === 'todo' ? ' once started' : '') : 'Original finished');
+  $('story-note').textContent = d.story.left ? d.story.left + ' of ' + d.parts.find(p => p.key === 'story').total + ' steps left.' : 'The test player has played all ' + d.parts.find(p => p.key === 'story').total + ' steps of the original story, and it is in the playable version. The long version of 30 to 35 hours is written as a script: 27 chapters and 5 interludes. It still has to be built into the game; that time is shown here.';
+  $('all-left').textContent = span(d.all.low * 60, d.all.high * 60);
+  $('all-note').textContent = '14 regions and islands with their buildings, at the pace so far. The longer story, and building the new quests into the game, are not counted yet.';
+
+  if (fresh('steps', f.steps.map(s => [s.id, s.name, s.state, Math.round(s.left), s.has, s.all, s.waits]))) {
+    $('steps').replaceChildren(...f.steps.map(s => {
+      const li = el('li', s.state); li.append(mark(s.state), el('span', 'n', s.name), el('span', 't', s.state === 'done' ? (s.at ? clock(s.at) : 'done') : s.waits ? s.waits : (s.all ? (s.has || 0) + ' of ' + s.all + ' · ' : '') + '≈ ' + span(s.left, s.left)));
+      if (s.all && s.state !== 'done') { const m = el('span', 'meter thin'), b = el('b'); b.style.width = Math.min(100, 100 * (s.has || 0) / s.all) + '%'; m.append(b); li.append(m); }
+      li.setAttribute('aria-label', s.name + ', ' + SAYS[s.state]); return li;
+    }));
+  }
+  if (d.mode) who(d.mode, d.now, d.live);
+  if (d.mode) lm_(d.mode.model || {}, d.now);
+  if (d.checked) $('checked').textContent = 'Texts and times checked ' + ago(d.now, d.checked);
+  if (fresh('news', [d.news, Math.floor(d.now / 60)])) $('news').replaceChildren(...d.news.slice(0, 8).map(n => { const li = el('li'); li.append(el('span', '', n[1]), el('span', 'ago', ago(d.now, n[0]))); return li; }));
+  if (fresh('events', [d.events, Math.floor(d.now / 60)])) $('events').replaceChildren(...d.events.slice(0, 5).map(e => { const li = el('li'); li.append(el('span', '', e[2]), el('span', 'ago', ago(d.now, e[0])), el('span', 'who', e[1])); return li; }));
+  const row = (text, since, who, end) => { const li = el('li'); li.append(mark('now'), el('span', '', text), leftBox(end, d.now, since), el('span', 'who', who)); return li; };
+  const idle = text => { const li = el('li'); li.append(mark('todo'), el('span', 'note', text)); return li; };
+  if (fresh('parts', d.parts)) parts(d.parts.filter(p => p.key !== 'quests'));          // the quests have a card of their own
+  if (fresh('after', [d.after, quests.length ? quests.reduce((n, r) => n + r.game + r.written, 0) : 0])) after(d.after || []);
+  if (fresh('series', d.series.length + '/' + Math.floor(d.now / 300))) { series = d.series; chart(); }
+  if (fresh('pics', d.pics)) pics(d.pics);
+  if (fresh('space', d.space)) space(d.space);
+}
+
+function space(s) { }
+
+const openGroups = new Set();
+function after(groups) {
+  $('after-card').hidden = !groups.length;
+  const has = quests.reduce((n, r) => n + r.game + r.written, 0), all = quests.reduce((n, r) => n + r.goal, 0);
+  $('after').replaceChildren(...groups.map(g => {
+    const box = el('div'); box.append(el('h3', '', g.name)); if (g.left) box.append(el('p', 'big', '≈ ' + span(g.left[0], g.left[1]))); if (g.about) box.append(el('p', 'note', g.about));
+    const list = el('ol', 'steps'); list.style.marginTop = '8px';
+    const FEW = 4, going = g.items.filter(i => i.s === 'now'), later = g.items.filter(i => i.s === 'todo'), ended = g.items.filter(i => i.s === 'done'), long = g.items.length > FEW + 2, full = !long || openGroups.has(g.name), pick = full ? g.items : [...going.slice(0, FEW), ...later.slice(0, Math.max(0, FEW - going.length))];
+    list.append(...pick.map(i => {
+      const li = el('li', i.s), text = el('span', 'n', i.n), sub = [i.about, i.doing ? 'Now: ' + i.doing : i.many ? i.many + ' helpers are on it' : '', i.how ? 'Estimate: ' + i.how : ''].filter(Boolean);
+      for (const s of sub) text.append(el('span', 'sub', s));
+      const need = i.left === 'always' ? 'runs all the time' : i.left ? '≈ ' + span(i.left[0], i.left[1]) + (i.s === 'todo' ? ' once started' : '') : '';
+      li.append(mark(i.s), text, el('span', 't', i.s === 'done' ? 'done' : need || (i.s === 'now' ? 'being made' : 'to come')));
+      if (i.q && all) { const m = el('span', 'meter thin'), b = el('b'); b.style.width = 100 * has / all + '%'; m.append(b); li.append(m); }
+      li.setAttribute('aria-label', i.n + ', ' + SAYS[i.s]); return li;
+    }));
+    box.append(list);
+    if (long) { const m = el('button', 'plain', full ? 'Show fewer' : 'Show all ' + g.items.length + ': ' + [going.length ? going.length + ' being made' : '', later.length ? later.length + ' to come' : '', ended.length ? ended.length + ' done' : ''].filter(Boolean).join(', ')); m.onclick = () => { full ? openGroups.delete(g.name) : openGroups.add(g.name); after(groups); }; box.append(m); }
+    return box;
+  }));
+}
+
+let quests = [];
+function showQuests() {
+  const q = quests, sum = k => q.reduce((n, r) => n + r[k], 0), game = sum('game'), written = sum('written'), goal = sum('goal'), full = q.filter(r => r.game + r.written >= 150).length;
+  $('quests-card').hidden = !q.length; if (!q.length) return;
+  $('quests-all').textContent = game + ' in the game, ' + written + ' more written, ' + (goal - game - written) + ' to write';
+  $('quests-note').textContent = 'The goal is at least 150 for each of the ' + q.length + ' regions and islands. ' + full + (full === 1 ? ' has' : ' have') + ' that many in the game or on paper. Quests that can be repeated are not counted. Open a region to see each quest.';
+  const open = new Set([...document.querySelectorAll('#quests details[open]')].map(x => x.dataset.k));
+  $('quests').replaceChildren(...q.map(r => {
+    const box = el('details'); box.dataset.k = r.key;
+    const meter = el('span', 'meter'), a = el('b'), b = el('b'); a.style.width = 100 * r.game / r.goal + '%'; b.style.width = 100 * r.written / r.goal + '%'; if (r.game) meter.append(a); if (r.written) { b.style.background = 'var(--making)'; meter.append(b); }
+    const count = el('span', 'count', r.game + r.written + ' '); count.append(el('em', '', 'of ' + r.goal));
+    const line = el('summary'), name = el('span', 'name', r.name + ' '); name.append(el('em', 'zh', r.zh)); line.title = r.game + ' in the game, ' + r.written + ' written, ' + (r.goal - r.game - r.written) + ' to write';
+    line.append(name, meter, count, el('span', 'left', r.game + ' in the game'), el('span', 'open'));
+    const inside = el('div', 'inside');
+    const fill = () => {
+      if (inside.childNodes.length) return;
+      inside.append(el('p', 'note', (r.built ? 'The land is in the game. ' : 'The land is still to be built; its quests come with it. ') + r.kinds.map(([k, n]) => k + ' ' + n).join(' · ')));
+      const all = el('ul', 'tales');
+      for (const tale of r.tales) { const li = el('li'); for (const i of tale) { const c = el('span', 'piece ' + i.s); c.append(mark(i.s === 'done' ? 'done' : 'todo'), el('span', '', i.e || i.n)); c.title = i.n + ' · ' + i.k + (i.s === 'done' ? ' · in the game' : ' · written'); li.append(c); } all.append(li); }
+      inside.append(all);
+    };
+    box.ontoggle = () => { if (box.open) fill(); }; if (open.has(r.key)) { box.open = true; fill(); }
+    box.append(line, inside); return box;
+  }));
+}
+async function readQuests() {
+  try { const r = await fetch('quests.json', { cache: 'no-store' }); if (!r.ok) return; const d = await r.json(); if (d.regions && JSON.stringify(d.regions) !== JSON.stringify(quests)) { quests = d.regions; showQuests(); renew(); } } catch (e) { /* the next round tries again */ }
+}
+
+function parts(list) {
+  const open = new Set([...document.querySelectorAll('#parts details[open]')].map(x => x.dataset.k));
+  $('parts').replaceChildren(...list.map(p => {
+    const box = el('details'); box.dataset.k = p.key; box.open = open.has(p.key);
+    const making = p.items.filter(i => i.s === 'now').reduce((n, i) => n + (i.w || 1), 0);
+    const meter = el('span', 'meter'), a = el('b'), b = el('b'); a.style.width = 100 * p.done / p.total + '%'; meter.append(a);
+    if (making) { b.style.width = 100 * making / p.total + '%'; meter.append(b); }
+    const count = el('span', 'count', p.done + ' '); count.append(el('em', '', 'of ' + p.total));
+    const line = el('summary');
+    line.title = p.done + ' done, ' + making + ' being made now, ' + (p.total - p.done - making) + ' to come';
+    line.append(el('span', 'name', p.name), meter, count, el('span', 'left', p.done >= p.total ? 'done' : p.left_h ? '≈ ' + span(p.left_h * 60, p.left_h * 60) : p.how || ''), el('span', 'open'));
+    const inside = el('div', 'inside'); inside.append(el('p', 'note', p.about + (p.left_h ? ' · ' + p.how : '')));
+    const chip = i => { const c = el('span', 'piece ' + i.s); c.append(mark(i.s), el('span', '', (i.n || i.k) + (i.w ? ' (' + i.w + ' steps)' : i.e ? ' (' + i.e + ')' : ''))); c.setAttribute('aria-label', (i.n || i.k) + ', ' + SAYS[i.s]); return c; };
+    const groups = new Map(); for (const i of p.items) { const g = i.g || ''; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(i); }
+    for (const [g, list] of groups) {                           // one list; or one for every region, where the pieces name theirs
+      if (g) inside.append(el('h3', 'group', g + ' · ' + list.filter(i => i.s === 'done').length + ' of ' + list.length));
+      const all = el('div', 'pieces'); for (const s of ['now', 'done', 'todo']) for (const i of list) if (i.s === s) all.append(chip(i));
+      inside.append(all);
+    }
+    box.append(line, inside); return box;
+  }));
+}
+
+// ---- the line of finished models
+let series = [], at = null;
+function chart() {
+  const box = $('chart'), W = Math.max(300, box.clientWidth), H = W < 480 ? 210 : 260, L = 40, R = 46, T = 14, B = 28;
+  box.querySelector('svg')?.remove();
+  if (series.length < 2) return;
+  const t0 = series[0][0], t1 = series[series.length - 1][0], top = series[series.length - 1][1];
+  const step = [10, 20, 25, 50, 100, 200, 250, 500].find(s => top / s <= 4.6) || 1000, max = Math.ceil(top * 1.04 / step) * step;
+  const X = t => L + (t - t0) / (t1 - t0) * (W - L - R), Y = n => H - B - n / max * (H - T - B);
+  const s = sv('svg', { viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' });
+  for (let n = 0; n <= max; n += step) s.append(sv('line', { x1: L, x2: W - R, y1: Y(n), y2: Y(n), stroke: n ? 'var(--line)' : 'var(--axis)', 'stroke-width': 1 }), sv('text', { x: L - 8, y: Y(n) + 4.5, 'text-anchor': 'end' }, n));
+  const hours = [1, 2, 3, 6, 12, 24, 48].find(h => (t1 - t0) / 3600 / h <= (W < 480 ? 4 : 7)) || 96, d0 = new Date(t0 * 1000); d0.setMinutes(0, 0, 0);
+  for (let d = new Date(d0); d / 1000 <= t1; d.setHours(d.getHours() + 1)) { const t = d / 1000; if (t < t0 || d.getHours() % Math.min(hours, 24)) continue; if (X(t) > W - R - 14) continue; s.append(sv('text', { x: X(t), y: H - 7, 'text-anchor': 'middle' }, clock(t))); }
+  let p = `M${X(series[0][0])} ${Y(series[0][1])}`; for (const q of series.slice(1)) p += `L${X(q[0]).toFixed(1)} ${Y(q[1]).toFixed(1)}`;
+  s.append(sv('path', { d: p + `L${X(t1)} ${Y(0)}L${X(t0)} ${Y(0)}Z`, fill: 'var(--wash)' }), sv('path', { d: p, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+  const hair = sv('line', { y1: T, y2: H - B, stroke: 'var(--axis)', 'stroke-width': 1, opacity: 0 }), dot = sv('circle', { r: 5, cx: X(t1), cy: Y(top), fill: 'var(--accent)', stroke: 'var(--surface)', 'stroke-width': 2 });
+  s.append(hair, dot, sv('text', { x: X(t1) + 10, y: Y(top) + 5, class: 'end' }, top)); box.append(s);
+  box.setAttribute('aria-label', 'Models finished over time: ' + top + ' by ' + clock(t1));
+  const show = i => {
+    at = i; const q = series[i], x = X(q[0]) / W * box.clientWidth, tip = $('tip');
+    hair.setAttribute('x1', X(q[0])); hair.setAttribute('x2', X(q[0])); hair.setAttribute('opacity', 1); dot.setAttribute('cx', X(q[0])); dot.setAttribute('cy', Y(q[1]));
+    tip.replaceChildren(el('strong', '', q[1] + ' models'), el('span', '', day(q[0]) + ' ' + clock(q[0]) + (i ? ', ' + (q[1] - series[i - 1][1]) + ' more than before' : '')));
+    tip.style.opacity = 1; const w = tip.offsetWidth; tip.style.transform = `translate(${Math.max(0, Math.min(box.clientWidth - w, x > box.clientWidth / 2 ? x - w - 12 : x + 12))}px, 6px)`;
+  };
+  const hide = () => { at = null; $('tip').style.opacity = 0; hair.setAttribute('opacity', 0); dot.setAttribute('cx', X(t1)); dot.setAttribute('cy', Y(top)); };
+  box.onpointermove = box.onpointerdown = e => { const r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W; let best = 0; series.forEach((q, i) => { if (Math.abs(X(q[0]) - x) < Math.abs(X(series[best][0]) - x)) best = i; }); show(best); };
+  box.onpointerleave = hide; box.onblur = hide; box.onfocus = () => { if (box.matches(':focus-visible')) show(series.length - 1); };
+  box.onkeydown = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); show(Math.max(0, Math.min(series.length - 1, (at ?? series.length - 1) + (e.key === 'ArrowLeft' ? -1 : 1)))); } };
+  const t = el('table'), h = el('tr'); h.append(el('th', '', 'Time'), el('th', '', 'Models finished')); t.append(h);
+  for (const q of [...series].reverse()) { const r = el('tr'); r.append(el('td', '', day(q[0]) + ' ' + clock(q[0])), el('td', '', q[1])); t.append(r); }
+  $('table').replaceChildren(t);
+}
+$('as-table').onclick = () => { const t = $('table'); t.hidden = !t.hidden; $('as-table').textContent = t.hidden ? 'Show as a table' : 'Hide the table'; $('as-table').setAttribute('aria-expanded', !t.hidden); };
+let wait; addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(chart, 150); });
+
+const ORDER = ['Videos', 'Weather', 'Caves', 'Main story', 'Palace and city', 'Long side missions', 'New in the making', 'Fights and skills', 'Regions and places', 'Rooms and buildings', 'People', 'Monsters and animals', 'Goods, clothes and pages of the game'], wide = new Set();
+function pics(list) {
+  const films = list.filter(p => p.poster).length; $('pics-card').hidden = !list.length; $('pics-count').textContent = (films ? films + (films === 1 ? ' video and ' : ' videos and ') : '') + (list.length - films) + ' pictures. Open one, then swipe left or right.';
+  const groups = new Map(); for (const p of list) { const g = p.group || 'More'; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(p); }
+  const rank = g => { const n = ORDER.indexOf(g); return n < 0 ? 99 : n; }, few = innerWidth < 640 ? 4 : 6;
+  const sorted = [...groups].sort((a, b) => rank(a[0]) - rank(b[0])); reel = sorted.flatMap(x => x[1]);
+  $('pics').replaceChildren(...sorted.map(([g, all]) => {
+    const box = el('div', 'album'), grid = el('div', 'pics'), one = p => {
+      const f = el('figure'), b = el('button'), i = el('img'), c = el('figcaption'); i.src = 'pics/' + encodeURIComponent(p.poster || p.file); i.loading = 'lazy'; i.alt = (p.poster ? 'Video: ' : '') + p.name; if (p.poster) b.className = 'film'; b.append(i);
+      b.onclick = () => look(p.file);
+      c.append(el('b', '', p.name), p.about || ''); f.append(b, c); return f;
+    };
+    grid.append(...(wide.has(g) ? all : all.slice(0, few)).map(one));
+    if (groups.size > 1) box.append(el('h3', '', g + ' · ' + all.length));
+    box.append(grid);
+    if (all.length > few) { const m = el('button', 'plain', wide.has(g) ? 'Show fewer' : 'Show all ' + all.length); m.onclick = () => { wide.has(g) ? wide.delete(g) : wide.add(g); pics(list); }; box.append(m); }
+    return box;
+  }));
+}
+// ---- the large view: every picture and video of the page in one row, which goes round; swipe, drag, arrow keys, buttons or a trackpad
+let reel = [], spot = 0, drag = null, busy = false, wheel = 0, wheelAt = 0;
+const big = $('big'), track = $('big-track'), stage = $('big-stage'), cells = [...track.children], turn = n => (n % reel.length + reel.length) % reel.length;
+function fill(cell, p, here) {
+  if (cell.dataset.file !== p.file || cell.dataset.here !== String(here)) {
+    cell.dataset.file = p.file; cell.dataset.here = here; const url = 'pics/' + encodeURIComponent(p.file);
+    if (p.poster && here) { const v = el('video'); v.controls = v.playsInline = true; v.preload = 'metadata'; v.poster = 'pics/' + encodeURIComponent(p.poster); v.src = url; cell.replaceChildren(v); v.play().catch(() => {}); }
+    else { const i = el('img'); i.alt = p.name; i.draggable = false; i.src = p.poster ? 'pics/' + encodeURIComponent(p.poster) : url; cell.replaceChildren(i); }
+  }
+}
+function show(n) {
+  spot = turn(n); const p = reel[spot]; track.className = ''; track.style.transform = '';
+  fill(cells[1], p, true); fill(cells[0], reel[turn(spot - 1)], false); fill(cells[2], reel[turn(spot + 1)], false);
+  $('big-count').textContent = (spot + 1) + ' of ' + reel.length; $('big-name').textContent = p.name; $('big-text').textContent = p.about || '';
+}
+function look(file) { show(Math.max(0, reel.findIndex(p => p.file === file))); if (!big.open) { big.showModal(); history.pushState({ big: 1 }, ''); } stage.focus?.(); }
+function step(d) {
+  if (busy || !big.open) return; busy = true; const v = cells[1].querySelector('video'); if (v) v.pause();
+  track.className = 'glide'; track.style.transform = 'translateX(' + -100 * d + '%)'; setTimeout(() => { busy = false; if (big.open) show(spot + d); }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 240);
+}
+function shut() {                                                         // at once, not only when the browser says that it is closed: a video must not play on
+  drag = null; busy = false; for (const c of cells) { const v = c.querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } c.replaceChildren(); delete c.dataset.file; }
+  if (big.open) big.close(); if (history.state && history.state.big) history.back();
+}
+big.addEventListener('cancel', e => { e.preventDefault(); shut(); }); big.addEventListener('close', shut);
+if (history.state && history.state.big) history.replaceState(null, '');      // the page was loaded again while a picture was open
+addEventListener('popstate', () => { if (big.open) shut(); });       // the phone's back key closes the view, not the page
+$('big-prev').onclick = () => step(-1); $('big-next').onclick = () => step(1); $('big-close').onclick = shut;
+big.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); step(d); } }, true);
+stage.addEventListener('pointerdown', e => {
+  if (busy || !e.isPrimary || e.button) return;
+  const v = e.target.closest('video'); if (v && e.clientY > v.getBoundingClientRect().bottom - 64) return;      // the video's own bar
+  drag = { x: e.clientX, y: e.clientY, id: e.pointerId, t: performance.now(), on: false, target: e.target };
+});
+stage.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x;
+  if (!drag.on && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - drag.y)) { drag.on = true; stage.setPointerCapture(e.pointerId); }
+  if (drag.on) { track.className = ''; track.style.transform = 'translateX(' + dx + 'px)'; }
+});
+const drop = e => {
+  if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x, on = drag.on, quick = performance.now() - drag.t < 350, empty = drag.target === cells[1]; drag = null;
+  if (!on) { if (e.type === 'pointerup' && empty) shut(); return; }                                      // a click beside the picture closes
+  held = performance.now(); if (e.type === 'pointerup' && Math.abs(dx) > (quick ? 30 : stage.clientWidth / 5)) step(dx < 0 ? 1 : -1); else { track.className = 'glide'; track.style.transform = ''; }
+};
+let held = 0; stage.addEventListener('pointerup', drop); stage.addEventListener('pointercancel', drop);
+stage.addEventListener('click', e => { if (performance.now() - held < 300) { e.preventDefault(); e.stopPropagation(); } }, true);      // the end of a swipe does not also press the video
+stage.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); const t = performance.now(); if (t - wheelAt > 250) wheel = 0; wheelAt = t; if (wheel === null) return; wheel += e.deltaX; if (Math.abs(wheel) > 60) { step(wheel > 0 ? 1 : -1); wheel = null; } }, { passive: false });
+let card = null, cardAt = null;
+// the time left: the hour of the end in seconds, 'over', 'stays', or nothing
+const needs = (end, now) => end === 'stays' ? 'runs all the time' : end === 'over' ? 'longer than usual' : !end ? 'no time known yet' : end - now < 90 ? (end - now < -120 ? 'longer than usual' : 'almost done') : '≈ ' + (m => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m < 600 && Math.round(m % 60 / 5) * 5 % 60 ? ' ' + Math.round(m % 60 / 5) * 5 + ' min' : ''))(Math.round((end - now) / 60)) + ' left';
+const leftBox = (end, now, since) => { const s = el('span', 'ago'); s.append(el('b', typeof end === 'number' || end === 'over' ? '' : 'none', needs(end, now)), since ? lasting(now - since) : ''); return s; };
+const many = n => n.toLocaleString('en-US');
+const GOODS = { cartridge: 'pistol cartridge', riflecartridge: 'rifle cartridge', shotshell: 'shotgun shell', longshell: 'long shell', ball: 'lead ball', gall: 'snake gall', sting: 'scorpion sting' };
+const plainName = n => n.replace(/^Model: good (\S+)/, (_, k) => 'Model of a good: ' + (GOODS[k] || k)), plainState = s => s.replace(/^gave up/, 'Given up, Claude decides what next');
+let allTasks = false;
+function lm_(m, now) { }
+function macs(M, now) { }
+function bars() { }
+$('lm_-all').onclick = () => { allTasks = !allTasks; seen['lm_-tasks'] = ''; renew(); };
+$('lm_-as-table').onclick = () => { const t = $('lm_-table'); t.hidden = !t.hidden; $('lm_-as-table').textContent = t.hidden ? 'Show as a table' : 'Hide the table'; $('lm_-as-table').setAttribute('aria-expanded', !t.hidden); };
+let waitBars; addEventListener('resize', () => { clearTimeout(waitBars); waitBars = setTimeout(bars, 150); });
+
+// ---- who works: the three buttons
+const ASK = {};
+let asked = '';
+function who(m, now, live) { 
+}
+for (const k in ASK) $('to-' + k).onclick = () => { asked = k; $('ask-title').textContent = ASK[k][0]; $('ask-text').textContent = ASK[k][1]; $('ask-yes').textContent = ASK[k][2]; $('ask').showModal(); };
+let last = 0;
+async function renew() {
+  try {
+    const r = await fetch('data.json', { cache: 'no-store' }); if (!r.ok) throw 0;
+    const d = await r.json(); if (!d.parts) throw 0; try { draw(d); } catch (e) { console.error('drawing', e); } last = Date.now(); $('live').classList.remove('off');
+  } catch (e) { console.error(e); $('live').classList.add('off'); }
+  say();
+}
+function say() {
+  const s = Math.round((Date.now() - last) / 1000), off = $('live').classList.contains('off');
+  $('live').lastElementChild.textContent = off ? 'The page could not load its data' : !last ? 'Loading…' : 'State of 25 December 2026, 23:28';
+}
+renew(); readQuests();
+
+</script>
+</body>
+</html>
