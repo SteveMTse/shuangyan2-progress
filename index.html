@@ -500,7 +500,7 @@ function draw(d) {
   $('story-left').textContent = d.story.left ? span(d.story.low * 60, d.story.high * 60) : (long && Array.isArray(long.left) ? span(long.left[0], long.left[1]) + (long.s === 'todo' ? ' once started' : '') : 'Original finished');
   $('story-note').textContent = d.story.left ? d.story.left + ' of ' + d.parts.find(p => p.key === 'story').total + ' steps left.' : 'The test player has played all ' + d.parts.find(p => p.key === 'story').total + ' steps of the original story, and it is in the playable version. The long version of 30 to 35 hours is written as a script: 27 chapters and 5 interludes. It still has to be built into the game; that time is shown here.';
   $('all-left').textContent = span(d.all.low * 60, d.all.high * 60);
-  $('all-note').textContent = '14 regions and islands with their buildings, at the pace so far. The longer story, and building the new quests into the game, are not counted yet.';
+  $('all-note').textContent = '14 regions and islands with their buildings, at the pace so far. The five new islands, the longer story, and building the new quests into the game, are not counted yet.';
 
   if (fresh('steps', f.steps.map(s => [s.id, s.name, s.state, Math.round(s.left), s.has, s.all, s.waits]))) {
     $('steps').replaceChildren(...f.steps.map(s => {
@@ -731,7 +731,7 @@ async function renew() {
 }
 function say() {
   const s = Math.round((Date.now() - last) / 1000), off = $('live').classList.contains('off');
-  $('live').lastElementChild.textContent = off ? 'The page could not load its data' : !last ? 'Loading…' : 'State of 26 December 2026, 16:13';
+  $('live').lastElementChild.textContent = off ? 'The page could not load its data' : !last ? 'Loading…' : 'State of 26 December 2026, 16:35';
 }
 renew(); readQuests();
 
