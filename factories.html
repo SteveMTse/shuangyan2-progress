@@ -57,6 +57,8 @@ nav.pages a:hover{background:var(--wash)}nav.pages a[aria-current]{background:va
 .g .n{display:block;font-size:12.5px;line-height:1.25;margin-top:2px;overflow-wrap:anywhere}
 .cost{display:flex;flex-wrap:wrap;gap:4px}
 .lk{font-size:14px;margin-top:10px;color:var(--ink2)}.lk a{white-space:nowrap}
+.n20{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.n20 button{appearance:none;border:0;padding:0;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);border-radius:10px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;display:flex;flex-direction:column}.n20 button:hover{background:var(--wash)}.n20 img,.n20 .no{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--pic)}.n20 .no{display:grid;place-items:center;color:var(--ink2);font-size:14px;padding:8px;text-align:center}.n20 b{font-weight:600;padding:9px 12px 0}.n20 small{color:var(--ink2);font-size:13px;padding:2px 12px 10px}
+.f .more{display:grid;grid-template-columns:1fr 1fr;gap:2px}.f .more img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--pic)}
 .steps{list-style:none;padding:0;display:grid;gap:12px;margin-top:12px}.steps li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 14px;align-items:start;border-top:1px solid var(--line);padding-top:12px}
 .steps b{font-weight:600;padding-top:8px}
 .two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
@@ -235,6 +237,7 @@ if (location.hash === '#harvest') setTimeout(async () => {
     <input id="find" type="search" placeholder="Look for a factory or a good" aria-label="Look for a factory or a good" autocomplete="off">
     <p class="note" id="found" role="status" style="margin-top:8px" hidden></p>
   </section>
+  <section class="card" id="new20" aria-labelledby="h-new" hidden><h2 id="h-new">Twenty new factories</h2><p class="note" style="margin-top:6px">the author asked for these on 25 December. None of them is in the game yet: they come right after version C.</p><p class="note" style="margin:4px 0 12px">All of them belong to the years 1850 to 1900: brick, iron, steam, belts and hand work. No electric motors, no plastic, no motor cars.</p><div class="n20" id="n20"></div></section>
   <section class="card" id="order" aria-labelledby="h-order"><h2 id="h-order">A good order to build them</h2><p class="note">Each row can be paid with what you gather and what the rows above make.</p><ol class="steps" id="steps"></ol></section>
   <div id="list"></div>
   <div class="two" id="rest"><section class="card"><h2>Upgrades</h2><p style="margin-top:6px">In the game a factory has 5 levels. Each level adds half of the first speed, so level 5 works three times as fast. The Storehouse holds 40 of each good per level.</p><p style="margin-top:8px">the author asked for up to 50 levels, for speed and for storage. That is planned, nothing of it is built yet.</p></section>
@@ -253,12 +256,14 @@ function row(r, later) {
   return el('div', 'r' + (r.later && !later ? ' later' : ''), r.later && !later ? el('div', 'lt', 'Planned, not in the game yet') : null, el('div', 'from', ...r.t.map(([k, n]) => tile(k, n))), el('div', 'ar', el('b', '', '→'), r.s ? time(r.s) : null), to);
 }
 const links = (a, l) => { if (!l.length) return null; const p = el('p', 'lk', a + ' '); l.forEach((f, i) => { const x = el('a', '', f.n); x.href = '#f-' + f.k; x.onclick = e => { e.preventDefault(); jump(f.k); }; p.append(i ? ', ' : '', x); }); return p; };
-function jump(k) { const f = D.factories.find(f => f.k === k); if (good_.open) shut(1); if (f) show = f.later ? (show === 'now' ? 'all' : show) : (show === 'plan' ? 'all' : show); word = ''; $('find').value = ''; draw(); const c = $('f-' + k); if (c) { c.scrollIntoView(); c.focus({ preventScroll: true }); } history.replaceState(null, '', '#f-' + k); }
+function jump(k) { const f = D.factories.find(f => f.k === k); if (good_.open) shut(1); if (f) show = f.new ? (show === 'all' ? show : 'new') : f.later ? (show === 'plan' ? show : 'all') : (show === 'now' ? show : 'all'); word = ''; $('find').value = ''; draw(); const c = $('f-' + k); if (c) { c.scrollIntoView(); c.focus({ preventScroll: true }); } history.replaceState(null, '', '#f-' + k); }
 function gives(f) { const s = new Set(); for (const r of f.r) if (r.o) s.add(r.o); return s; }
 function card(f, own) {
   const s = el('section', 'card f'), b = el('div', 'in'), p = (f.p || [])[0]; s.id = 'f-' + f.k; s.tabIndex = -1; s.setAttribute('aria-label', f.n);
   if (p) { const i = el('img', 'ph'); i.src = 'pages/models_' + p[0] + '.jpg'; i.alt = f.n; i.loading = 'lazy'; i.width = p[2]; i.height = p[3]; s.append(i); }
-  b.append(el('h2', '', f.n, el('span', '', f.z))); if (f.later) b.append(el('p', 'd', 'Planned, not in the game yet.' + (p ? ' The house is modeled.' : ''))); if (f.d) b.append(el('p', 'd', f.d));
+  if (f.new && f.p.length > 1) s.append(el('div', 'more', ...f.p.slice(1).map(q => { const i = el('img'); i.src = 'pages/models_' + q[0] + '.jpg'; i.alt = f.n; i.loading = 'lazy'; return i; })));
+  b.append(el('h2', '', f.n, el('span', '', f.z))); if (f.later) b.append(el('p', 'd', f.new ? (f.test ? 'New, being tested in a copy of the game. Not in the game yet.' : 'New and planned. ' + (f.p.length ? 'The building is modeled' : 'The building is not modeled yet') + ', and the numbers may still change.') : 'Planned, not in the game yet.' + (p ? ' The house is modeled.' : ''))); if (f.d) b.append(el('p', 'd', f.d));
+  if (f.e) b.append(el('h3', '', 'Of its time'), el('p', 'd', f.e));
   if (f.c && f.c.length) b.append(el('h3', '', 'To build it' + (f.s ? ', ' + f.s : '')), el('div', 'cost', ...f.c.map(([k, n]) => tile(k, n))));
   if (f.r.length) { b.append(el('h3', '', own ? 'What you make there' : 'What goes in, and what comes out')); const hit = r => !word || own || fit(f) || [r.o, ...r.t.map(t => t[0])].some(k => k && has(k)); f.r.filter(hit).forEach(r => b.append(row(r, f.later))); }
   else if (!own) b.append(el('p', 'd', f.k === 'trader' ? 'Takes any finished good and gives you money.' : f.k === 'store' ? 'Holds the goods of all factories.' : ''));
@@ -270,10 +275,11 @@ function card(f, own) {
 }
 const has = k => (name(k) + ' ' + ((D.goods[k] || {}).z || '')).toLowerCase().includes(word), fit = f => (f.n + ' ' + f.z).toLowerCase().includes(word);
 function draw() {
-  const now = D.factories.filter(f => !f.later), plan = D.factories.filter(f => f.later), all = D.hand;
+  const now = D.factories.filter(f => !f.later), plan = D.factories.filter(f => f.later && !f.new), fresh = D.factories.filter(f => f.new), all = D.hand;
+  $('new20').hidden = !!word || !fresh.length || (show !== 'now' && show !== 'new'); $('n20').replaceChildren(...fresh.map(f => { const q = el('button', '', f.p.length ? Object.assign(el('img'), { src: 'pages/models_' + f.p[0][0] + '.jpg', alt: '', loading: 'lazy' }) : el('span', 'no', 'Planned, not modeled yet'), el('b', '', f.n), el('small', '', f.test ? 'Building is modeled, being tested' : f.p.length ? 'Building is modeled, not tested yet' : f.z)); q.type = 'button'; q.onclick = () => jump(f.k); return q; }));
   $('h-all').textContent = now.length + ' factories in the game, with ' + now.reduce((a, f) => a + f.r.filter(r => !r.later).length, 0) + ' recipes';
-  $('which').replaceChildren(...[['now', 'In the game', now.length], ['plan', 'Planned', plan.length], ['own', 'You make it yourself', all.length], ['all', 'All', now.length + plan.length + all.length]].map(([k, t, n]) => { const b = el('button', 'chip', t, el('i', '', String(n))); b.type = 'button'; b.setAttribute('aria-pressed', show === k); b.onclick = () => { show = k; draw(); }; return b; }));
-  let l = [...(show === 'now' || show === 'all' ? now : []), ...(show === 'plan' || show === 'all' ? plan : [])], h = show === 'own' || show === 'all' ? all : [];
+  $('which').replaceChildren(...[['now', 'In the game', now.length], ['new', 'Twenty new', fresh.length], ['plan', 'Planned', plan.length], ['own', 'You make it yourself', all.length], ['all', 'All', now.length + fresh.length + plan.length + all.length]].map(([k, t, n]) => { const b = el('button', 'chip', t, el('i', '', String(n))); b.type = 'button'; b.setAttribute('aria-pressed', show === k); b.onclick = () => { show = k; draw(); }; return b; }));
+  let l = [...(show === 'now' || show === 'all' ? now : []), ...(show === 'new' || show === 'all' ? fresh : []), ...(show === 'plan' || show === 'all' ? plan : [])], h = show === 'own' || show === 'all' ? all : [];
   if (word) { const ok = f => fit(f) || (f.c || []).some(c => has(c[0])) || f.r.some(r => (r.g || '').toLowerCase().includes(word) || (r.o && has(r.o)) || r.t.some(t => has(t[0]))); l = l.filter(ok); h = h.filter(ok); }
   $('found').hidden = !word; $('found').textContent = l.length + h.length + (l.length + h.length === 1 ? ' factory fits' : ' factories fit'); $('order').hidden = !!word || show !== 'now'; $('rest').hidden = !!word;
   $('list').replaceChildren(...l.map(f => card(f)), ...h.map(f => card(f, 1))); if (!l.length && !h.length) $('list').append(el('p', 'card', 'Nothing fits. Empty the field or tap “All”.'));
