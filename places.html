@@ -448,7 +448,7 @@ stage.addEventListener('wheel', e => {
 
 fetch('pages/places.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => {
   D = d; for (const p of D.places) by[p.key] = p; const c = D.counts;
-  $('lead').textContent = `${D.total} places in ten groups. ${c.game} stand in the game, ${c.test} are built but only in a test copy, ${c.plan + c.idea} are plans. ${c.new} of those in the game are being made anew.`;
+  $('lead').textContent = `${D.total} places in ten groups. ${c.game} stand in the game, ${c.test} only in a test copy, ${c.plan} are plans, ${c.idea} is an idea. ${c.new} of those in the game are being made anew.`;
   $('bar').replaceChildren(...['game', 'test', 'plan', 'idea'].filter(k => c[k]).map(k => { const i = el('i', 's-' + k); i.style.flex = c[k]; return i; })); $('bar').setAttribute('aria-label', $('lead').textContent);
   keys(); map(); spot(); lists(); pairs(); groups(); reelNew();
   $('foot').textContent = `States are read from the game's own files. Page made ${D.made_at}. Pictures marked "test copy" show places that you cannot visit yet.`;
