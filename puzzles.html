@@ -58,6 +58,7 @@ nav.pages a:hover{background:var(--wash)}nav.pages a[aria-current]{background:va
 .facts{display:grid;gap:12px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:16px}.facts dt{color:var(--ink2);font-size:14px}
 details{border-top:1px solid var(--line);margin-top:14px}details summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:600}
 details summary::before{content:"";border:5px solid transparent;border-left-color:currentColor;margin-right:-3px}details[open] summary::before{transform:rotate(90deg)}
+.solve{border-top:1px solid var(--line);margin-top:18px;padding-top:2px}.solve>ol{list-style:none;counter-reset:n;display:grid;gap:12px;max-width:78ch;margin-top:10px}.solve>ol>li{counter-increment:n;display:grid;grid-template-columns:28px minmax(0,1fr)}.solve>ol>li::before{content:counter(n) ".";color:var(--ink2);font-variant-numeric:tabular-nums}.solve i{color:var(--ink2);font-style:normal}.solve .also{margin-top:14px;max-width:78ch}.solve ul.plain{list-style:none;display:grid;gap:10px;max-width:78ch}.solve ul.plain li{display:block}.solve ul.plain li::before{content:none}
 details ol{list-style:none;counter-reset:n;display:grid;gap:8px;max-width:78ch}details li{counter-increment:n;display:grid;grid-template-columns:28px minmax(0,1fr)}details li::before{content:counter(n) ".";color:var(--ink2);font-variant-numeric:tabular-nums}
 @media (max-width:640px){main{padding:16px 14px 48px;gap:14px}.card{padding:16px 14px}.f{padding:0}.f .in{padding:14px 14px 16px}#list{gap:14px}#ob{padding:16px 14px 20px}}
 /* plans */
@@ -264,6 +265,13 @@ function draw() {
   $('list').innerHTML = l.map(card).join('') || '<p class="card">Nothing fits. Empty the field or tap “All”.</p>';
   const [day, time] = D.made.split(', '), d = new Date(); $('when').textContent = 'Last change ' + (day === `${d.getDate()} ${d.toLocaleDateString('en-US', {month: 'short'})} ${d.getFullYear()}` ? 'today' : day) + (time ? ', ' + time : '');
 }
+// the steps of the built game (solve); for a puzzle that is only designed, the steps of its plan
+const deed = q => `<li><span>${q.if ? `<i>${h(q.if)}</i> ` : ''}<b>${h(q.t)}</b><br>${h(q.d)}</span></li>`;
+function solution(p) {
+  const L = (p.solve || []).length ? p.solve.map(deed) : (p.steps || []).map(s => `<li><span>${h(s)}</span></li>`); if (!L.length) return '';
+  return `<section class="solve" aria-labelledby="solve"><h3 id="solve">Solution <span>in ${L.length} steps</span></h3>${(p.solve || []).length ? '' : '<p class="note">This is the plan. The puzzle is not built yet.</p>'}<ol>${L.join('')}</ol>
+    ${p.other ? `<p class="also"><b>Another way that works:</b> ${h(p.other)}</p>` : ''}${(p.more || []).length ? `<details><summary>If something went differently (${p.more.length} more hints)</summary><ul class="plain">${p.more.map(deed).join('')}</ul></details>` : ''}</section>`;
+}
 const one = $('one');
 function open_(n, back) {
   const p = D.puzzles.find(p => p.n === +n); if (!p) return;
@@ -273,7 +281,7 @@ function open_(n, back) {
     ${(p.pics || []).length ? `<div class="pics">${p.pics.map(q => `<figure><a href="${h(file(q.src))}"><img loading="lazy" src="${h(file(q.src))}" alt="${h(q.words)}"></a><figcaption>${h(q.words)}</figcaption></figure>`).join('')}</div>` : ''}
     <dl class="facts">${fact('Place', p.place)}${fact('Why he does it', p.who)}${fact('Takes', p.long)}${fact('Reward', p.reward)}</dl>
     ${p.look ? `<h3>First help <span>he looks at it</span></h3><p>${h(p.look)}</p>` : ''}${p.why ? `<h3>Second help <span>he says why</span></h3><p>${h(p.why)}</p>` : ''}
-    ${(p.steps || []).length ? `<details><summary>Last help: how to complete it (${p.steps.length} steps)</summary><ol>${p.steps.map(s => `<li><span>${h(s)}</span></li>`).join('')}</ol>${p.other ? `<p style="margin-top:12px;max-width:78ch"><b>Another way that works:</b> ${h(p.other)}</p>` : ''}</details>` : ''}
+    ${solution(p)}
     ${p.mistake || p.kept || p.true || p.changed ? `<details><summary>Mistakes, checkpoints and physics</summary><dl class="facts" style="margin-top:0">${fact('When he does it wrong', p.mistake)}${fact('Saved', p.kept)}${fact('Does it hold in the real world?', p.true)}${fact('What the physics check changed', p.changed)}</dl></details>` : ''}`;
   if (!one.open) { one.showModal(); if (!back) history.pushState({one: p.n}, '', '#p' + p.n); } one.scrollTop = 0;
 }

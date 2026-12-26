@@ -65,6 +65,30 @@ main{display:grid;gap:20px;padding-bottom:56px}
 .bar label{font-size:14px;color:var(--ink2);display:inline-flex;gap:8px;align-items:center}
 .plain{background:none;border:0;color:var(--accent);cursor:pointer;padding:8px 4px;font-size:14px}
 
+/* every mission: about, goal, connections */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tabs button{border:1px solid var(--line);background:none;border-radius:99px;padding:7px 14px;font-size:14.5px;min-height:40px;cursor:pointer}
+.tabs button:hover{background:var(--lift)} .tabs button[aria-pressed=true]{border-color:var(--accent);background:var(--wash);font-weight:650}
+.bar input{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--axis);border-radius:9px;padding:7px 10px;min-height:38px;min-width:0;width:min(300px,100%)}
+.mis{display:grid;margin-top:14px}
+.mi{border-top:1px solid var(--line);padding:18px 0 20px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px 32px;align-items:start}
+.mi h3{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:17px}
+.mi h3 button{background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left} .mi h3 button:hover{text-decoration:underline}
+.mi h3 .note{font-weight:400} .mi h3 .sw{align-self:center;width:13px;height:13px}
+.what{display:grid;gap:10px} .what p,.joins p{margin:0;font-size:15px} .what b,.joins>b,.what .cap{display:block;font-size:13px;font-weight:500;color:var(--ink2);margin-bottom:1px}
+.what .goal{font-weight:600}
+.joins{display:grid;gap:6px;min-width:0}
+.joins>b:not(:first-child){margin-top:6px}
+.joins ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.joins li{border-left:3px solid var(--axis);padding-left:10px} .joins li.need,.joins li.change{border-color:var(--ink)} .joins li.clue,.joins li.person,.joins li.told{border-color:var(--accent)} .joins li.paper{border-left-style:dashed}
+.joins button,.thr button{background:none;border:0;padding:0;color:var(--accent);cursor:pointer;text-align:left;font-weight:600} .joins button:hover{text-decoration:underline}
+.joins .tag{margin-left:8px;white-space:nowrap}
+.thr{list-style:none;margin:12px 0 0;padding:0} .thr li{border-top:1px solid var(--line);padding:12px 0}
+.thr div{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.thr div button{border:1px solid var(--line);border-radius:9px;padding:5px 10px;font-size:14px;font-weight:400;color:var(--ink);min-height:36px} .thr div button:hover{background:var(--wash)}
+.thr div i{font-style:normal;color:var(--ink2)}
+@media (max-width:760px){.mi{grid-template-columns:minmax(0,1fr);gap:12px}.thr div button{min-height:42px}.joins .tag{white-space:normal}}
+
 /* the map */
 .map{position:relative;margin-top:18px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 14px}
 .act{display:grid;grid-template-rows:subgrid;grid-row:span 5;align-content:start;min-width:0}
@@ -77,6 +101,7 @@ main{display:grid;gap:20px;padding-bottom:56px}
 .it .m{grid-column:2;font-size:12px;opacity:.88}
 .it.s-idea{border-style:dashed}
 .it:hover{filter:brightness(1.07)}
+.it{transition:opacity .15s} .map.look .it:not(.on,.tied){opacity:.3}
 .it.off{opacity:.16}
 .it.on{outline:3px solid var(--warn);outline-offset:1px}
 .it.tied{outline:2px solid var(--ink);outline-offset:1px}
@@ -315,7 +340,7 @@ if (location.hash === '#harvest') setTimeout(async () => {
 
   <section class="card" id="mapcard">
     <h2>How the stories hang together</h2>
-    <p class="note lead"><span class="wide">Time runs from left to right, one column for each act.</span><span class="narrow">Time runs from top to bottom, act by act.</span> A side mission stands under the act in which it opens. <span class="inlight">The darker</span><span class="indark">The brighter</span> the blue, the nearer it is to your hands. <span class="wide">A line means: this one must be played first.</span> Press a story to read about it.</p>
+    <p class="note lead"><span class="wide">Time runs from left to right, one column for each act.</span><span class="narrow">Time runs from top to bottom, act by act.</span> A side mission stands under the act in which it opens. <span class="inlight">The darker</span><span class="indark">The brighter</span> the blue, the nearer it is to your hands. <span class="wide">A line means: this one must be played first. Point at a story to see everything it is joined with.</span> Press a story to read about it.</p>
     <ul class="key" id="key"></ul>
     <div class="bar">
       <label>Region <select id="region"><option value="">all regions</option></select></label>
@@ -324,6 +349,20 @@ if (location.hash === '#harvest') setTimeout(async () => {
       <span class="note" id="found" role="status"></span>
     </div>
     <div class="map" id="map"></div>
+  </section>
+
+  <section class="card" id="every">
+    <h2>Every mission: its story, its goal, its connections</h2>
+    <p class="note lead">Press a name to go to that mission. “Same idea only” means they are alike, but neither changes the other. “Not in the script yet” means it is planned, and no scene shows it.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="Group of missions"></div>
+    <div class="bar"><input type="search" id="seek" placeholder="Search a title, English or 中文" aria-label="Search a mission"><span class="note" id="seen" role="status"></span></div>
+    <div class="mis" id="mis"></div>
+  </section>
+
+  <section class="card">
+    <h2>Threads that run through many missions</h2>
+    <p class="note lead">In the order in which one meets them.</p>
+    <ul class="thr" id="thr"></ul>
   </section>
 
   <section class="card">
@@ -365,7 +404,7 @@ const $ = (q, e = document) => e.querySelector(q), esc = t => String(t ?? '').re
 const hours = m => m >= 90 ? (m / 60).toFixed(1).replace('.0', '') + ' h' : m + ' min';
 document.querySelectorAll('.pages a[hidden]').forEach(a => fetch(a.href, {method: 'HEAD'}).then(r => { if (r.ok) a.hidden = false; }).catch(() => {}));
 if (location.search.includes('shot')) document.body.classList.add('shot');
-let D, by = {}, state = '', word = {}, land = {}, open = null;
+let D, by = {}, state = '', word = {}, land = {}, open = null, hot = null, group = 'side';
 const phone = () => matchMedia('(max-width:1000px)').matches;
 
 function item(i) {
@@ -373,7 +412,8 @@ function item(i) {
   const b = document.createElement('button'); b.className = 'it s-' + i.state; b.dataset.id = i.id; b.type = 'button';
   b.setAttribute('aria-label', `${i.n} ${i.en}, ${word[i.state]}`);
   b.innerHTML = `<b>${esc(i.n)}</b><span>${esc(i.en)}</span>` + (time || i.ship ? `<span class="m">${[time, i.ship ? 'by ship' : ''].filter(Boolean).join(' · ')}</span>` : '') + (i.late ? `<span class="late">${i.late < -2 ? 'opened late: right in the next version' : i.late < 0 ? 'opens late: mended, not tested' : i.late > 1 ? '⚠ opens only after the end' : '⚠ opens too late'}</span>` : '');
-  b.title = i.en + ' · ' + i.zh + ' · ' + word[i.state]; b.onclick = () => show(i.id); return b;
+  b.title = i.en + ' · ' + i.zh + ' · ' + word[i.state]; b.onclick = () => show(i.id);
+  b.onmouseenter = b.onfocus = () => point(i.id); b.onmouseleave = b.onblur = () => point(null); return b;
 }
 function map() {
   const acts = [...new Set(D.items.filter(i => i.group === 'long').map(i => i.act))], actOf = {};
@@ -398,7 +438,7 @@ function lines() {
   const at = id => { const e = chip(id), r = e.getBoundingClientRect(); return {l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top, y: (r.top + r.bottom) / 2 - o.top, x: (r.left + r.right) / 2 - o.left}; };
   const draw = (a, b, soft) => {
     const A = at(a), B = at(b); let d;
-    if (Math.abs(A.x - B.x) < 20) { const right = A.r + 7; d = B.t - A.b < 14 ? `M${A.x} ${A.b}V${B.t}` : `M${A.r} ${A.y}C${right + 6} ${A.y} ${right + 6} ${B.y} ${B.r} ${B.y}`; }
+    if (Math.abs(A.x - B.x) < 20) { const right = A.r + 7; d = B.t >= A.b && B.t - A.b < 14 ? `M${A.x} ${A.b}V${B.t}` : `M${A.r} ${A.y}C${right + 6} ${A.y} ${right + 6} ${B.y} ${B.r} ${B.y}`; }
     else {                                                    // down the gap between the columns, then across where it is free
       const back = B.l < A.r, x = back ? A.l - 5 : A.r + (B.l - A.r > 40 ? 5 : (B.l - A.r) / 2), from = back ? A.l : A.r, to = back ? B.r : B.l, q = Math.min(5, Math.abs(x - from)), v = B.y > A.y ? 1 : -1, u = back ? -1 : 1;
       d = Math.abs(A.y - B.y) < 12 ? `M${from} ${A.y}L${to} ${B.y}` : `M${from} ${A.y}H${x - u * q}Q${x} ${A.y} ${x} ${A.y + v * q}V${B.y - v * q}Q${x} ${B.y} ${x + u * q} ${B.y}H${to}`; B.end = to;
@@ -407,19 +447,43 @@ function lines() {
     h += `<path class="halo" d="${d}"/><path class="${soft ? 'soft' : ''}" d="${d}"/><circle cx="${cx}" cy="${cy}" r="3.5" fill="var(--ink)"/>`;
   };
   D.items.forEach(i => (i.needs || []).forEach(n => chip(n) && draw(n, i.id)));
-  if (open) { const i = by[open]; (i.leans || []).forEach(n => draw(n, i.id, 1)); D.items.filter(x => (x.leans || []).includes(open)).forEach(x => draw(open, x.id, 1)); }
+  if (open || hot) (by[open || hot].joins).forEach(j => j[2] !== 'need' && chip(j[0]) && chip(j[1]) && draw(j[0], j[1], j[2] === 'like' || j[2] === 'paper'));
   s.innerHTML = h;
 }
+function mark(id) {
+  const near = id ? new Set(by[id].joins.flatMap(j => [j[0], j[1]])) : new Set();
+  $('#map').classList.toggle('look', !!id);
+  document.querySelectorAll('.it').forEach(e => { e.classList.toggle('on', e.dataset.id === id); e.classList.toggle('tied', e.dataset.id !== id && near.has(e.dataset.id)); });
+}
+function point(id) { if (open || phone()) return; hot = id; mark(id); lines(); }
 function filter() {
   const r = $('#region').value, k = $('#kind').value; let n = 0;
   D.items.forEach(i => { const ok = (!state || i.state === state) && (!r || (i.region || []).includes(r)) && (!k || (i.kinds || []).includes(k)); chip(i.id).classList.toggle('off', !ok); n += ok; });
   $('#clear').hidden = !(state || r || k); $('#found').textContent = state || r || k ? n + (n === 1 ? ' story' : ' stories') : '';
   document.querySelectorAll('#key button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === state));
 }
-const ref = id => by[id] ? `<button data-go="${id}">${by[id].group === 'long' ? 'Chapter ' : ''}${esc(by[id].n)} ${esc(by[id].en)}</button>` : '';
+const WHAT = {orig: 'Original', long: 'Chapter', side: 'Mission', letters: 'Mission', capital: 'Mission'};
+const named = i => `${i.id === 'city' ? '' : `<span>${WHAT[i.group]}</span> `}<span>${esc(i.n)}</span> <span>${esc(i.en)}</span>`;
+const ref = id => by[id] ? `<button data-go="${id}">${named(by[id])}</button>` : '';
+const KIND = {need: 'must be played first', change: 'changes what happens', person: 'same people', clue: 'clue or cause', like: 'same idea only', paper: 'not in the script yet', told: 'same scenes'};
+const line = (id, j) => `<li class="${j[2]}">${ref(j[0] === id ? j[1] : j[0])}<span class="tag">${KIND[j[2]]}</span><br><span>${esc(j[3])}</span></li>`;
+function joined(i) {
+  const back = i.joins.filter(j => j[1] === i.id), on = i.joins.filter(j => j[0] === i.id), row = D.items.filter(x => x.group === i.group), n = row.indexOf(i), chain = i.group === 'orig' || i.group === 'long';
+  return (chain ? `<b>Order of the story</b><p>${n ? '<span>Before it:</span> ' + go(row[n - 1].id) : '<span>The story begins here.</span>'}<br>${row[n + 1] ? '<span>After it:</span> ' + go(row[n + 1].id) : '<span>The story ends here.</span>'}</p>` : '')
+    + (back.length ? `<b>What leads here</b><ul>${back.map(j => line(i.id, j)).join('')}</ul>` : '') + (on.length ? `<b>What it leads to</b><ul>${on.map(j => line(i.id, j)).join('')}</ul>` : '')
+    + (i.group === 'capital' && i.id !== 'city' ? '<p class="note">Nothing in the plan joins it with the main story yet.</p>' : '')
+    + (i.loose.length ? `<b>Paired in the plan, but no scene shows why yet</b><p>${i.loose.map(go).join('<span>, </span>')}</p>` : '');
+}
+const go = ref;
+function every() {
+  const q = $('#seek').value.trim().toLowerCase(), hit = D.items.filter(i => q ? (i.n + ' ' + i.en + ' ' + i.zh).toLowerCase().includes(q) : i.group === group);
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', !q && b.dataset.g === group)); $('#seen').textContent = q ? hit.length + (hit.length === 1 ? ' mission' : ' missions') : '';
+  $('#mis').innerHTML = hit.map(i => `<article class="mi" id="m-${i.id}"><h3><span class="sw s-${i.state}"></span><button data-go="${i.id}">${named(i)}</button><span lang="zh">${esc(i.zh)}</span><span class="note">${esc(word[i.state])}</span></h3>
+    <div class="what"><p><span class="cap">What it is about</span>${esc(i.about)}</p><p class="goal"><span class="cap">Goal</span>${esc(i.goal)}</p></div><div class="joins">${joined(i)}</div></article>`).join('') || '<p class="note">No mission has this name.</p>';
+}
 const list = (name, a) => a && a.length ? `<div><h3>${name}</h3><ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
 function show(id) {
-  const i = by[id]; if (!i) return; open = id; const opens = D.items.filter(x => (x.needs || []).includes(id)).map(x => x.id), changes = D.items.filter(x => (x.leans || []).includes(id)).map(x => x.id);
+  const i = by[id]; if (!i) return; open = id; hot = null;
   const f = [], st = D.states.find(s => s[0] === i.state);
   f.push(['State', `<span style="display:inline-flex;gap:8px;align-items:center"><span class="sw s-${i.state}"></span><b>${esc(st[1])}</b></span><br><span class="note">${esc(st[2])}</span>`]);
   if (i.min) f.push(['Length', `about ${hours(i.min)}, ${i.time === 'wish' ? 'wished for in the plan' : 'by estimate'}${i.talk ? `; ${i.talk} min of it talk and film` : ''}`]); else if (i.group === 'orig') f.push(['Length', esc(i.time)]);
@@ -429,27 +493,22 @@ function show(id) {
   if (i.region && i.region.length || i.where) f.push(['Where', esc(i.where || i.region.map(r => land[r] || r).join(', ')) + (i.ship ? ' (needs the ship)' : '')]);
   if (i.old) f.push(['Your scenes', `${i.old} of your 82 original scenes stand in it, word for word`]);
   if (i.group === 'side') f.push(['Opens', `from chapter ${i.order} of the long main story`]); else if (i.opens) f.push(['Opens', esc(i.opens)]);
-  if (i.needs && i.needs.length) f.push(['Needs first', i.needs.map(ref).join('<br>')]);
-  if (opens.length) f.push(['Opens the way to', opens.map(ref).join('<br>')]);
-  if (i.leans && i.leans.length) f.push(['Changes if you played', i.leans.map(ref).join('<br>')]);
-  if (changes.length) f.push(['Is remembered in', changes.map(ref).join('<br>')]);
-  if (i.ties && i.ties.length) f.push(['Touches chapters', i.ties.map(n => { const c = D.items.find(x => x.group === 'long' && +x.n === n); return c ? ref(c.id) : n; }).join('<br>')]);
   if (i.endings && i.endings.length) f.push(['Endings', esc(i.endings.join(' / '))]);
   if (i.proof) f.push(['Tested', esc(i.proof)]);
   const m = i.scores, names = {pull: 'makes curious', play: 'play', fresh: 'new', heart: 'heart', tie: 'main story'};
   $('#sheet').innerHTML = `<button class="shut" aria-label="Close" data-shut>×</button><div><p class="note">${esc({orig: 'Original story, part', long: 'Main story, chapter', side: 'Side mission', letters: 'Planned mission', capital: 'Planned for the capital'}[i.group])} ${esc(i.n)}</p><h2 id="boxname">${esc(i.en)} <span lang="zh">${esc(i.zh)}</span></h2></div>
-    ${i.about ? `<p><b style="font-weight:600">${esc(i.about)}</b></p>` : ''}${i.telling ? `<p>${esc(i.telling)}</p>` : ''}${i.note ? `<p class="warn">${esc(i.note)}</p>` : ''}
+    ${i.about ? `<p><b style="font-weight:600">${esc(i.about)}</b></p>` : ''}${i.goal ? `<div class="what"><p class="goal"><span class="cap">Goal</span>${esc(i.goal)}</p></div>` : ''}<div class="joins">${joined(i)}</div>${i.telling ? '<h3>The whole story</h3>' : ''}${i.telling ? `<p>${esc(i.telling)}</p>` : ''}${i.note ? `<p class="warn">${esc(i.note)}</p>` : ''}
     <dl class="facts">${f.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>
     ${i.verdict ? `<div><h3>Judged as a strict reader</h3><p style="margin-top:4px">${esc(i.verdict)}</p></div>` : ''}
     ${m ? `<div class="marks">${Object.keys(names).map(k => `<div><b>${m[k] ?? '–'}</b>${names[k]}<i style="--v:${m[k] || 0}"></i></div>`).join('')}</div>` : ''}
     ${i.best ? `<div><h3>Best moment</h3><p style="margin-top:4px">${esc(i.best)}</p></div>` : ''}
     ${list('Weak', i.weak)}${list('Does not hold together', i.breaks)}${list('Too much like', i.alike)}${i.tie ? `<div><h3>Tie to the main story</h3><p style="margin-top:4px">${esc(i.tie)}</p></div>` : ''}${i.parts ? list('Its eight parts', i.parts) : ''}
     ${i.changed ? '<p class="note">The script has changed since it was judged.</p>' : ''}`;
-  document.querySelectorAll('.it').forEach(e => { const x = by[e.dataset.id]; e.classList.toggle('on', x.id === id); e.classList.toggle('tied', x.id !== id && ((i.needs || []).concat(i.leans || [], opens, changes).includes(x.id))); });
+  mark(id);
   const b = $('#box'); if (!b.open) b.showModal(); b.scrollTop = 0; history.replaceState(null, '', '#' + id); lines();
 }
 $('#box').addEventListener('click', e => { if (e.target === $('#box') || e.target.closest('[data-shut]')) $('#box').close(); const g = e.target.closest('[data-go]'); if (g) show(g.dataset.go); });
-$('#box').addEventListener('close', () => { open = null; document.querySelectorAll('.it').forEach(e => e.classList.remove('on', 'tied')); history.replaceState(null, '', location.pathname); lines(); });
+$('#box').addEventListener('close', () => { open = null; mark(null); history.replaceState(null, '', location.pathname); lines(); });
 
 const Q = {g: 'in the game', p: 'in the game, tested', x: 'mended, waiting for the game test', w: 'waits for its region'};
 function tales(r, box) {
@@ -474,7 +533,7 @@ function lands() {
 const MARK = {yes: ['Met', '<circle cx="9" cy="9" r="8" fill="var(--s-game)"/><path d="M5 9.4l2.7 2.6L13 6.6" fill="none" stroke="var(--t-game)" stroke-width="2"/>'], half: ['Partly', '<circle cx="9" cy="9" r="7.4" fill="none" stroke="var(--s-tested)" stroke-width="1.6"/><path d="M9 1.6a7.4 7.4 0 0 1 0 14.8z" fill="var(--s-tested)"/>'], no: ['Not yet', '<circle cx="9" cy="9" r="7.4" fill="none" stroke="var(--axis)" stroke-width="1.6" stroke-dasharray="3 2.4"/>']};
 
 fetch('stories.json' + location.search).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => {
-  D = d; d.items.forEach(i => by[i.id] = i); d.states.forEach(s => word[s[0]] = s[1]); d.regions.forEach(r => land[r.key] = r.en); land.capital = 'The Capital';
+  D = d; d.items.forEach(i => { by[i.id] = i; i.joins = d.joins.filter(j => j[0] === i.id || j[1] === i.id); }); d.states.forEach(s => word[s[0]] = s[1]); d.regions.forEach(r => land[r.key] = r.en); land.capital = 'The Capital';
   $('#made').textContent = 'Counted from the project’s own files on ' + new Date(d.made * 1000).toLocaleString('en-GB', {day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'});
   const S = d.items.filter(i => i.group === 'side'), inG = S.filter(i => i.state === 'game'), w = d.items.filter(i => ['script', 'read'].includes(i.state)), p = d.items.filter(i => ['outline', 'idea'].includes(i.state)), sum = a => a.reduce((n, i) => n + (i.min || 0), 0), Rs = k => d.regions.reduce((n, r) => n + r[k], 0);
   $('#tiles').innerHTML = `<div class="card"><p class="note">In the game</p><b>1 + ${inG.length}</b><p>your original story and ${inG.length} long side missions</p><p class="note">${Rs('game') - Rs('blocked')} short quests can be finished${Rs('blocked') ? `, ${Rs('blocked')} ${d.mended_next ? 'are mended and wait for the game test' : 'are stuck'}` : ''}</p></div>
@@ -486,6 +545,11 @@ fetch('stories.json' + location.search).then(r => { if (!r.ok) throw r.status; r
   const ks = {}; d.items.forEach(i => (i.kinds || []).forEach(k => ks[k] = (ks[k] || 0) + 1)); $('#kind').innerHTML += Object.keys(ks).filter(k => ks[k] > 1).sort().map(k => `<option>${esc(k)}</option>`).join('');
   $('#region').onchange = $('#kind').onchange = filter; $('#clear').onclick = () => { state = ''; $('#region').value = $('#kind').value = ''; filter(); };
   map();
+  const TAB = {orig: 'The original story', long: 'Long main story', side: 'Side missions 01 to 31', letters: 'Prison and grey letters', capital: 'The capital'};
+  $('#tabs').innerHTML = d.groups.map(g => `<button type="button" data-g="${g.id}"><span>${TAB[g.id]}</span> <span class="tag">${g.count}</span></button>`).join('');
+  $('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) { group = b.dataset.g; $('#seek').value = ''; every(); } }; $('#seek').oninput = every; every();
+  $('#thr').innerHTML = d.threads.map(h => `<li><b style="font-weight:600">${esc(h.en)}</b><p class="note">${esc(h.about)}</p><div>${h.ids.map(go).join('<i aria-hidden="true">→</i>')}</div></li>`).join('');
+  $('#mis').onclick = $('#thr').onclick = e => { const b = e.target.closest('[data-go]'); if (b) show(b.dataset.go); };
   $('#tale').innerHTML = (d.hand.tale || []).map(t => `<li>${esc(t)}</li>`).join('');
   $('#next').innerHTML = (d.hand.next || []).map(t => `<li>${esc(t)}</li>`).join('');
   for (const k of ['best', 'weakest']) $('#' + k).innerHTML = (d.hand[k] || []).map(([id, why]) => `<li><button type="button" data-go="${id}">${by[id].group === 'long' ? 'Chapter' : 'Side mission'} ${esc(by[id].n)}: ${esc(by[id].en)} <span lang="zh">${esc(by[id].zh)}</span></button><p>${esc(why)}</p></li>`).join('');
