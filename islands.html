@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Legend of Frost and Flame II · Islands</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23257de0'/><path d='M6 25V13l7 4v-4l7 4V7h5v18z' fill='none' stroke='white' stroke-width='2.6' stroke-linejoin='round'/></svg>">
+<style>
+:root{color-scheme:light;--plane:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#5f5f5f;--line:#e7e7e7;--accent:#1f6fca;--ring:rgba(11,11,11,.10);--wash:rgba(37,125,224,.10);--pic:#d6d6d0;--tile:#efefeb;--tilet:#555;--sea:#cfe3ee;--sea2:#b9d5e5;--land:#e9e1c6;--shore:#a9935f;--town:#b4442f;--wild:#6d8a58;--sealabel:#1c3a4a}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--plane:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#a8a8a8;--line:#303030;--accent:#6db0f7;--ring:rgba(255,255,255,.10);--wash:rgba(51,140,237,.16);--pic:#2a2a2a;--tile:#efefeb;--tilet:#555;--sea:#17303d;--sea2:#1e3c4b;--land:#6c6549;--shore:#c3ad78;--town:#ec8a70;--wild:#a4c98a;--sealabel:#d5e8f2}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:var(--plane);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
+h1,h2,h3,h4,p,ul,ol{margin:0}h2{font-size:20px}h3{font-size:16px}h4{font-size:15px;font-weight:650}
+button{font:inherit;color:inherit}a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.card{background:var(--surface);box-shadow:0 0 0 1px var(--ring);border-radius:14px;padding:20px;min-width:0}
+.note{color:var(--ink2);font-size:14px}.lead{margin-top:8px;font-size:17px;max-width:70ch}
+html:lang(en) svg text.l.en,html:lang(zh) svg text.l.zh{display:inline}
+#sea{display:block;width:100%;height:min(94vw,680px);border-radius:10px;background:var(--sea);margin-top:14px}
+#sea a{cursor:pointer}#sea .is{fill:var(--land);stroke:var(--shore);stroke-width:40;stroke-linejoin:round}#sea .is.reef{fill:var(--sea2)}#sea a:hover .is,#sea a[aria-current] .is{stroke:var(--accent);stroke-width:80}
+#sea .nm{font-size:330px;font-weight:650;fill:var(--sealabel);text-anchor:middle}#sea .sm{font-size:260px;font-weight:400}#sea .way{fill:none;stroke:var(--sealabel);stroke-width:24;stroke-dasharray:24 110;stroke-linecap:round;opacity:.55}
+.tw{overflow-x:auto;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px}th{font-weight:600;font-size:14px;color:var(--ink2);text-align:left;padding:0 14px 8px 0}td{border-top:1px solid var(--line);padding:12px 14px 12px 0;vertical-align:top;line-height:1.45}td:first-child{white-space:nowrap}td:nth-child(2){width:40%}td:nth-child(3){width:19%}td button,.lnk{appearance:none;border:0;background:none;padding:0;color:var(--accent);cursor:pointer;text-align:left;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}td ul{padding:0;list-style:none}
+#pick{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;border:0;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);border-radius:20px;min-height:44px;padding:6px 16px;cursor:pointer;font-size:15px}.chip:hover{background:var(--wash)}.chip[aria-pressed=true]{background:var(--wash);box-shadow:inset 0 0 0 2px var(--accent);font-weight:650}
+#one{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}#one:focus{outline:none}
+.hd{padding:0;overflow:hidden}.hd .in{padding:20px}.hd h2{font-size:28px;line-height:1.2}.hd .st{margin-top:6px;color:var(--ink2);font-size:15px}.hd .ln{margin-top:12px;font-size:18px;line-height:1.5;max-width:65ch}
+.pics{display:flex;gap:3px;overflow-x:auto;background:var(--pic);scrollbar-width:thin}.pics figure{margin:0;flex:0 0 min(100%,640px);position:relative}.pics img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.pics figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 9px;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:16px 0 0}.facts div{font-size:14px;color:var(--ink2)}.facts b{display:block;font-size:20px;line-height:1.25;color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
+.go{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px}.go .lnk{min-height:32px}
+.map{display:grid;gap:20px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);margin-top:14px;align-items:start}@media (max-width:860px){.map{grid-template-columns:minmax(0,1fr)}.map ol{max-height:none!important}}@media (max-width:640px){#sea .nm{font-size:520px}#sea .sm{font-size:430px}}
+.map svg{display:block;width:100%;height:auto;background:var(--sea);border-radius:10px}
+.map ol{list-style:none;padding:0;display:grid;gap:2px;max-height:640px;overflow-y:auto}.map li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:8px 6px;border-radius:8px}.map li.on{background:var(--wash)}.map li>i{font-style:normal;font-weight:650;font-size:14px;text-align:center;border-radius:50%;width:26px;height:26px;line-height:26px;background:var(--tile);color:#222}.map li.t>i{background:var(--town);color:var(--surface)}.map li p{font-size:14px;color:var(--ink2);line-height:1.45}
+.goods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 24px;margin-top:6px}.goods>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding:14px 0}.goods .pic{width:84px;height:84px}.goods .pic img{width:78px;height:74px}.goods p{font-size:14px;line-height:1.45;color:var(--ink2);margin-top:2px}.goods p b{font-weight:600;color:var(--ink)}
+.pic{display:grid;place-items:center;border-radius:10px;background:var(--tile);padding:3px}.pic img{object-fit:contain;display:block}.pic .no{font-size:11.5px;line-height:1.25;color:var(--tilet);text-align:center;padding:2px}
+.fs{display:grid;gap:32px;margin-top:14px}.fs>section+section{border-top:1px solid var(--line);padding-top:26px}.fs h3{font-size:18px}.sign{display:inline-block;background:#1d1712;color:#e9c877;font-family:"KaiTi","STKaiti","Kaiti SC",serif;font-size:19px;letter-spacing:.12em;padding:3px 8px 3px 12px;border-radius:3px;margin-left:12px;vertical-align:2px;font-weight:400}.fs p{max-width:72ch;margin-top:6px}.fs .e{color:var(--ink2);font-size:15px}
+.rs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,470px),1fr));gap:0 28px;margin-top:12px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) 40px 96px;gap:4px 6px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.r .from{display:flex;flex-wrap:wrap;gap:6px 4px}.r .ar{text-align:center;color:var(--ink2);font-size:12px;line-height:1.2}.r .ar b{display:block;font-size:22px;font-weight:400;color:var(--accent);line-height:1}
+.g{width:88px;text-align:center;position:relative}.g .pic{width:68px;height:60px;margin:0 auto}.g .pic img{width:60px;height:52px}.g .c{position:absolute;right:6px;top:-4px;background:var(--accent);color:var(--surface);border-radius:10px;font-size:12px;line-height:18px;min-width:20px;padding:0 5px;font-weight:650}.g .n{display:block;font-size:12.5px;line-height:1.25;margin-top:3px;overflow-wrap:anywhere}.g .w{display:block;font-size:11.5px;line-height:1.2;color:var(--ink2)}
+.cost{display:flex;flex-wrap:wrap;gap:6px 4px;margin-top:8px}
+.ms{display:grid;gap:0;margin-top:6px}.ms>details{border-top:1px solid var(--line);padding:12px 0}.ms>details[open]{padding-bottom:18px}.ms summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;min-height:44px;align-items:start}.ms summary::-webkit-details-marker{display:none}.ms summary b{font-size:17px;font-weight:650}.ms summary b::after{content:" +";color:var(--accent);font-weight:400}.ms details[open]>summary b::after{content:" –"}.ms summary .h{color:var(--ink2);font-size:14px;white-space:nowrap}.ms summary .way{grid-column:1/-1;color:var(--ink2);font-size:14px}.ms summary .d{grid-column:1/-1;max-width:72ch}.ms ol{margin:12px 0 0;padding-left:24px;max-width:72ch}.ms ol li{margin:5px 0}.ms .p{margin-top:10px;max-width:72ch;font-size:15px}
+.mix{display:flex;gap:2px;height:8px;margin:12px 0 4px;max-width:460px;border-radius:4px;overflow:hidden}.mix i{display:block;background:var(--accent)}.mixw{font-size:13px;color:var(--ink2)}
+.sd{columns:2 380px;column-gap:32px;margin:12px 0 0;padding-left:20px}.sd li{break-inside:avoid;margin:0 0 7px;font-size:15px;line-height:1.45}.sd small{color:var(--ink2);font-size:13px}
+.vs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px 28px;margin-top:14px}.vs p{font-size:15px;margin-top:4px}.vs .e{color:var(--ink2);font-size:14px}
+dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px 28px;margin:14px 0 0}dt{font-weight:600;font-size:15px}dd{margin:0;color:var(--ink2);font-size:14px;line-height:1.45}
+h3.s{margin-top:22px}details.x>summary{cursor:pointer;color:var(--accent);min-height:44px;display:flex;align-items:center;margin-top:8px}
+</style>
+<!-- common head: Tools/progress/common.py -->
+<style>
+:root{--plane:#f9f9f9;--surface:#ffffff;--ink:#191919;--ink2:#666666;--line:#e7e7e7;--accent:#1f6fc9;--ring:rgba(11,11,11,.10);--wash:rgba(37,125,224,.10)}
+@media (prefers-color-scheme:dark){:root{--plane:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#a3a3a3;--line:#303030;--accent:#4a9bf0;--ring:rgba(255,255,255,.10);--wash:rgba(51,140,237,.16)}}
+html{overflow-y:scroll}body{overflow-x:clip}.l{display:none}html:lang(en) .l.en,html:lang(zh) .l.zh{display:contents}html.lang-wait body{visibility:hidden}
+#menu{max-width:1160px;margin:0 auto;padding:14px 20px 0;display:flex;gap:12px;align-items:center}
+#menu nav.pages{flex:1 1 0;min-width:0;display:flex;gap:4px;margin:0;padding:0;position:static;background:none;overflow-x:auto;scrollbar-width:none}#menu nav.pages::-webkit-scrollbar{display:none}
+#menu nav.pages a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:10px;font-size:15px;font-weight:400;color:var(--ink);text-decoration:none;white-space:nowrap}
+#menu nav.pages a:hover{background:var(--wash)}#menu nav.pages a[aria-current]{background:var(--wash);font-weight:650}
+#menu #lang{flex:none;display:flex;margin:0;padding:0;background:none;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#lang button{min-height:42px;padding:0 13px;border:0;margin:0;background:none;color:var(--ink2);font:inherit;font-size:15px;cursor:pointer}#lang button:hover{background:var(--wash)}
+#lang button[aria-pressed=true]{background:var(--wash);color:var(--ink);font-weight:650}#lang button:focus-visible{outline-offset:-3px}
+body>main{max-width:1160px!important;margin:0 auto!important;padding:22px 20px 56px!important;display:grid;gap:24px!important;grid-template-columns:minmax(0,1fr)}
+body>main[hidden]{display:none!important}
+body>header:not(.top){max-width:1160px!important;margin:0 auto!important;padding:22px 20px 0!important}
+body>header.top{max-width:1120px;width:calc(100% - 40px);margin:22px auto 0;border-radius:14px}body>header.top .words{padding:0 20px 20px}
+body h1{font-size:clamp(26px,4.4vw,40px);line-height:1.15;font-weight:650;letter-spacing:0}
+body h2{font-size:20px;line-height:1.35;font-weight:650}body h3{font-size:16px;line-height:1.35;font-weight:650}
+body .lead{max-width:75ch}
+@media (max-width:640px){#menu{padding:10px 14px 0;gap:8px}#lang button{padding:0 10px}body>main{padding:16px 14px 48px!important;gap:18px!important}body>header:not(.top){padding:16px 14px 0!important}body>header.top{width:calc(100% - 28px);margin-top:14px}body>header.top .words{padding:0 14px 14px}}
+</style>
+<script>
+// common.js: the same small script in every progress page (put in by common.py; edit it here, never in a page).
+// A page with both texts written by hand has them in <div class="l en" lang="en"> and <div class="l zh" lang="zh-CN"> (guide.html); those are left alone.
+// It keeps the menu, and shows the page in English or in Chinese: the words come from pages/lang_<en|zh>_<page>.json, made by lang.py.
+(() => {
+const AT = 'pages/', PAGE = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+const CJK = /[\u3400-\u9fff]/, LAT = /[A-Za-z]{2}/;
+const MON = '(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)';
+const TOK = new RegExp('\\b(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\\b|\\b[0-9]{1,2} ' + MON + '\\b(?: [0-9]{4}\\b)?|\\b' + MON + ' [0-9]{1,2}\\b(?:, [0-9]{4}\\b)?|\\b[0-9]{1,2}:[0-9]{2} ?[AP]M\\b|[0-9]+(?:[.,:][0-9]+)*', 'g');
+const get = k => { try { return localStorage.getItem(k); } catch { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const asked = new URLSearchParams(location.search).get('lang');
+let lang = asked === 'zh' || asked === 'en' ? asked : get('sy_lang') === 'zh' ? 'zh' : 'en', words = {}, ready = false;
+if (asked) put('sy_lang', lang);
+const missing = window.langMissing = new Set();
+
+// dates written by the browser: always the same form, whatever language the browser has
+for (const f of ['toLocaleString', 'toLocaleDateString', 'toLocaleTimeString']) { const old = Date.prototype[f]; Date.prototype[f] = function (l, o) { return old.call(this, !l || !l.length ? 'en-US' : l, o); }; }
+
+const tidy = s => s.replace(/\s+/g, ' ').trim();
+const norm = s => { const v = []; s = tidy(s); return [s.length > 160 ? s : s.replace(TOK, m => '{' + v.push(m) + '}'), v]; };
+const DAYS = { Mon: '一', Tue: '二', Wed: '三', Thu: '四', Fri: '五', Sat: '六', Sun: '日' }, MONTHS = 'JanFebMarAprMayJunJulAugSepOctNovDec';
+const value = m => {
+  if (lang !== 'zh' || !/[A-Z]/.test(m)) return m;
+  let q; if (/day$/.test(m)) return '星期' + DAYS[m.slice(0, 3)];
+  if ((q = m.match(/^([0-9]+):([0-9]+) ?([AP])M$/))) return (q[3] === 'A' ? '上午' : '下午') + +q[1] + ':' + q[2];
+  const mon = MONTHS.indexOf(m.match(/[A-Z][a-z]{2}/)[0]) / 3 + 1, n = m.match(/[0-9]+/g);
+  return (n[1] ? n[1] + '年' : '') + mon + '月' + n[0] + '日';
+};
+const fill = (t, v) => v.length ? t.replace(/\{([0-9]+)\}/g, (m, i) => i <= v.length ? value(v[i - 1]) : m) : t;
+const hours = s => lang === 'zh' ? s.replace(/~?([0-9½]) h\b/g, (m, n) => n + ' 小时') : s;
+const has = k => Object.prototype.hasOwnProperty.call(words, k);
+function whole(s) {                                       // a text as it stands, or without the signs around it
+  const [k, v] = norm(s); if (has(k)) return fill(words[k], v);
+  if (!LAT.test(k.replace(/\{[0-9]+\}/g, ''))) return CJK.test(k) && lang === 'en' ? null : hours(fill(k, v));
+  const no = tidy(s).match(/^([0-9]+[a-z]? )(?=[A-Z])([\s\S]+)$/); if (no) { const r = whole(no[2]); if (r !== null) return no[1] + r; }   // 17b A Title
+  const m = k.match(/^([^A-Za-z{\u3400-\u9fff]*)([\s\S]*?)([\s:.,…→←·)”"’]*)$/);
+  return (m[1] || m[3]) && has(m[2]) ? fill(m[1] + words[m[2]] + (lang === 'zh' ? m[3].replace(/^\.$/, '。').replace(/^:$/, '：') : m[3]), v) : null;
+}
+const CUTS = [[/ · /, ' · '], [/(?<=[.!?;…]["”’)]?) (?=\S)/, ''], [/: /, '：'], [/ \((?=[^()]*\)$)/, '（'], [/, /, '，']];
+function tr(s, depth = 0) {                                    // the text in the other words; null when not known
+  if (lang === 'en' && !CJK.test(s)) return tidy(s); const t = whole(s); if (t !== null) return t;
+  for (let i = depth; i < CUTS.length; i++) {
+    const p = tidy(s).split(CUTS[i][0]); if (p.length < 2) continue;
+    const q = p.map(x => tr(x, i + 1)); if (q.every(x => x !== null) || (i < 2 && q.some(x => x !== null))) return q.map((x, j) => x === null ? (missing.add(norm(p[j])[0]), p[j] + ' ') : x).join(lang === 'zh' ? CUTS[i][1] : p.length && i === 1 ? ' ' : [' · ', ' ', ': ', ' (', ', '][i]);
+  }
+  return null;
+}
+const seen = new WeakMap(), made = new Map();                   // made: a page may copy its own translated text into a new element
+const src = n => { const o = seen.get(n); return o && o.out === n.data ? o.src : CJK.test(n.data) && made.get(tidy(n.data)) || n.data; };
+const onlyZh = s => CJK.test(s) && !LAT.test(s), onlyEn = s => LAT.test(s) && !CJK.test(s);
+function pair(n, s) {                                          // a name that stands there in both languages, side by side
+  const zh = onlyZh(s), t = tidy(s); if (!zh && !onlyEn(s) || t.length > (zh ? 14 : 60) || (!zh && /[.:,;]$/.test(t))) return null;
+  let box = n.parentElement; if (box.tagName === 'OPTION') return null;
+  for (let up = 0; up < 2 && box && box !== document.body; up++, box = box.parentElement) {
+    const l = [], w = document.createTreeWalker(box, 4); while (w.nextNode() && l.length < 40) if (/\S/.test(src(w.currentNode))) l.push(w.currentNode);
+    const i = l.indexOf(n);
+    for (const m of [l[i - 1], l[i + 1]]) { if (!m) continue; const u = tidy(src(m)); if (zh ? onlyEn(u) && u.length <= 60 && !/[.:,;]$/.test(u) : onlyZh(u) && u.length <= 14) return u; }
+  }
+  return null;
+}
+function say(s, n) {
+  if (!ready || !/\S/.test(s) || (lang === 'en' ? !CJK.test(s) : !LAT.test(s) && !(n && onlyZh(s)))) return s;
+  if (lang === 'en') { s = s.replace(/霜炎传说 ?2/g, 'Legend of Frost and Flame II'); if (!CJK.test(s)) return s; }
+  const a = s.match(/^\s*/)[0], b = s.match(/\s*$/)[0], p = n && pair(n, s);
+  if (p) { if (onlyZh(s)) return ''; if (lang === 'zh') return a + (tidy(s).match(/^[0-9]+\. /) || [''])[0] + p + b; }
+  if (lang === 'zh' && !LAT.test(s)) return hours(s);
+  if (lang === 'en') { const q = tidy(s).split(' · '); if (q.length > 1 && q.some(x => LAT.test(x)) && q.some(onlyZh)) { const u = q.filter(x => !onlyZh(x)).join(' · '); if (!CJK.test(u)) return a + u + b; } }   // a second name that is there only in Chinese
+  let t = tr(s);
+  if (t === null) {
+    missing.add(norm(s)[0]);
+    t = lang === 'zh' ? tidy(s) : tidy(s).replace(/[\u3400-\u9fff]+(?:[·、，。！？：…]*[\u3400-\u9fff]+)*/g, z => has(z) ? words[z] : (missing.add(z), z));
+  }
+  return a + t + b;
+}
+function text(n) {
+  const p = n.parentElement; if (!p || p.closest('script,style,noscript,[data-nolang],.l')) return;
+  const s = src(n), t = say(s, n);
+  if (p.tagName === 'OPTION' && !p.hasAttribute('value')) p.setAttribute('value', s.trim());
+  seen.set(n, { src: s, out: t }); if (t !== s && CJK.test(t)) made.set(tidy(t), s); if (t !== n.data) n.data = t;
+}
+const ATT = ['title', 'placeholder', 'aria-label', 'alt'], atts = new WeakMap();
+function attr(e, k) {
+  const v = e.getAttribute(k); if (v === null || e.closest('[data-nolang],.l')) return;
+  const o = atts.get(e) || {}; atts.set(e, o); const s = o[k] && o[k].out === v ? o[k].src : v, t = say(s); o[k] = { src: s, out: t }; if (t !== v) e.setAttribute(k, t);
+}
+function walk(r) {
+  if (r.nodeType === 3) return text(r); if (r.nodeType !== 1) return;
+  const w = document.createTreeWalker(r, 5), l = [r]; while (w.nextNode()) l.push(w.currentNode);
+  for (const n of l) if (n.nodeType === 3) text(n); else for (const k of ATT) if (n.hasAttribute(k)) attr(n, k);
+}
+new MutationObserver(l => { if (ready) for (const m of l) if (m.type === 'childList') m.addedNodes.forEach(walk); else if (m.type === 'attributes') attr(m.target, m.attributeName); else text(m.target); })
+  .observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATT });
+
+// for the search boxes: a name in both languages
+window.both = s => { if (lang !== 'zh' || !s) return s || ''; const m = new Set(missing), t = tr(String(s)); missing.clear(); m.forEach(x => missing.add(x)); return s + ' ' + (t || ''); };
+
+async function use(l) {
+  lang = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en'; if (l === 'zh') document.documentElement.classList.add('lang-wait');
+  setTimeout(() => document.documentElement.classList.remove('lang-wait'), 3000);
+  try { words = await (await fetch(AT + 'lang_' + l + '_' + PAGE + '.json')).json(); } catch { words = {}; }
+  ready = true; missing.clear(); walk(document.documentElement); document.documentElement.classList.remove('lang-wait');
+  for (const b of document.querySelectorAll('#lang button')) b.setAttribute('aria-pressed', b.value === l);
+  atOwn();
+}
+// on a phone the menu shows its own page; again after a change of language, the words have other lengths then
+function atOwn() { const nav = document.querySelector('nav.pages'), own = nav && nav.querySelector('[aria-current]'); if (own) nav.scrollLeft = own.offsetLeft - 40; }
+document.addEventListener('DOMContentLoaded', () => {
+  atOwn();
+  for (const b of document.querySelectorAll('#lang button')) b.onclick = () => { put('sy_lang', b.value); if (b.value !== lang) use(b.value); };
+});
+use(lang);
+
+// lang.py opens a page with #harvest: everything that can be opened is opened, and what has no translation is written into the page (never on the front page: it has working buttons)
+if (location.hash === '#harvest') setTimeout(async () => {
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  if (PAGE !== 'index') {
+    document.querySelectorAll('details').forEach(d => d.open = true); let done = 0;
+    for (const b of [...document.querySelectorAll('main button, main [role=button], main summary')]) { if (done > (PAGE === 'stories' ? 45 : 260)) break; if (!b.isConnected || b.closest('#lang')) continue; done++; try { b.click(); await wait(25); document.querySelectorAll('details').forEach(d => d.open = true); for (const d of document.querySelectorAll('dialog[open]')) { await wait(40); d.close(); } } catch {} }
+  }
+  await wait(500); const p = document.createElement('pre'); p.id = 'harvested'; p.dataset.nolang = ''; p.textContent = JSON.stringify([...missing]); document.body.append(p);
+}, 4000);
+})();
+</script>
+<!-- end -->
+</head>
+<body>
+<!-- common menu -->
+<div id="menu"><nav class="pages" aria-label="Pages"><a href="./">Progress</a><a href="guide.html">How to play</a><a href="stories.html">Stories</a><a href="quests.html">Quests</a><a href="places.html">Places</a><a href="islands.html" aria-current="page">Islands</a><a href="models.html">3D models</a><a href="factories.html">Factories</a><a href="puzzles.html">Puzzles</a></nav><div id="lang" role="group" aria-label="Language" data-nolang><button type="button" value="en" lang="en">English</button><button type="button" value="zh" lang="zh-CN">中文</button></div></div>
+<!-- end -->
+<main>
+  <section><h1><span class="l en" lang="en">Islands</span><span class="l zh" lang="zh-CN">海岛</span></h1><p class="lead" id="lead"></p><p class="note" id="when" style="margin-top:8px"></p></section>
+  <section class="card" aria-labelledby="h-sea"><h2 id="h-sea"><span class="l en" lang="en">The sea chart</span><span class="l zh" lang="zh-CN">海图</span></h2><p class="note"><span class="l en" lang="en">Choose an island to see it below. North is up. The outlines are to scale.</span><span class="l zh" lang="zh-CN">点一座岛，下面就是它的详情。上为北，岛形按比例画。</span></p><div id="chart"></div></section>
+  <section class="card" aria-labelledby="h-all"><h2 id="h-all"><span class="l en" lang="en">What is only where</span><span class="l zh" lang="zh-CN">哪座岛才有什么</span></h2><p class="note"><span class="l en" lang="en">Each resource is found on one island and nowhere else, and each factory can only be built there.</span><span class="l zh" lang="zh-CN">每种物产只在一座岛上才有，每座工坊也只能盖在那座岛上。</span></p><div class="tw"><table id="all"></table></div></section>
+  <div id="pick" role="group" aria-label="Islands"></div>
+  <div id="one" tabindex="-1"></div>
+</main>
+<script>
+const $ = i => document.getElementById(i), el = (t, c, ...x) => { const e = document.createElement(t); if (c) e.className = c; for (const y of x) if (y != null) e.append(y); return e; };
+const L = (en, zh) => { const f = document.createDocumentFragment(), a = el('span', 'l en', en || zh || ''), b = el('span', 'l zh', zh || en || ''); a.lang = 'en'; b.lang = 'zh-CN'; f.append(a, b); return f; }, T = p => p ? L(p[0], p[1]) : null, full = p => p && (p[0] || p[1]);
+const NS = 'http://www.w3.org/2000/svg', sv = (t, a, ...x) => { const e = document.createElementNS(NS, t); for (const k in a) if (a[k] != null) e.setAttribute(k, a[k]); e.append(...x.filter(y => y != null)); return e; };
+let D = null, own = '';
+const STATE = { game: ['In the game', '已在游戏里'], test: ['In a test copy, not in the game yet', '在试验版里，还没进你的游戏'], design: ['Designed anew. Not built yet, not in the game', '已重新设计，还没开工，也还没进游戏'], work: ['Being designed anew at this moment, more follows', '正在重新设计，内容还在增加'] };
+const KIND = { long: ['Long mission', '长篇任务'], mainland: ['Island and mainland', '海岛与大陆'], islands: ['Between two islands', '两岛之间'], works: ['About the factory', '工坊任务'] };
+const MIX = { fight: ['fight', '战斗'], rescue: ['rescue', '营救'], deliver: ['deliver', '运送'], explore: ['explore', '探索'], detect: ['detective work', '查案'], sneak: ['sneak', '潜行'], build: ['build', '建造'], make: ['make', '制作'], produce: ['produce', '生产'], collect: ['collect', '采集'] };
+const SEED = { combat: ['combat', '战斗'], build: ['build', '建造'], deliver: ['deliver', '运送'], make: ['make', '制作'], produce: ['produce', '生产'], collect: ['collect', '采集'], rescue: ['rescue', '营救'], detective: ['detective', '查案'], explore: ['explore', '探索'] };
+const img = k => { const g = D.goods[k]; if (!g || !g.i) return el('span', 'no', L('no model yet', '还没有模型')); const i = el('img'); i.src = 'pages/good_' + g.i + '.webp?' + D.v; i.alt = ''; i.loading = 'lazy'; return i; };
+const gname = k => T((D.goods[k] || {}).n || [k, k]), isl = k => D.islands.find(i => i.k === k);
+const tile = (k, n, me) => { const g = D.goods[k] || {}, o = g.o && g.o !== me ? isl(g.o) : null; return el('div', 'g', k === 'money' ? el('span', 'pic', el('span', 'no', L('money', '银钱'))) : el('span', 'pic', img(k)), n != null ? el('span', 'c', String(n)) : null, k === 'money' ? null : el('span', 'n', gname(k)), o ? el('span', 'w', L('from ' + o.n[0], '来自' + o.n[1])) : null); };
+const time = s => s >= 60 ? L(Math.floor(s / 60) + ' min' + (s % 60 ? ' ' + s % 60 + ' s' : ''), Math.floor(s / 60) + '分' + (s % 60 ? s % 60 + '秒' : '')) : L(s + ' s', s + '秒');
+function smooth(p) { const n = p.length; let s = 'M' + p[0]; for (let i = 0; i < n; i++) { const a = p[(i - 1 + n) % n], b = p[i], c = p[(i + 1) % n], d = p[(i + 2) % n]; s += 'C' + [b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1]].map(Math.round); } return s + 'Z'; }
+const blob = (r, s) => Array.from({ length: 14 }, (_, i) => { const a = i / 14 * 6.283, q = r * (.8 + .2 * Math.sin(i * 2.4 + s)); return [Math.cos(a) * q * 1.15, Math.sin(a) * q]; });
+function chart() {
+  const s = sv('svg', { id: 'sea', viewBox: '-11600 -7600 13800 16300', role: 'group', 'aria-label': 'Sea chart' }), mid = -2900, C = [[-200, -22000], [150, -14000], [-250, -11000], [200, -8200], [-100, -6600], [140, -5500], [-150, -4300], [120, -3300], [-120, -2300], [180, -1400], [20, -700], [-60, 0], [160, 700], [-40, 1500], [220, 2500], [-20, 3400], [180, 4400], [60, 5400], [-60, 6400], [240, 7600], [-160, 9200], [100, 14000], [0, 22000], [60000, 22000], [60000, -22000]];
+  s.append(sv('path', { d: smooth(C), fill: 'var(--land)', stroke: 'var(--shore)', 'stroke-width': 40 }));
+  const text = (x, y, c, p, a) => { const g = sv('g', a || {}); for (const i of [0, 1]) { const t = sv('text', { x, y, class: c + ' l ' + ['en', 'zh'][i], lang: ['en', 'zh-CN'][i] }); t.textContent = p[i]; g.append(t); } return g; };
+  s.append(text(1500, -700, 'nm', ['Mainland', '大陆'])); s.append(sv('circle', { cx: 0, cy: 0, r: 110, fill: 'var(--town)' }), text(820, 100, 'nm sm', ['Ferry', '渡口']));
+  D.islands.forEach((i, n) => { s.append(sv('path', { class: 'way', d: `M0 0Q${i.at[0] / 2} ${i.at[1] / 2 - 260} ${i.at}` })); });
+  D.islands.forEach((i, n) => { const a = sv('a', { href: '#' + i.k, 'aria-label': i.n[0], 'aria-current': i.k === own ? 'true' : null }), z = i.size ? i.size[1] / 2 : 850; const ring = i.islets && i.islets.length; a.append(sv('path', { class: 'is' + (ring ? ' reef' : ''), d: smooth(i.coast || blob(900, n)), transform: `translate(${i.at})`, style: i.coast ? null : 'fill:var(--sea2)' }), ...(ring ? i.islets.map(p => sv('path', { d: smooth(p), transform: `translate(${i.at})`, fill: 'var(--land)', stroke: 'var(--shore)', 'stroke-width': 30 })) : []), text(i.at[0], i.at[1] + z + 400, 'nm', i.n)); a.addEventListener('click', e => { e.preventDefault(); pick(i.k, 1); }); s.append(a); });
+  $('chart').replaceChildren(s);
+}
+function table() {
+  const li = l => el('ul', '', ...l.map(x => el('li', '', x))), wait = () => el('span', 'note', L('being designed', '正在设计'));
+  $('all').replaceChildren(el('thead', '', el('tr', '', ...[['Island', '岛'], ['Resources', '物产'], ['Factories', '工坊'], ['Missions', '任务']].map(p => el('th', '', T(p))))), el('tbody', '', ...D.islands.map(i => { const b = el('button', '', T(i.n)); b.type = 'button'; b.onclick = () => pick(i.k, 1); const g = i.goods && i.goods.length ? i.goods.map(g => g.k) : i.exotic || []; return el('tr', '', el('td', '', b), el('td', '', g.length ? L(g.map(k => D.goods[k].n[0]).join(', '), g.map(k => D.goods[k].n[1]).join('、')) : wait()), el('td', '', i.works && i.works.length ? li(i.works.map(w => T(w.n))) : wait()), el('td', '', i.missions && i.missions.length ? li(i.missions.map(m => T(m.n))) : wait(), i.quests ? el('p', 'note', L('and ' + i.quests + ' written side quests', '另有写好的支线' + i.quests + '条')) : null)); })));
+}
+function map(i) {
+  const [w, h] = i.size, m = Math.max(w, h) * .56, s = sv('svg', { viewBox: [-m, -m * h / w * 1.02 - m * .06, m * 2, m * 2 * h / w * 1.02 + m * .12], role: 'img', 'aria-label': i.n[0] }), u = m / 100, li = [], dots = [];
+  const ring = i.islets && i.islets.length; s.append(sv('path', { d: smooth(i.coast), fill: ring ? 'var(--sea2)' : 'var(--land)', stroke: ring ? 'var(--sealabel)' : 'var(--shore)', 'stroke-opacity': ring ? .45 : 1, 'stroke-width': u * (ring ? .7 : 1.3), 'stroke-linejoin': 'round' }), ...(ring ? i.islets.map(p => sv('path', { d: smooth(p), fill: 'var(--land)', stroke: 'var(--shore)', 'stroke-width': u * .9, 'stroke-linejoin': 'round' })) : []));
+  i.areas.forEach(a => { if (ring && a.r > w * .3) return; if (a.poly) s.append(sv('path', { d: 'M' + a.poly.join('L') + 'Z', fill: 'var(--wild)', 'fill-opacity': .22 })); else if (a.r) s.append(sv('circle', { cx: a.c[0], cy: a.c[1], r: a.r, fill: 'var(--wild)', 'fill-opacity': .2 })); });
+  if (i.city && i.city.at) s.append(sv('circle', { cx: i.city.at[0], cy: i.city.at[1], r: i.city.r || 120, fill: 'var(--town)', 'fill-opacity': .28 })); (i.villages || []).forEach(v => v.c && s.append(sv('circle', { cx: v.c[0], cy: v.c[1], r: u * 4.5, fill: 'var(--town)', 'fill-opacity': .28 })));
+  const put = (n, a, c, town) => { let [x, y] = a, k = 0; while (dots.some(d => Math.hypot(d[0] - x, d[1] - y) < u * 8.4) && k++ < 40) { x = a[0] + Math.cos(k * 2.4) * u * 1.7 * k ** .7; y = a[1] + Math.sin(k * 2.4) * u * 1.7 * k ** .7; } dots.push([x, y]); const t = sv('text', { x, y: y + u * 1.75, 'text-anchor': 'middle', 'font-size': u * 4.9, 'font-weight': 650, fill: town ? 'var(--surface)' : '#222' }); t.textContent = n; const g = sv('g', {}, sv('circle', { cx: x, cy: y, r: u * 4, fill: town ? 'var(--town)' : 'var(--tile)', stroke: town ? 'var(--surface)' : '#555', 'stroke-width': u * .35 }), t); g.onmouseenter = () => c.classList.add('on'); g.onmouseleave = () => c.classList.remove('on'); s.append(g); };
+  const twn = new Set([full(i.city && i.city.n), ...(i.villages || []).map(v => full(v.n))]);
+  i.areas.forEach((a, n) => { const t = twn.has(full(a.n)) || [i.city && i.city.at, ...(i.villages || []).map(v => v.c)].some(p => p && Math.hypot(p[0] - a.c[0], p[1] - a.c[1]) < 40), c = el('li', t ? 't' : '', el('i', '', String(n + 1)), el('div', '', el('h4', '', T(a.n)), el('p', '', T(a.d)))); li.push(c); put(n + 1, a.c, c, t); });
+  const ol = el('ol', '', ...li); ol.tabIndex = 0; return el('div', 'map', s, ol);
+}
+const H = (id, en, zh) => { const h = el('h2', '', L(en, zh)); h.id = id; return h; };
+function sites(i, id, en, zh, ...x) { const s = el('section', 'card', H(id, en, zh), ...x); s.setAttribute('aria-labelledby', id); return s; }
+function one(k) {
+  const i = isl(k), out = [], hd = el('section', 'card hd'), b = el('div', 'in'), g = i.goods || [], jump = [];
+  if (i.pics.length) hd.append(el('div', 'pics', ...i.pics.map(p => { const m = el('img'); m.src = 'pages/' + p.f; m.alt = p.t; m.width = p.w; m.height = p.h; m.loading = 'lazy'; return el('figure', '', m, el('figcaption', '', p.t)); })));
+  b.append(el('h2', '', T(i.n)), el('p', 'st', T(STATE[i.st]), i.st !== 'game' && i.old && i.pics.length ? L('. The pictures show the first, simpler land in the workshop. It will be built anew after the new design.', '。图片是工坊里最初那版比较简单的地形，会按新设计重做。') : L('.', '。')));
+  if (full(i.line)) b.append(el('p', 'ln', T(i.line)));
+  if (i.size && i.st !== 'work') b.append(el('div', 'facts', ...[[L((Math.max(...i.size) / 1000).toFixed(1) + ' km', (Math.max(...i.size) / 1000).toFixed(1) + '公里'), ['across', '宽']], [L(i.top + ' m', i.top + '米'), ['highest point', '最高处']], [g.length, ['resources only here', '独有物产']], [i.works.length, ['factories only here', '独有工坊']], [i.missions.length, ['missions', '任务']], [i.quests, ['side quests written', '写好的支线']], [i.city ? i.city.h : 0, ['houses in the city', '城里的房屋']], [i.villages.length, ['villages', '村庄']]].map(([n, p]) => el('div', '', el('b', '', n instanceof Node ? n : String(n)), T(p)))));
+  if (full(i.open)) b.append(el('p', 'note', L('How to get there: ' + i.open[0], '怎么去：' + i.open[1]))), b.lastChild.style.marginTop = '14px';
+  hd.append(b); out.push(hd);
+  if (i.coast) out.push(sites(i, 'map', 'Map', '地图', map(i)));
+  if (g.length) out.push(sites(i, 'res', 'Resources found only here', '只有这里才有的物产', el('div', 'goods', ...g.map(x => { const y = D.goods[x.k] || {}; return el('div', '', el('span', 'pic', img(x.k)), el('div', '', el('h4', '', gname(x.k)), full(y.d) ? el('p', '', T(y.d)) : null, x.w.length ? el('p', '', el('b', '', L('Where: ', '在哪里：')), L(x.w.map(a => a[0]).join(', '), x.w.map(a => a[1]).join('、'))) : null, full(x.u) ? el('p', '', el('b', '', L('Needed for: ', '用处：')), T(x.u)) : null)); }))));
+  else if (i.exotic && i.exotic.length) out.push(sites(i, 'res', 'Resources found only here, so far', '目前定下的独有物产', el('div', 'goods', ...i.exotic.map(x => { const y = D.goods[x] || {}; return el('div', '', el('span', 'pic', img(x)), el('div', '', el('h4', '', gname(x)), full(y.d) ? el('p', '', T(y.d)) : null)); }))));
+  if (i.works && i.works.length) out.push(sites(i, 'fac', 'Factories that stand only here', '只有这里才能盖的工坊', el('div', 'fs', ...i.works.map(w => el('section', '', el('h3', '', T(w.n), w.sign ? Object.assign(el('span', 'sign', w.sign), { lang: 'zh-Hant' }) : null), el('p', '', T(w.d)), full(w.e) ? el('p', 'e', T(w.e)) : null, full(w.u) ? el('p', '', T(w.u)) : null, el('div', 'rs', ...w.r.map(r => el('div', 'r', el('div', 'from', ...r.t.map(([k, n]) => tile(k, n, i.k))), el('div', 'ar', el('b', '', '→'), r.s ? time(r.s) : null), tile(r.o, r.n, i.k)))), w.c.length ? el('h4', '', L('To build it', '建造要用')) : null, w.c.length ? el('div', 'cost', ...w.c.map(([k, n]) => tile(k, n, i.k))) : null)))));
+  const mi = i.missions || [];
+  if (mi.length || i.tales.length) {
+    const s = sites(i, 'mis', 'Missions', '任务');
+    if (mi.length) s.append(el('div', 'ms', ...mi.map(m => { const d = el('details', ''), mix = Object.entries(m.mix || {}).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]), z = el('summary', '', el('b', '', T(m.n)), el('span', 'h', m.h ? L('about ' + (m.h >= 1 ? m.h + (m.h === 1 ? ' hour' : ' hours') : Math.round(m.h * 60) + ' minutes'), '约' + (m.h >= 1 ? m.h + '小时' : Math.round(m.h * 60) + '分钟')) : ''), el('span', 'way', T(KIND[m.kind] || ['', '']), m.to.length ? L(': ' + [i.n[0], ...m.to.map(x => x[0])].join(' ↔ '), '：' + [i.n[1], ...m.to.map(x => x[1])].join(' ↔ ')) : null), el('span', 'd', T(m.d))); d.append(z, el('ol', '', ...m.p.map(p => el('li', '', T(p)))), full(m.c) ? el('p', 'p', el('b', '', L('Your choice: ', '你的选择：')), T(m.c)) : null, full(m.w) ? el('p', 'p', el('b', '', L('Reward: ', '报酬：')), T(m.w)) : null, el('div', 'mix', ...mix.map(([k, v], n) => { const q = el('i'); q.style.flex = v; q.style.opacity = Math.max(.25, 1 - n * .16); return q; })), el('p', 'mixw', L(mix.map(([k, v]) => (MIX[k] || [k])[0] + ' ' + v + '%').join(', '), mix.map(([k, v]) => (MIX[k] || [k, k])[1] + ' ' + v + '%').join('，')))); return d; })));
+    if (i.long.length) s.append(el('h3', 's', L('Long side stories that come here', '会来到这里的长篇支线')), el('p', '', ...i.long.flatMap(([n, e, z], q) => [q ? L(', ', '、') : null, L(e, z)]), L('. They are on the page Stories.', '。详情见“故事”页。')));
+    if (i.tales.length) { const x = el('details', 'x', el('summary', '', L('All ' + i.quests + ' written side quests, in ' + i.tales.length + ' tales', '全部写好的' + i.quests + '条支线，共' + i.tales.length + '个故事')), el('ul', 'sd', ...i.tales.map(([e, z, n]) => el('li', '', L(e, z), n > 1 ? el('small', '', L(' (' + n + ' parts)', '（' + n + '段）')) : null)))); s.append(x); }
+    if (i.seeds && i.seeds.length) s.append(el('details', 'x', el('summary', '', i.quests ? L(i.seeds.length + ' ideas for more side quests', '还有' + i.seeds.length + '个新支线点子') : L(i.seeds.length + ' ideas from which at least 150 side quests will be written', '至少150条支线将由这' + i.seeds.length + '个点子写成')), el('ul', 'sd', ...i.seeds.map(([e, z, k]) => el('li', '', L(e, z), el('small', '', L(' (' + (SEED[k] || [k])[0] + ')', '（' + (SEED[k] || [k, k])[1] + '）')))))));
+    out.push(s);
+  }
+  if (i.city) { const c = i.city; out.push(sites(i, 'cty', 'The city: ' + c.n[0], '城：' + c.n[1], el('p', '', T(c.d)), el('h3', 's', L('Quarters', '城区')), el('dl', '', ...c.q.map(q => el('div', '', el('dt', '', L(q[0], q[1])), el('dd', '', L(q[2], q[3]))))), el('h3', 's', L('Houses to know', '认得这些地方')), el('dl', '', ...c.b.map(q => el('div', '', el('dt', '', L(q[0], q[1])), el('dd', '', L(q[2], q[3]))))))); }
+  if (i.villages && i.villages.length) out.push(sites(i, 'vil', 'Villages', '村庄', el('div', 'vs', ...i.villages.map(v => el('section', '', el('h3', '', T(v.n)), el('p', 'e', L(v.h + ' houses. ' + v.t[0], v.h + '户。' + v.t[1])), el('p', '', T(v.d)), full(v.u) ? el('p', '', el('b', '', L('Custom: ', '习俗：')), T(v.u)) : null, full(v.x) ? el('p', '', el('b', '', L('Trouble: ', '烦心事：')), T(v.x)) : null)))));
+  if (i.src && i.src.length) out.push(sites(i, 'src', 'Real places this was learned from', '参考过的真实地方', el('ul', 'sd', ...i.src.map(([w, u]) => { const a = el('a', '', w); a.href = u; a.rel = 'noreferrer'; a.target = '_blank'; return el('li', '', a); }))));
+  const names = { map: ['Map', '地图'], res: ['Resources', '物产'], fac: ['Factories', '工坊'], mis: ['Missions', '任务'], cty: ['City', '城'], vil: ['Villages', '村庄'] };
+  const go = el('div', 'go'); for (const s of out.slice(1)) { const q = s.getAttribute('aria-labelledby'); if (!names[q]) continue; const a = el('button', 'lnk', T(names[q])); a.type = 'button'; a.onclick = () => $(q).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); go.append(a); } if (go.children.length) b.append(go);
+  $('one').replaceChildren(...out);
+}
+function pick(k, go) { own = k; $('pick').replaceChildren(...D.islands.map(i => { const b = el('button', 'chip', T(i.n)); b.type = 'button'; b.setAttribute('aria-pressed', i.k === k); b.onclick = () => pick(i.k); return b; })); one(k); for (const a of document.querySelectorAll('#sea a')) a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + k); if (go !== 0) history.replaceState(null, '', '#' + k); if (go) { $('pick').scrollIntoView(); $('one').focus({ preventScroll: true }); } }
+function draw() {
+  const n = D.islands.length, r = D.islands.filter(i => i.st !== 'work'), sum = f => r.reduce((a, i) => a + f(i), 0), q = D.islands.reduce((a, i) => a + i.quests, 0), g = sum(i => i.goods.length), w = sum(i => i.works.length), m = sum(i => i.missions.length), inn = D.islands.filter(i => i.st === 'game').length;
+  $('lead').replaceChildren(L((inn ? inn + ' of the ten islands are in the game.' : 'Ten islands, five of them new. None is in the game yet: this is the new design, and building follows.') + (r.length ? ' ' + (r.length === n ? 'Together' : r.length + (r.length === 1 ? ' of them is' : ' of them are') + ' designed so far. Together') + ' they hold ' + g + ' resources, ' + w + ' factories and ' + m + ' missions, and ' + q + ' side quests are written.' : ''), (inn ? '十座岛里有' + inn + '座已在游戏里。' : '一共十座岛，其中五座是新的。目前都还没进你的游戏：这里是新的设计，接着才动工。') + (r.length ? (r.length === n ? '合起来' : '已设计好' + r.length + '座，合起来') + '有' + g + '种物产、' + w + '座工坊、' + m + '个任务，写好的支线有' + q + '条。' : '')));
+  const d = new Date(D.changed * 1000), hm = d.toTimeString().slice(0, 5); $('when').replaceChildren(L('Last changed ' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }) + ', ' + hm, '最近更新：' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + hm));
+  chart(); table(); const h = decodeURIComponent(location.hash.slice(1)); pick(isl(own) ? own : isl(h) ? h : (r[0] || D.islands[0]).k, 0);
+}
+async function load() { try { const d = await (await fetch('pages/islands.json', { cache: 'no-store' })).json(); if (D && d.sig === D.sig) return; D = d; draw(); } catch (e) { if (!D) $('lead').replaceChildren(L('The list cannot be read at this moment.', '现在读不到列表。')); } }
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (D && isl(h) && h !== own) pick(h, 1); });
+load(); setInterval(() => document.hidden || load(), 60000);
+</script>
+</body>
+</html>

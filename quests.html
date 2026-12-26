@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Legend of Frost and Flame II · Quests</title>
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--plane);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
+h1,h2,h3,p{margin:0}a{color:var(--accent)}button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.card{background:var(--surface);box-shadow:0 0 0 1px var(--ring);border-radius:14px;padding:20px;min-width:0}
+.note{color:var(--ink2);font-size:14px}.card>.note{margin-top:4px;max-width:85ch}
+#types{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 24px}
+#types button{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:11px 8px 13px;cursor:pointer}
+#types button:hover{background:var(--wash)}#types button[aria-pressed=true]{background:var(--wash);box-shadow:inset 0 2px var(--accent)}
+#types b{font-weight:650}#types span{display:block;font-size:14px;line-height:1.4}#types .n{color:var(--ink2);font-size:13px;margin-top:3px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 4px;align-items:end}
+.bar label{display:grid;gap:3px;font-size:13px;color:var(--ink2);min-width:0}
+.bar select,.bar input{min-height:44px;max-width:100%;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:16px}
+.bar .find{flex:1 1 200px}.bar select{max-width:250px}.bar input{width:100%}
+.plain{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer}.plain:hover{background:var(--wash)}
+#more{margin-top:16px}
+.mis{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px 24px}
+.mis li{border-top:1px solid var(--line);padding-top:9px;font-size:15px}.mis a{font-weight:600}.mis span{display:block;color:var(--ink2);font-size:13px}
+details{border-top:1px solid var(--line)}details[open]{padding-bottom:12px}
+summary{cursor:pointer;padding:12px 4px;list-style:none;display:grid;grid-template-columns:18px minmax(0,1fr);gap:2px 6px}summary::-webkit-details-marker{display:none}
+summary::before{content:"+";color:var(--ink2);grid-row:1/3}details[open]>summary::before{content:"–"}
+summary:hover{background:var(--wash)}summary b{font-weight:650}summary .note{grid-column:2}
+.q{margin:0 0 0 24px;padding:14px 0;border-top:1px dashed var(--line);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:8px 32px;scroll-margin-top:12px}
+.q h3{grid-column:1/-1;font-size:16px}.q h3 small{font-weight:400;color:var(--ink2);font-size:13px;margin-left:8px}
+.q.on{border-left:3px solid var(--accent);padding-left:12px;margin-left:9px}.q p{font-size:15px;max-width:70ch}.q .cap{display:block;font-size:13px;color:var(--ink2)}
+.q .go{background:none;border:0;padding:3px 0;color:var(--accent);cursor:pointer;text-align:left;font-size:15px}.q .go:hover{text-decoration:underline}
+.side{display:grid;gap:8px;align-content:start}
+@media (max-width:760px){.card{padding:16px 14px}.q,.q.on{grid-template-columns:minmax(0,1fr);margin-left:0}.bar select{max-width:100%}#types{grid-template-columns:minmax(0,1fr)}.bar label{flex:1 1 140px}.bar select{width:100%}.mis{grid-template-columns:minmax(0,1fr)}}
+</style>
+<!-- common head: Tools/progress/common.py -->
+<style>
+:root{--plane:#f9f9f9;--surface:#ffffff;--ink:#191919;--ink2:#666666;--line:#e7e7e7;--accent:#1f6fc9;--ring:rgba(11,11,11,.10);--wash:rgba(37,125,224,.10)}
+@media (prefers-color-scheme:dark){:root{--plane:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#a3a3a3;--line:#303030;--accent:#4a9bf0;--ring:rgba(255,255,255,.10);--wash:rgba(51,140,237,.16)}}
+html{overflow-y:scroll}body{overflow-x:clip}.l{display:none}html:lang(en) .l.en,html:lang(zh) .l.zh{display:contents}html.lang-wait body{visibility:hidden}
+#menu{max-width:1160px;margin:0 auto;padding:14px 20px 0;display:flex;gap:12px;align-items:center}
+#menu nav.pages{flex:1 1 0;min-width:0;display:flex;gap:4px;margin:0;padding:0;position:static;background:none;overflow-x:auto;scrollbar-width:none}#menu nav.pages::-webkit-scrollbar{display:none}
+#menu nav.pages a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:10px;font-size:15px;font-weight:400;color:var(--ink);text-decoration:none;white-space:nowrap}
+#menu nav.pages a:hover{background:var(--wash)}#menu nav.pages a[aria-current]{background:var(--wash);font-weight:650}
+#menu #lang{flex:none;display:flex;margin:0;padding:0;background:none;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#lang button{min-height:42px;padding:0 13px;border:0;margin:0;background:none;color:var(--ink2);font:inherit;font-size:15px;cursor:pointer}#lang button:hover{background:var(--wash)}
+#lang button[aria-pressed=true]{background:var(--wash);color:var(--ink);font-weight:650}#lang button:focus-visible{outline-offset:-3px}
+body>main{max-width:1160px!important;margin:0 auto!important;padding:22px 20px 56px!important;display:grid;gap:24px!important;grid-template-columns:minmax(0,1fr)}
+body>main[hidden]{display:none!important}
+body>header:not(.top){max-width:1160px!important;margin:0 auto!important;padding:22px 20px 0!important}
+body>header.top{max-width:1120px;width:calc(100% - 40px);margin:22px auto 0;border-radius:14px}body>header.top .words{padding:0 20px 20px}
+body h1{font-size:clamp(26px,4.4vw,40px);line-height:1.15;font-weight:650;letter-spacing:0}
+body h2{font-size:20px;line-height:1.35;font-weight:650}body h3{font-size:16px;line-height:1.35;font-weight:650}
+body .lead{max-width:75ch}
+@media (max-width:640px){#menu{padding:10px 14px 0;gap:8px}#lang button{padding:0 10px}body>main{padding:16px 14px 48px!important;gap:18px!important}body>header:not(.top){padding:16px 14px 0!important}body>header.top{width:calc(100% - 28px);margin-top:14px}body>header.top .words{padding:0 14px 14px}}
+</style>
+<script>
+// common.js: the same small script in every progress page (put in by common.py; edit it here, never in a page).
+// A page with both texts written by hand has them in <div class="l en" lang="en"> and <div class="l zh" lang="zh-CN"> (guide.html); those are left alone.
+// It keeps the menu, and shows the page in English or in Chinese: the words come from pages/lang_<en|zh>_<page>.json, made by lang.py.
+(() => {
+const AT = 'pages/', PAGE = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+const CJK = /[\u3400-\u9fff]/, LAT = /[A-Za-z]{2}/;
+const MON = '(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)';
+const TOK = new RegExp('\\b(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\\b|\\b[0-9]{1,2} ' + MON + '\\b(?: [0-9]{4}\\b)?|\\b' + MON + ' [0-9]{1,2}\\b(?:, [0-9]{4}\\b)?|\\b[0-9]{1,2}:[0-9]{2} ?[AP]M\\b|[0-9]+(?:[.,:][0-9]+)*', 'g');
+const get = k => { try { return localStorage.getItem(k); } catch { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const asked = new URLSearchParams(location.search).get('lang');
+let lang = asked === 'zh' || asked === 'en' ? asked : get('sy_lang') === 'zh' ? 'zh' : 'en', words = {}, ready = false;
+if (asked) put('sy_lang', lang);
+const missing = window.langMissing = new Set();
+
+// dates written by the browser: always the same form, whatever language the browser has
+for (const f of ['toLocaleString', 'toLocaleDateString', 'toLocaleTimeString']) { const old = Date.prototype[f]; Date.prototype[f] = function (l, o) { return old.call(this, !l || !l.length ? 'en-US' : l, o); }; }
+
+const tidy = s => s.replace(/\s+/g, ' ').trim();
+const norm = s => { const v = []; s = tidy(s); return [s.length > 160 ? s : s.replace(TOK, m => '{' + v.push(m) + '}'), v]; };
+const DAYS = { Mon: '一', Tue: '二', Wed: '三', Thu: '四', Fri: '五', Sat: '六', Sun: '日' }, MONTHS = 'JanFebMarAprMayJunJulAugSepOctNovDec';
+const value = m => {
+  if (lang !== 'zh' || !/[A-Z]/.test(m)) return m;
+  let q; if (/day$/.test(m)) return '星期' + DAYS[m.slice(0, 3)];
+  if ((q = m.match(/^([0-9]+):([0-9]+) ?([AP])M$/))) return (q[3] === 'A' ? '上午' : '下午') + +q[1] + ':' + q[2];
+  const mon = MONTHS.indexOf(m.match(/[A-Z][a-z]{2}/)[0]) / 3 + 1, n = m.match(/[0-9]+/g);
+  return (n[1] ? n[1] + '年' : '') + mon + '月' + n[0] + '日';
+};
+const fill = (t, v) => v.length ? t.replace(/\{([0-9]+)\}/g, (m, i) => i <= v.length ? value(v[i - 1]) : m) : t;
+const hours = s => lang === 'zh' ? s.replace(/~?([0-9½]) h\b/g, (m, n) => n + ' 小时') : s;
+const has = k => Object.prototype.hasOwnProperty.call(words, k);
+function whole(s) {                                       // a text as it stands, or without the signs around it
+  const [k, v] = norm(s); if (has(k)) return fill(words[k], v);
+  if (!LAT.test(k.replace(/\{[0-9]+\}/g, ''))) return CJK.test(k) && lang === 'en' ? null : hours(fill(k, v));
+  const no = tidy(s).match(/^([0-9]+[a-z]? )(?=[A-Z])([\s\S]+)$/); if (no) { const r = whole(no[2]); if (r !== null) return no[1] + r; }   // 17b A Title
+  const m = k.match(/^([^A-Za-z{\u3400-\u9fff]*)([\s\S]*?)([\s:.,…→←·)”"’]*)$/);
+  return (m[1] || m[3]) && has(m[2]) ? fill(m[1] + words[m[2]] + (lang === 'zh' ? m[3].replace(/^\.$/, '。').replace(/^:$/, '：') : m[3]), v) : null;
+}
+const CUTS = [[/ · /, ' · '], [/(?<=[.!?;…]["”’)]?) (?=\S)/, ''], [/: /, '：'], [/ \((?=[^()]*\)$)/, '（'], [/, /, '，']];
+function tr(s, depth = 0) {                                    // the text in the other words; null when not known
+  if (lang === 'en' && !CJK.test(s)) return tidy(s); const t = whole(s); if (t !== null) return t;
+  for (let i = depth; i < CUTS.length; i++) {
+    const p = tidy(s).split(CUTS[i][0]); if (p.length < 2) continue;
+    const q = p.map(x => tr(x, i + 1)); if (q.every(x => x !== null) || (i < 2 && q.some(x => x !== null))) return q.map((x, j) => x === null ? (missing.add(norm(p[j])[0]), p[j] + ' ') : x).join(lang === 'zh' ? CUTS[i][1] : p.length && i === 1 ? ' ' : [' · ', ' ', ': ', ' (', ', '][i]);
+  }
+  return null;
+}
+const seen = new WeakMap(), made = new Map();                   // made: a page may copy its own translated text into a new element
+const src = n => { const o = seen.get(n); return o && o.out === n.data ? o.src : CJK.test(n.data) && made.get(tidy(n.data)) || n.data; };
+const onlyZh = s => CJK.test(s) && !LAT.test(s), onlyEn = s => LAT.test(s) && !CJK.test(s);
+function pair(n, s) {                                          // a name that stands there in both languages, side by side
+  const zh = onlyZh(s), t = tidy(s); if (!zh && !onlyEn(s) || t.length > (zh ? 14 : 60) || (!zh && /[.:,;]$/.test(t))) return null;
+  let box = n.parentElement; if (box.tagName === 'OPTION') return null;
+  for (let up = 0; up < 2 && box && box !== document.body; up++, box = box.parentElement) {
+    const l = [], w = document.createTreeWalker(box, 4); while (w.nextNode() && l.length < 40) if (/\S/.test(src(w.currentNode))) l.push(w.currentNode);
+    const i = l.indexOf(n);
+    for (const m of [l[i - 1], l[i + 1]]) { if (!m) continue; const u = tidy(src(m)); if (zh ? onlyEn(u) && u.length <= 60 && !/[.:,;]$/.test(u) : onlyZh(u) && u.length <= 14) return u; }
+  }
+  return null;
+}
+function say(s, n) {
+  if (!ready || !/\S/.test(s) || (lang === 'en' ? !CJK.test(s) : !LAT.test(s) && !(n && onlyZh(s)))) return s;
+  if (lang === 'en') { s = s.replace(/霜炎传说 ?2/g, 'Legend of Frost and Flame II'); if (!CJK.test(s)) return s; }
+  const a = s.match(/^\s*/)[0], b = s.match(/\s*$/)[0], p = n && pair(n, s);
+  if (p) { if (onlyZh(s)) return ''; if (lang === 'zh') return a + (tidy(s).match(/^[0-9]+\. /) || [''])[0] + p + b; }
+  if (lang === 'zh' && !LAT.test(s)) return hours(s);
+  if (lang === 'en') { const q = tidy(s).split(' · '); if (q.length > 1 && q.some(x => LAT.test(x)) && q.some(onlyZh)) { const u = q.filter(x => !onlyZh(x)).join(' · '); if (!CJK.test(u)) return a + u + b; } }   // a second name that is there only in Chinese
+  let t = tr(s);
+  if (t === null) {
+    missing.add(norm(s)[0]);
+    t = lang === 'zh' ? tidy(s) : tidy(s).replace(/[\u3400-\u9fff]+(?:[·、，。！？：…]*[\u3400-\u9fff]+)*/g, z => has(z) ? words[z] : (missing.add(z), z));
+  }
+  return a + t + b;
+}
+function text(n) {
+  const p = n.parentElement; if (!p || p.closest('script,style,noscript,[data-nolang],.l')) return;
+  const s = src(n), t = say(s, n);
+  if (p.tagName === 'OPTION' && !p.hasAttribute('value')) p.setAttribute('value', s.trim());
+  seen.set(n, { src: s, out: t }); if (t !== s && CJK.test(t)) made.set(tidy(t), s); if (t !== n.data) n.data = t;
+}
+const ATT = ['title', 'placeholder', 'aria-label', 'alt'], atts = new WeakMap();
+function attr(e, k) {
+  const v = e.getAttribute(k); if (v === null || e.closest('[data-nolang],.l')) return;
+  const o = atts.get(e) || {}; atts.set(e, o); const s = o[k] && o[k].out === v ? o[k].src : v, t = say(s); o[k] = { src: s, out: t }; if (t !== v) e.setAttribute(k, t);
+}
+function walk(r) {
+  if (r.nodeType === 3) return text(r); if (r.nodeType !== 1) return;
+  const w = document.createTreeWalker(r, 5), l = [r]; while (w.nextNode()) l.push(w.currentNode);
+  for (const n of l) if (n.nodeType === 3) text(n); else for (const k of ATT) if (n.hasAttribute(k)) attr(n, k);
+}
+new MutationObserver(l => { if (ready) for (const m of l) if (m.type === 'childList') m.addedNodes.forEach(walk); else if (m.type === 'attributes') attr(m.target, m.attributeName); else text(m.target); })
+  .observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATT });
+
+// for the search boxes: a name in both languages
+window.both = s => { if (lang !== 'zh' || !s) return s || ''; const m = new Set(missing), t = tr(String(s)); missing.clear(); m.forEach(x => missing.add(x)); return s + ' ' + (t || ''); };
+
+async function use(l) {
+  lang = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en'; if (l === 'zh') document.documentElement.classList.add('lang-wait');
+  setTimeout(() => document.documentElement.classList.remove('lang-wait'), 3000);
+  try { words = await (await fetch(AT + 'lang_' + l + '_' + PAGE + '.json')).json(); } catch { words = {}; }
+  ready = true; missing.clear(); walk(document.documentElement); document.documentElement.classList.remove('lang-wait');
+  for (const b of document.querySelectorAll('#lang button')) b.setAttribute('aria-pressed', b.value === l);
+  atOwn();
+}
+// on a phone the menu shows its own page; again after a change of language, the words have other lengths then
+function atOwn() { const nav = document.querySelector('nav.pages'), own = nav && nav.querySelector('[aria-current]'); if (own) nav.scrollLeft = own.offsetLeft - 40; }
+document.addEventListener('DOMContentLoaded', () => {
+  atOwn();
+  for (const b of document.querySelectorAll('#lang button')) b.onclick = () => { put('sy_lang', b.value); if (b.value !== lang) use(b.value); };
+});
+use(lang);
+
+// lang.py opens a page with #harvest: everything that can be opened is opened, and what has no translation is written into the page (never on the front page: it has working buttons)
+if (location.hash === '#harvest') setTimeout(async () => {
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  if (PAGE !== 'index') {
+    document.querySelectorAll('details').forEach(d => d.open = true); let done = 0;
+    for (const b of [...document.querySelectorAll('main button, main [role=button], main summary')]) { if (done > (PAGE === 'stories' ? 45 : 260)) break; if (!b.isConnected || b.closest('#lang')) continue; done++; try { b.click(); await wait(25); document.querySelectorAll('details').forEach(d => d.open = true); for (const d of document.querySelectorAll('dialog[open]')) { await wait(40); d.close(); } } catch {} }
+  }
+  await wait(500); const p = document.createElement('pre'); p.id = 'harvested'; p.dataset.nolang = ''; p.textContent = JSON.stringify([...missing]); document.body.append(p);
+}, 4000);
+})();
+</script>
+<!-- end -->
+</head>
+<body>
+<!-- common menu -->
+<div id="menu"><nav class="pages" aria-label="Pages"><a href="./">Progress</a><a href="guide.html">How to play</a><a href="stories.html">Stories</a><a href="quests.html" aria-current="page">Quests</a><a href="places.html">Places</a><a href="islands.html">Islands</a><a href="models.html">3D models</a><a href="factories.html">Factories</a><a href="puzzles.html">Puzzles</a></nav><div id="lang" role="group" aria-label="Language" data-nolang><button type="button" value="en" lang="en">English</button><button type="button" value="zh" lang="zh-CN">中文</button></div></div>
+<!-- end -->
+<header><h1>Quests</h1><p class="lead" id="lead" data-nolang></p></header>
+<main data-nolang>
+<section class="card"><h2 id="t1"></h2><p class="note" id="t2"></p><ul id="types"></ul></section>
+<section class="card" id="longs" hidden><h2></h2><p class="note"></p><ul class="mis"></ul></section>
+<section class="card" id="list"><h2></h2><p class="note"></p>
+<div class="bar"><label><span id="l1"></span><select id="fy"></select></label><label><span id="l2"></span><select id="fr"></select></label><label><span id="l3"></span><select id="fw"></select></label><label class="find"><span id="l4"></span><input id="fq" type="search"></label><button class="plain" id="clear"></button></div>
+<p class="note" id="seen" role="status"></p><div id="rows"></div><button class="plain" id="more"></button></section>
+</main>
+<script>
+const $ = s => document.querySelector(s), zh = () => document.documentElement.lang.startsWith('zh'), L = () => zh() ? 1 : 0, T = (en, z) => zh() ? z : en;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), num = n => n.toLocaleString('en');
+// one place for the words of a state: g and p and x stand in the game, w is written only
+const ST = { g: ['In the game', '在游戏里'], p: ['In the game, played by the test player', '在游戏里，测试玩过'], x: ['In the game, but it cannot be finished yet', '在游戏里，但现在还做不完'], w: ['Written, not in the game yet', '写好了，还没放进游戏'] };
+let D, ty = '', rg = '', st = '', find = '', shown = 30, by = {}, leads = {}, TY = {}, LA = {};
+const n = (k, one, many, z) => T(num(k) + ' ' + (k === 1 ? one : many), num(k) + z);
+const fits = q => (!ty || q.y === ty) && (!st || (st === 'in' ? q.w !== 'w' : q.w === st)) && (!find || q.hay.includes(find));
+const link = k => `<button class="go" data-go="${k}">${esc(by[k].q.t[L()])}</button>`;
+function part(q, c) {
+  const i = c.q.indexOf(q), before = [...new Set([...(i ? [c.q[i - 1].k] : []), ...q.b])], after = [...new Set([...(c.q[i + 1] ? [c.q[i + 1].k] : []), ...(leads[q.k] || [])])];
+  return `<article class="q${(ty || st || find) && c.q.length > 1 && fits(q) ? ' on' : ''}" id="q-${q.k}"><h3>${c.q.length > 1 ? i + 1 + '. ' : ''}${esc(q.t[L()])}<small>${esc(TY[q.y][1 + L()])} · ${ST[q.w][L()]}</small></h3>
+  <div><p><span class="cap">${T('What it is about, told by ', '是什么事，讲的人：')}${esc(q.h[L()])}</span>${esc(q.s[L()])}</p></div>
+  <div class="side"><p><span class="cap">${T('Goal', '目标')}</span>${esc(q.g[L()])}</p>`
+    + (before.length ? `<div><span class="cap">${T('Comes after', '前面是')}</span>${before.map(link).join('<br>')}</div>` : '')
+    + (after.length ? `<div><span class="cap">${T('Leads to', '后面是')}</span>${after.map(link).join('<br>')}</div>` : '') + `</div></article>`;
+}
+function row(c) {
+  const kinds = [...new Set(c.q.map(q => TY[q.y][1 + L()]))], live = c.q.filter(q => q.w !== 'w').length;
+  const state = !live ? ST.w[L()] : live === c.q.length ? ST.g[L()] : T(`${live} of ${c.q.length} in the game`, `${c.q.length}个里有${live}个在游戏里`);
+  return `<details data-c="${c.i}"><summary><b>${esc(c.q[0].t[L()])}</b><span class="note">${[esc(LA[c.r][1 + L()]), n(c.q.length, 'quest', 'quests', '个任务'), kinds.slice(0, 4).map(esc).join(T(', ', '、')) + (kinds.length > 4 ? T(' and more', '等') : ''), state].join(' · ')}</span></summary></details>`;
+}
+function open_(d) { if (!d.querySelector('.q')) { const c = D.chains[+d.dataset.c]; d.insertAdjacentHTML('beforeend', c.q.map(q => part(q, c)).join('')); } }
+function list() {
+  const hit = D.chains.filter(c => (!rg || c.r === rg) && c.q.some(fits)), k = hit.reduce((a, c) => a + c.q.filter(fits).length, 0);
+  $('#seen').textContent = k ? T(`${n(k, 'quest', 'quests')} in ${n(hit.length, 'story', 'stories')}`, `${num(k)}个任务，${num(hit.length)}个故事`) : ty === 'kill' ? T('There are no short quests of this type. All assassinations are long missions, listed above.', '短任务里没有这一类。刺杀都是长任务，列在上面。') : T('Nothing fits. Take a filter away.', '没有合适的，去掉一个条件试试。');
+  $('#rows').innerHTML = hit.slice(0, shown).map(row).join(''); $('#more').hidden = hit.length <= shown; $('#more').textContent = T('Show more', '再看一些');
+  if (find && hit.length < 4) document.querySelectorAll('#rows details').forEach(d => { d.open = true; });
+}
+function longs() {
+  const t = TY[ty], box = $('#longs'); box.hidden = !t || !t[7].length; if (box.hidden) return;
+  box.querySelector('h2').textContent = T('Long missions: ', '长任务：') + t[1 + L()];
+  box.querySelector('.note').textContent = ty === 'kill' ? T('Missions 32 to 38. In each one the player may kill the man or let him live. They are planned; their scripts are not written yet.', '支线32到38。每一个里，杀还是放，都由玩家定。都已经计划好，剧本还没写。') : T('Missions that have a part of this type. Press one to read it on the Stories page.', '这些长任务里有这样的一段。点一下，到“剧情”页看。');
+  const G = { orig: ['Original story', '原来的故事'], long: ['Long main story', '主线长篇'], side: ['Side mission', '支线'], letters: ['Prison and letters', '大牢与书信'], capital: ['The capital', '京城'] };
+  box.querySelector('ul').innerHTML = t[7].map(i => { const m = D.long[i], g = G[m[0]] || ['', '']; return `<li><a href="stories.html#${i}">${esc(m[2 + L()])}</a><span>${esc(g[L()])} ${esc(m[1])} · ${esc(T(D.states[m[4]], SZ[m[4]] || ''))}</span>${L() ? '' : esc(m[5])}</li>`; }).join('');
+}
+const SZ = { idea: '想法', outline: '有提纲', script: '剧本写好', read: '重读改过', built: '已建好', tested: '玩到了结尾', game: '在游戏里' };
+function all() {
+  $('#lead').textContent = T(`${num(D.total)} short quests are written; ${num(D.game)} of them are in the game. With the ${Object.keys(D.long).length} long missions they make ${D.types.length} types.`, `写好的短任务有${num(D.total)}个，其中${num(D.game)}个在游戏里。加上${Object.keys(D.long).length}个长任务，一共${D.types.length}类。`);
+  $('#t1').textContent = T('All types of missions and quests', '任务的所有种类'); $('#t2').textContent = T('Press a type to see its missions and quests below.', '点一类，下面就列出它的长任务和短任务。');
+  $('#types').innerHTML = D.types.map(t => `<li><button data-y="${t[0]}" aria-pressed="${ty === t[0]}"><b>${esc(t[1 + L()])}</b><span>${esc(t[3 + L()])}</span><span class="n">${[t[5] ? n(t[5], 'quest', 'quests', '个短任务') + (t[6] ? T(`, ${num(t[6])} in the game`, `，${num(t[6])}个在游戏里`) : '') : '', t[7].length ? n(t[7].length, 'long mission', 'long missions', '个长任务') : ''].filter(Boolean).join(' · ')}</span></button></li>`).join('');
+  $('#list h2').textContent = T('Short quests', '短任务'); $('#list .note').textContent = T('Quests that belong together stand as one story. Open it to read what each is about, its goal, and what comes before and after.', '连在一起的任务算一个故事。点开看每一个讲什么、要做什么、接在谁后面。');
+  $('#l1').textContent = T('Type', '种类'); $('#l2').textContent = T('Region', '地区'); $('#l3').textContent = T('State', '状态'); $('#l4').textContent = T('Search titles, people, words', '找标题、人名、字句'); $('#clear').textContent = T('Clear all', '全部清除');
+  const opt = (v, s, on) => `<option value="${v}"${v === on ? ' selected' : ''}>${esc(s)}</option>`;
+  $('#fy').innerHTML = opt('', T('All types', '所有种类'), ty) + D.types.map(t => opt(t[0], t[1 + L()], ty)).join('');
+  $('#fr').innerHTML = opt('', T('All regions', '所有地区'), rg) + D.lands.map(r => opt(r[0], `${r[1 + L()]} (${r[3]})`, rg)).join('');
+  $('#fw').innerHTML = opt('', T('All', '全部'), st) + opt('in', ST.g[L()], st) + opt('p', ST.p[L()], st) + opt('x', ST.x[L()], st) + opt('w', ST.w[L()], st);
+  longs(); list();
+}
+function pick(y, jump) { ty = y; shown = 30; $('#fy').value = y; document.querySelectorAll('#types button').forEach(b => b.setAttribute('aria-pressed', b.dataset.y === y)); longs(); list(); history.replaceState(null, '', y ? '#' + y : location.pathname); if (jump) ($('#longs').hidden ? $('#list') : $('#longs')).scrollIntoView({ behavior: 'smooth' }); }
+function go(k) {
+  const c = by[k].c; let d = document.querySelector(`details[data-c="${c.i}"]`);
+  if (!d) { ty = st = find = ''; rg = c.r; $('#fq').value = ''; const h = D.chains.filter(x => x.r === rg); shown = Math.max(30, h.indexOf(c) + 5); all(); d = document.querySelector(`details[data-c="${c.i}"]`); }
+  open_(d); d.open = true; const q = document.getElementById('q-' + k); q.scrollIntoView({ block: 'center' }); q.tabIndex = -1; q.focus({ preventScroll: true });
+}
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !D) return; if (b.dataset.y) pick(b.dataset.y === ty ? '' : b.dataset.y, b.dataset.y !== ty); else if (b.dataset.go) go(b.dataset.go); else if (b.id === 'more') { shown += 60; const o = [...document.querySelectorAll('#rows details[open]')].map(d => d.dataset.c); list(); o.forEach(i => { document.querySelector(`details[data-c="${i}"]`).open = true; }); } else if (b.id === 'clear') { ty = rg = st = find = ''; shown = 30; $('#fq').value = ''; history.replaceState(null, '', location.pathname); all(); } });
+$('#rows').addEventListener('toggle', e => e.target.open && open_(e.target), true);
+$('#fy').onchange = e => pick(e.target.value); $('#fr').onchange = e => { rg = e.target.value; shown = 30; list(); }; $('#fw').onchange = e => { st = e.target.value; shown = 30; list(); };
+let wait; $('#fq').oninput = e => { clearTimeout(wait); wait = setTimeout(() => { find = e.target.value.trim().toLowerCase(); shown = 30; list(); }, 200); };
+fetch('quests_all.json').then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+  D = d; d.types.forEach(t => { TY[t[0]] = t; }); d.lands.forEach(r => { LA[r[0]] = r; });
+  d.chains.forEach((c, i) => { c.i = i; c.q.forEach(q => { by[q.k] = { q, c }; q.hay = [...q.t, ...q.s, ...q.h, ...q.g].join(' ').toLowerCase(); q.b.forEach(b => (leads[b] = leads[b] || []).push(q.k)); }); });
+  const h = location.hash.slice(1); if (TY[h]) ty = h; all(); if (by[h]) go(h);
+  new MutationObserver(all).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+}).catch(() => { $('#lead').textContent = T('The list of quests could not be loaded. Reload the page in a minute.', '任务列表没有读到，过一会儿再刷新。'); });
+</script>
+</body>
+</html>
