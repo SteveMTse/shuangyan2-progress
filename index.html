@@ -353,7 +353,7 @@ if (location.hash === '#harvest') setTimeout(async () => {
 </head>
 <body>
 <!-- common menu -->
-<div id="menu"><nav class="pages" aria-label="Pages"><a href="./" aria-current="page">Progress</a><a href="guide.html">How to play</a><a href="stories.html">Stories</a><a href="places.html">Places</a><a href="models.html">3D models</a><a href="factories.html">Factories</a><a href="puzzles.html">Puzzles</a></nav><div id="lang" role="group" aria-label="Language" data-nolang><button type="button" value="en" lang="en">English</button><button type="button" value="zh" lang="zh-CN">中文</button></div></div>
+<div id="menu"><nav class="pages" aria-label="Pages"><a href="./" aria-current="page">Progress</a><a href="guide.html">How to play</a><a href="stories.html">Stories</a><a href="quests.html">Quests</a><a href="places.html">Places</a><a href="islands.html">Islands</a><a href="models.html">3D models</a><a href="factories.html">Factories</a><a href="puzzles.html">Puzzles</a></nav><div id="lang" role="group" aria-label="Language" data-nolang><button type="button" value="en" lang="en">English</button><button type="button" value="zh" lang="zh-CN">中文</button></div></div>
 <!-- end -->
 <header class="top">
   <img src="pics/banner.jpg" alt="青霜 rides through the plain towards a mill">
@@ -729,7 +729,7 @@ async function renew() {
 }
 function say() {
   const s = Math.round((Date.now() - last) / 1000), off = $('live').classList.contains('off');
-  $('live').lastElementChild.textContent = off ? 'The page could not load its data' : !last ? 'Loading…' : 'State of 26 December 2026, 15:10';
+  $('live').lastElementChild.textContent = off ? 'The page could not load its data' : !last ? 'Loading…' : 'State of 26 December 2026, 15:31';
 }
 renew(); readQuests();
 
