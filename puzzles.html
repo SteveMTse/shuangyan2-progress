@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>霜炎传说2 · Puzzles</title>
+<title>Legend of Frost and Flame II · Puzzles</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23257de0'/><path d='M4 24l8-12 5 7 3-4 8 9z' fill='white'/></svg>">
 <style>
 /* the same design as Stories, 3D models and Factories; only the colours of the plans are this page's own */
@@ -71,13 +71,153 @@ polyline.ln3{stroke-width:3.5;stroke-dasharray:7 5}polyline.dyeb{stroke:#2f7fd6}
 .t{fill:var(--p-man);font-size:15px}.t.b{font-weight:650}.t.s{font-size:14px}
 .plate{fill:#d9cbb0}.platem{fill:#3f3222}.platel{fill:none;stroke:#7a6950;stroke-width:1.5}
 </style>
+<!-- common head: Tools/progress/common.py -->
+<style>
+:root{--plane:#f9f9f9;--surface:#ffffff;--ink:#191919;--ink2:#666666;--line:#e7e7e7;--accent:#1f6fc9;--ring:rgba(11,11,11,.10);--wash:rgba(37,125,224,.10)}
+@media (prefers-color-scheme:dark){:root{--plane:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#a3a3a3;--line:#303030;--accent:#4a9bf0;--ring:rgba(255,255,255,.10);--wash:rgba(51,140,237,.16)}}
+html{overflow-y:scroll}body{overflow-x:clip}.l{display:none}html:lang(en) .l.en,html:lang(zh) .l.zh{display:contents}html.lang-wait body{visibility:hidden}
+#menu{max-width:1160px;margin:0 auto;padding:14px 20px 0;display:flex;gap:12px;align-items:center}
+#menu nav.pages{flex:1 1 0;min-width:0;display:flex;gap:4px;margin:0;padding:0;position:static;background:none;overflow-x:auto;scrollbar-width:none}#menu nav.pages::-webkit-scrollbar{display:none}
+#menu nav.pages a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:10px;font-size:15px;font-weight:400;color:var(--ink);text-decoration:none;white-space:nowrap}
+#menu nav.pages a:hover{background:var(--wash)}#menu nav.pages a[aria-current]{background:var(--wash);font-weight:650}
+#menu #lang{flex:none;display:flex;margin:0;padding:0;background:none;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#lang button{min-height:42px;padding:0 13px;border:0;margin:0;background:none;color:var(--ink2);font:inherit;font-size:15px;cursor:pointer}#lang button:hover{background:var(--wash)}
+#lang button[aria-pressed=true]{background:var(--wash);color:var(--ink);font-weight:650}#lang button:focus-visible{outline-offset:-3px}
+body>main{max-width:1160px!important;margin:0 auto!important;padding:22px 20px 56px!important;display:grid;gap:24px!important;grid-template-columns:minmax(0,1fr)}
+body>main[hidden]{display:none!important}
+body>header:not(.top){max-width:1160px!important;margin:0 auto!important;padding:22px 20px 0!important}
+body>header.top{max-width:1120px;width:calc(100% - 40px);margin:22px auto 0;border-radius:14px}body>header.top .words{padding:0 20px 20px}
+body h1{font-size:clamp(26px,4.4vw,40px);line-height:1.15;font-weight:650;letter-spacing:0}
+body h2{font-size:20px;line-height:1.35;font-weight:650}body h3{font-size:16px;line-height:1.35;font-weight:650}
+body .lead{max-width:75ch}
+@media (max-width:640px){#menu{padding:10px 14px 0;gap:8px}#lang button{padding:0 10px}body>main{padding:16px 14px 48px!important;gap:18px!important}body>header:not(.top){padding:16px 14px 0!important}body>header.top{width:calc(100% - 28px);margin-top:14px}body>header.top .words{padding:0 14px 14px}}
+</style>
+<script>
+// common.js: the same small script in every progress page (put in by common.py; edit it here, never in a page).
+// A page with both texts written by hand has them in <div class="l en" lang="en"> and <div class="l zh" lang="zh-CN"> (guide.html); those are left alone.
+// It keeps the menu, and shows the page in English or in Chinese: the words come from pages/lang_<en|zh>_<page>.json, made by lang.py.
+(() => {
+const AT = 'pages/', PAGE = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+const CJK = /[\u3400-\u9fff]/, LAT = /[A-Za-z]{2}/;
+const MON = '(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)';
+const TOK = new RegExp('\\b(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\\b|\\b[0-9]{1,2} ' + MON + '\\b(?: [0-9]{4}\\b)?|\\b' + MON + ' [0-9]{1,2}\\b(?:, [0-9]{4}\\b)?|\\b[0-9]{1,2}:[0-9]{2} ?[AP]M\\b|[0-9]+(?:[.,:][0-9]+)*', 'g');
+const get = k => { try { return localStorage.getItem(k); } catch { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const asked = new URLSearchParams(location.search).get('lang');
+let lang = asked === 'zh' || asked === 'en' ? asked : get('sy_lang') === 'zh' ? 'zh' : 'en', words = {}, ready = false;
+if (asked) put('sy_lang', lang);
+const missing = window.langMissing = new Set();
+
+// dates written by the browser: always the same form, whatever language the browser has
+for (const f of ['toLocaleString', 'toLocaleDateString', 'toLocaleTimeString']) { const old = Date.prototype[f]; Date.prototype[f] = function (l, o) { return old.call(this, !l || !l.length ? 'en-US' : l, o); }; }
+
+const tidy = s => s.replace(/\s+/g, ' ').trim();
+const norm = s => { const v = []; s = tidy(s); return [s.length > 160 ? s : s.replace(TOK, m => '{' + v.push(m) + '}'), v]; };
+const DAYS = { Mon: '一', Tue: '二', Wed: '三', Thu: '四', Fri: '五', Sat: '六', Sun: '日' }, MONTHS = 'JanFebMarAprMayJunJulAugSepOctNovDec';
+const value = m => {
+  if (lang !== 'zh' || !/[A-Z]/.test(m)) return m;
+  let q; if (/day$/.test(m)) return '星期' + DAYS[m.slice(0, 3)];
+  if ((q = m.match(/^([0-9]+):([0-9]+) ?([AP])M$/))) return (q[3] === 'A' ? '上午' : '下午') + +q[1] + ':' + q[2];
+  const mon = MONTHS.indexOf(m.match(/[A-Z][a-z]{2}/)[0]) / 3 + 1, n = m.match(/[0-9]+/g);
+  return (n[1] ? n[1] + '年' : '') + mon + '月' + n[0] + '日';
+};
+const fill = (t, v) => v.length ? t.replace(/\{([0-9]+)\}/g, (m, i) => i <= v.length ? value(v[i - 1]) : m) : t;
+const has = k => Object.prototype.hasOwnProperty.call(words, k);
+function whole(s) {                                          // a text as it stands, or without the signs around it
+  const [k, v] = norm(s); if (has(k)) return fill(words[k], v);
+  if (!LAT.test(k.replace(/\{[0-9]+\}/g, ''))) return CJK.test(k) && lang === 'en' ? null : fill(k, v);
+  const m = k.match(/^([^A-Za-z{\u3400-\u9fff]*)([\s\S]*?)([\s:.,…→←·)”"’]*)$/);
+  return (m[1] || m[3]) && has(m[2]) ? fill(m[1] + words[m[2]] + (lang === 'zh' ? m[3].replace(/^\.$/, '。').replace(/^:$/, '：') : m[3]), v) : null;
+}
+const CUTS = [[/ · /, ' · '], [/(?<=[.!?;…]["”’)]?) (?=\S)/, ''], [/: /, '：'], [/ \((?=[^()]*\)$)/, '（'], [/, /, '，']];
+function tr(s, depth = 0) {                                    // the text in the other words; null when not known
+  const t = whole(s); if (t !== null) return t;
+  for (let i = depth; i < CUTS.length; i++) {
+    const p = tidy(s).split(CUTS[i][0]); if (p.length < 2) continue;
+    const q = p.map(x => tr(x, i + 1)); if (q.every(x => x !== null) || (i < 2 && q.some(x => x !== null))) return q.map((x, j) => x === null ? (missing.add(norm(p[j])[0]), p[j] + ' ') : x).join(lang === 'zh' ? CUTS[i][1] : p.length && i === 1 ? ' ' : [' · ', ' ', ': ', ' (', ', '][i]);
+  }
+  return null;
+}
+const seen = new WeakMap(), src = n => { const o = seen.get(n); return o && o.out === n.data ? o.src : n.data; };
+const onlyZh = s => CJK.test(s) && !LAT.test(s), onlyEn = s => LAT.test(s) && !CJK.test(s);
+function pair(n, s) {                                          // a name that stands there in both languages, side by side
+  const zh = onlyZh(s), t = tidy(s); if (!zh && !onlyEn(s) || t.length > (zh ? 14 : 60) || (!zh && /[.:,;]$/.test(t))) return null;
+  let box = n.parentElement;
+  for (let up = 0; up < 2 && box && box !== document.body; up++, box = box.parentElement) {
+    const l = [], w = document.createTreeWalker(box, 4); while (w.nextNode() && l.length < 40) if (/\S/.test(src(w.currentNode))) l.push(w.currentNode);
+    const i = l.indexOf(n);
+    for (const m of [l[i - 1], l[i + 1]]) { if (!m) continue; const u = tidy(src(m)); if (zh ? onlyEn(u) && u.length <= 60 && !/[.:,;]$/.test(u) : onlyZh(u) && u.length <= 14) return u; }
+  }
+  return null;
+}
+function say(s, n) {
+  if (!ready || !/\S/.test(s) || (lang === 'en' ? !CJK.test(s) : !LAT.test(s) && !(n && onlyZh(s)))) return s;
+  const a = s.match(/^\s*/)[0], b = s.match(/\s*$/)[0], p = n && pair(n, s);
+  if (p) { if (onlyZh(s)) return ''; if (lang === 'zh') return a + (tidy(s).match(/^[0-9]+\. /) || [''])[0] + p + b; }
+  if (lang === 'zh' && !LAT.test(s)) return s;
+  if (lang === 'en') { const q = tidy(s).split(' · '); if (q.length > 1 && q.some(x => LAT.test(x)) && q.some(onlyZh)) { const u = q.filter(x => !onlyZh(x)).join(' · '); if (!CJK.test(u)) return a + u + b; } }   // a second name that is there only in Chinese
+  let t = tr(s);
+  if (t === null) {
+    missing.add(norm(s)[0]);
+    t = lang === 'zh' ? tidy(s) : tidy(s).replace(/[\u3400-\u9fff]+(?:[·、，。！？：…]*[\u3400-\u9fff]+)*/g, z => has(z) ? words[z] : (missing.add(z), z));
+  }
+  return a + t + b;
+}
+function text(n) {
+  const p = n.parentElement; if (!p || p.closest('script,style,noscript,[data-nolang],.l')) return;
+  const s = src(n), t = say(s, n);
+  if (p.tagName === 'OPTION' && !p.hasAttribute('value')) p.setAttribute('value', s.trim());
+  seen.set(n, { src: s, out: t }); if (t !== n.data) n.data = t;
+}
+const ATT = ['title', 'placeholder', 'aria-label', 'alt'], atts = new WeakMap();
+function attr(e, k) {
+  const v = e.getAttribute(k); if (v === null || e.closest('[data-nolang],.l')) return;
+  const o = atts.get(e) || {}; atts.set(e, o); const s = o[k] && o[k].out === v ? o[k].src : v, t = say(s); o[k] = { src: s, out: t }; if (t !== v) e.setAttribute(k, t);
+}
+function walk(r) {
+  if (r.nodeType === 3) return text(r); if (r.nodeType !== 1) return;
+  const w = document.createTreeWalker(r, 5), l = [r]; while (w.nextNode()) l.push(w.currentNode);
+  for (const n of l) if (n.nodeType === 3) text(n); else for (const k of ATT) if (n.hasAttribute(k)) attr(n, k);
+}
+new MutationObserver(l => { if (ready) for (const m of l) if (m.type === 'childList') m.addedNodes.forEach(walk); else if (m.type === 'attributes') attr(m.target, m.attributeName); else text(m.target); })
+  .observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATT });
+
+// for the search boxes: a name in both languages
+window.both = s => { if (lang !== 'zh' || !s) return s || ''; const m = new Set(missing), t = tr(String(s)); missing.clear(); m.forEach(x => missing.add(x)); return s + ' ' + (t || ''); };
+
+async function use(l) {
+  lang = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en'; if (l === 'zh') document.documentElement.classList.add('lang-wait');
+  setTimeout(() => document.documentElement.classList.remove('lang-wait'), 3000);
+  try { words = await (await fetch(AT + 'lang_' + l + '_' + PAGE + '.json')).json(); } catch { words = {}; }
+  ready = true; missing.clear(); walk(document.documentElement); document.documentElement.classList.remove('lang-wait');
+  for (const b of document.querySelectorAll('#lang button')) b.setAttribute('aria-pressed', b.value === l);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const nav = document.querySelector('nav.pages'), own = nav && nav.querySelector('[aria-current]'); if (own) nav.scrollLeft = own.offsetLeft - 40;
+  for (const b of document.querySelectorAll('#lang button')) b.onclick = () => { put('sy_lang', b.value); if (b.value !== lang) use(b.value); };
+});
+use(lang);
+
+// lang.py opens a page with #harvest: everything that can be opened is opened, and what has no translation is written into the page (never on the front page: it has working buttons)
+if (location.hash === '#harvest') setTimeout(async () => {
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  if (PAGE !== 'index') {
+    document.querySelectorAll('details').forEach(d => d.open = true); let done = 0;
+    for (const b of [...document.querySelectorAll('main button, main [role=button], main summary')]) { if (done > (PAGE === 'stories' ? 45 : 260)) break; if (!b.isConnected || b.closest('#lang')) continue; done++; try { b.click(); await wait(25); document.querySelectorAll('details').forEach(d => d.open = true); for (const d of document.querySelectorAll('dialog[open]')) { await wait(40); d.close(); } } catch {} }
+  }
+  await wait(500); const p = document.createElement('pre'); p.id = 'harvested'; p.dataset.nolang = ''; p.textContent = JSON.stringify([...missing]); document.body.append(p);
+}, 4000);
+})();
+</script>
+<!-- end -->
 </head>
 <body>
+<!-- common menu -->
+<div id="menu"><nav class="pages" aria-label="Pages"><a href="./">Progress</a><a href="guide.html">How to play</a><a href="stories.html">Stories</a><a href="places.html">Places</a><a href="models.html">3D models</a><a href="factories.html">Factories</a><a href="puzzles.html" aria-current="page">Puzzles</a></nav><div id="lang" role="group" aria-label="Language" data-nolang><button type="button" value="en" lang="en">English</button><button type="button" value="zh" lang="zh-CN">中文</button></div></div>
+<!-- end -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <marker id="h-go" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--p-now)"/></marker><marker id="h-waterl" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--p-now)"/></marker><marker id="h-ghosta" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--p-ghost)"/></marker><marker id="h-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9" fill="none" stroke="var(--p-man)" stroke-width="1.4"/></marker>
 </defs></svg>
 <main>
-  <nav class="pages" aria-label="Pages"><a href="./">Progress</a><a href="guide.html">How to play</a><a href="stories.html">Stories</a><a href="places.html">Places</a><a href="models.html">3D models</a><a href="factories.html">Factories</a><a href="puzzles.html" aria-current="page">Puzzles</a></nav><script>/* own entry in sight on a phone */{const n=document.querySelector('nav[aria-label="Pages"]'),a=n.querySelector('[aria-current]');for(const e of n.querySelectorAll('a'))e.style.whiteSpace='nowrap',e.style.flex='none';for(let b=a.parentNode;b&&b!==document.body;b=b.parentNode)if(b.scrollWidth>b.clientWidth+1){const r=a.getBoundingClientRect(),q=b.getBoundingClientRect();b.scrollLeft+=r.left+r.width/2-q.left-q.width/2;break}}</script>
   <header class="top"><div><h1>Puzzles</h1></div><p class="note" id="when">…</p></header>
   <section class="card" aria-labelledby="h-all">
     <h2 id="h-all">…</h2>
@@ -112,7 +252,7 @@ function draw() {
   $('h-all').textContent = `${L.length} puzzles, ${g ? g + ' of them' : 'none of them yet'} in the game`;
   $('bar').innerHTML = S.map(s => `<i class="s-${s}" style="flex:${n(s)}"></i>`).join('');
   $('which').innerHTML = [['all', 'All', L.length], ...S.map(s => [s, STATE[s], n(s)])].map(([k, t, c]) => `<button class="chip s-${k}" type="button" data-s="${k}" aria-pressed="${show === k}">${k === 'all' ? '' : '<span class="dot"></span>'}${t}<i>${c}</i></button>`).join('');
-  const l = L.filter(p => (show === 'all' || p.state === show) && (!word || [p.en, p.zh, p.line, p.place].join(' ').toLowerCase().includes(word)));
+  const l = L.filter(p => (show === 'all' || p.state === show) && (!word || [p.en, p.zh, both(p.line), both(p.place)].join(' ').toLowerCase().includes(word)));
   $('found').hidden = !word; $('found').textContent = l.length + (l.length === 1 ? ' puzzle fits' : ' puzzles fit'); $('rest').hidden = !!word;
   $('list').innerHTML = l.map(card).join('') || '<p class="card">Nothing fits. Empty the field or tap “All”.</p>';
   const [day, time] = D.made.split(', '), d = new Date(); $('when').textContent = 'Last change ' + (day === `${d.getDate()} ${d.toLocaleDateString('en-US', {month: 'short'})} ${d.getFullYear()}` ? 'today' : day) + (time ? ', ' + time : '');
