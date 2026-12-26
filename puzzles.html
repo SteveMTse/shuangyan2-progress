@@ -2,76 +2,64 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>霜炎传说2 · puzzles</title>
+<title>霜炎传说2 · Puzzles</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23257de0'/><path d='M4 24l8-12 5 7 3-4 8 9z' fill='white'/></svg>">
 <style>
+/* the same design as Stories, 3D models and Factories; only the colours of the plans are this page's own */
 :root{
   color-scheme:light;
-  --plane:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#5f5f5f; --line:#e7e7e7; --accent:#257de0; --ring:rgba(11,11,11,.10); --wash:rgba(37,125,224,.10);
-  --game:#2fb457; --test:#f0a020; --build:#b061e6; --plan:#8b9099;
+  --plane:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#5f5f5f;--line:#e7e7e7;--accent:#1f6fca;--track:#e9eff6;--ring:rgba(11,11,11,.10);--wash:rgba(37,125,224,.10);
+  --plan:#a3a3a3;--build:#a35be0;--test:#e0a800;--game:#2fa84f;
   --p-bg:#f1efea; --p-rock:#c9c3b8; --p-floor:#e4dfd5; --p-room:#fbfaf7; --p-water:#a9cbe4; --p-wood:#a98258; --p-load:#87807a; --p-dark:#5b5750; --p-man:#191919; --p-ghost:#a39d92; --p-use:#b07800; --p-now:#1f6fd0; --p-fire:#d9620e; --p-ray:#cf9200; --p-mud:#d3c8b4;
 }
 @media (prefers-color-scheme:dark){:root{
   color-scheme:dark;
-  --plane:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#a4a4a4; --line:#303030; --accent:#58a4f5; --ring:rgba(255,255,255,.10); --wash:rgba(51,140,237,.14);
+  --plane:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#a8a8a8;--line:#303030;--accent:#6db0f7;--track:#262b32;--ring:rgba(255,255,255,.10);--wash:rgba(51,140,237,.16);
   --p-bg:#22211f; --p-rock:#4b4741; --p-floor:#33302c; --p-room:#1b1a18; --p-water:#27516f; --p-wood:#8a673f; --p-load:#86807a; --p-dark:#0d0c0b; --p-man:#f0ede6; --p-ghost:#77726a; --p-use:#e2ab3c; --p-now:#5aa9ff; --p-fire:#ff8a3a; --p-ray:#e7bd4d; --p-mud:#3a342a;
 }}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--plane);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
-h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
-ul,ol{list-style:none}
-h1{font-size:clamp(28px,4.6vw,42px);line-height:1.12;font-weight:650}
-h2{font-size:22px;line-height:1.3;font-weight:650}
-h3{font-size:16px;line-height:1.35;font-weight:650}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}h1{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:650}h2{font-size:20px;line-height:1.3;font-weight:650}h3{font-size:16px;font-weight:650}
+button,input{font:inherit;color:inherit}a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
-.note{color:var(--ink2);font-size:14px}
-main,.nav ul{max-width:1160px;margin:0 auto;padding:0 20px}
-main{padding-top:26px;padding-bottom:64px;display:grid;gap:34px;grid-template-columns:minmax(0,1fr)}
-.nav{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
-.nav ul{display:flex;gap:4px;overflow-x:auto}
-.nav a{display:flex;align-items:center;min-height:48px;padding:0 12px;color:var(--ink2);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
-.nav a[aria-current]{color:var(--ink);font-weight:650;border-color:var(--accent)}
-.nav li:first-child a{margin-left:-12px}
-.lead{max-width:62ch;margin-top:10px}
+main{max-width:1160px;margin:0 auto;padding:20px max(20px,env(safe-area-inset-right)) 56px max(20px,env(safe-area-inset-left));display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
 .card{background:var(--surface);box-shadow:0 0 0 1px var(--ring);border-radius:14px;padding:20px;min-width:0}
-.rules{display:grid;gap:22px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
-.rules p{margin-top:5px;font-size:15px}
-.index{display:grid;gap:0 28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));margin-top:16px}
-.index a{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 8px;align-items:baseline;padding:11px 0;min-height:48px;border-top:1px solid var(--line);color:inherit;text-decoration:none}
-.index a:hover b{color:var(--accent)}
-.index .num{color:var(--ink2);font-variant-numeric:tabular-nums}
-.tag{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink2);white-space:nowrap}
-.tag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.note{color:var(--ink2);font-size:14px}
+.top{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end;justify-content:space-between}
+nav.pages{display:flex;gap:4px;margin:-6px 0 2px;overflow-x:auto;scrollbar-width:none}nav.pages::-webkit-scrollbar{display:none}
+nav.pages a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;font-size:15px;color:var(--ink);text-decoration:none}
+nav.pages a:hover{background:var(--wash)}nav.pages a[aria-current]{background:var(--wash);font-weight:650}
+.bar{display:flex;gap:2px;height:12px;border-radius:6px;overflow:hidden;background:var(--track);margin:12px 0}.bar i{display:block;min-width:4px;background:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;border:0;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);border-radius:20px;min-height:40px;padding:6px 14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:15px;text-align:left}
+.chip:hover{background:var(--wash)}.chip[aria-pressed=true]{background:var(--wash);box-shadow:inset 0 0 0 2px var(--accent);font-weight:600}
+.chip i{font-style:normal;color:var(--ink2);font-variant-numeric:tabular-nums;font-weight:400}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
 .s-game{--c:var(--game)}.s-test{--c:var(--test)}.s-build{--c:var(--build)}.s-plan{--c:var(--plan)}
-.puz{display:grid;gap:18px;scroll-margin-top:64px}
-.head{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
-.zh{font-weight:400;color:var(--ink2);margin-left:6px}
-.idea{font-size:19px;line-height:1.4;max-width:60ch}
-.body{display:grid;gap:22px 30px;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}
-@media (max-width:900px){.body{grid-template-columns:minmax(0,1fr)}}
-.plan{background:var(--p-bg);border-radius:12px;overflow-x:auto}
-.plan svg{display:block;width:100%;min-width:620px;height:auto}
-.facts{display:grid;gap:13px;font-size:15px}
-.facts dt{color:var(--ink2);font-size:14px}
-.help{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:14px 28px;grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:700px){.help{grid-template-columns:minmax(0,1fr)}}
-.help h3 span{color:var(--ink2);font-weight:400}
-.help p{margin-top:4px}
-details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:650}
-details summary::before{content:"";border:5px solid transparent;border-left-color:currentColor;margin-right:-3px}
-details[open] summary::before{transform:rotate(90deg)}
-.how{grid-column:1/-1}
-.how ol{counter-reset:n;display:grid;gap:8px;max-width:78ch}
-.how li{counter-increment:n;display:grid;grid-template-columns:26px minmax(0,1fr)}
-.how li::before{content:counter(n) ".";color:var(--ink2);font-variant-numeric:tabular-nums}
-.how .other{margin-top:12px;max-width:78ch}
-.pics{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.pics img{display:block;width:100%;height:auto;border-radius:10px}
-.pics figcaption{font-size:14px;color:var(--ink2);margin-top:5px}
+#find{width:100%;max-width:420px;min-height:44px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;margin-top:14px}
+#list{display:grid;gap:20px;align-items:stretch;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr))}
+.f{padding:0;overflow:hidden;display:flex;flex-direction:column;position:relative}.f:hover{box-shadow:0 0 0 1px var(--accent)}
+.f .ph{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--p-bg);overflow:hidden}.f .ph svg{display:block;width:100%;height:100%}
+.f .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.f h2 span,#one h2 span{font-weight:400;color:var(--ink2);font-size:15px;margin-left:8px}
+.f .d{font-size:15px;color:var(--ink2)}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink2)}
+.f .open{appearance:none;border:0;background:none;padding:0;color:var(--accent);cursor:pointer;font-size:15px;min-height:32px;text-align:left;margin-top:auto}.f .open::after{content:"";position:absolute;inset:0;border-radius:14px}
+.rules{display:grid;gap:16px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));margin-top:12px}.rules p{margin-top:4px;font-size:15px}
+#one{border:0;padding:0;width:min(960px,calc(100% - 24px));max-height:calc(100% - 40px);border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4);overscroll-behavior:contain}
+#one::backdrop{background:rgba(0,0,0,.55)}#ob{padding:18px 20px 22px}#one h2{font-size:24px;padding-right:52px}#one h3{margin-top:18px;font-size:16px}#one h3 span{font-weight:400;color:var(--ink2)}
+#x{position:sticky;float:right;top:10px;margin:10px 10px 0 0;width:44px;height:44px;border-radius:22px;border:0;background:var(--wash);font-size:24px;line-height:1;cursor:pointer;z-index:2}
+.plan{background:var(--p-bg);border-radius:12px;overflow-x:auto;margin-top:14px}.plan svg{display:block;width:100%;min-width:620px;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}.legend span{display:inline-flex;align-items:center;gap:7px}
+.pics{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));margin-top:16px}.pics img{display:block;width:100%;height:auto;border-radius:10px}.pics figcaption{font-size:14px;color:var(--ink2);margin-top:5px}
+.facts{display:grid;gap:12px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:16px}.facts dt{color:var(--ink2);font-size:14px}
+details{border-top:1px solid var(--line);margin-top:14px}details summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:600}
+details summary::before{content:"";border:5px solid transparent;border-left-color:currentColor;margin-right:-3px}details[open] summary::before{transform:rotate(90deg)}
+details ol{list-style:none;counter-reset:n;display:grid;gap:8px;max-width:78ch}details li{counter-increment:n;display:grid;grid-template-columns:28px minmax(0,1fr)}details li::before{content:counter(n) ".";color:var(--ink2);font-variant-numeric:tabular-nums}
+@media (max-width:640px){main{padding:16px 14px 48px;gap:14px}.card{padding:16px 14px}.f{padding:0}.f .in{padding:14px 14px 16px}#list{gap:14px}#ob{padding:16px 14px 20px}}
 /* plans */
 .rock{fill:var(--p-rock)}.chalk{fill:#f4f2ec;stroke:var(--p-ghost)}.floor{fill:var(--p-floor)}.room,.shaft{fill:var(--p-room)}.shaft{stroke:none}.water{fill:var(--p-water)}.wood{fill:var(--p-wood)}.board{fill:var(--p-wood);opacity:.65}.mat{fill:var(--p-dark)}.load{fill:var(--p-load)}.dark{fill:var(--p-dark);opacity:.86}.mud{fill:var(--p-mud)}.sand{fill:var(--p-mud)}
 .now{fill:var(--p-now)}.usel{fill:none;stroke:var(--p-use);stroke-width:3}.use2{fill:var(--p-use)}.fire{fill:var(--p-fire)}.man{fill:var(--p-man)}.folk{fill:var(--p-use)}.ghost{fill:var(--p-ghost)}.sheet{fill:#fff;stroke:var(--p-man)}.cow{fill:var(--p-ghost)}.shade{fill:var(--p-dark)}.shade2{fill:var(--p-dark);opacity:.6}.beam{fill:var(--p-ray);opacity:.4}
@@ -82,44 +70,78 @@ polyline.ln3{stroke-width:3.5;stroke-dasharray:7 5}polyline.dyeb{stroke:#2f7fd6}
 .dim{stroke:var(--p-man);stroke-width:1;fill:none}.dimd{stroke:var(--p-ghost);stroke-width:1.5;stroke-dasharray:4 5}
 .t{fill:var(--p-man);font-size:15px}.t.b{font-weight:650}.t.s{font-size:14px}
 .plate{fill:#d9cbb0}.platem{fill:#3f3222}.platel{fill:none;stroke:#7a6950;stroke-width:1.5}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2);margin-top:14px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Pages"><ul><li><a href="./">Progress</a></li><li><a href="stories.html">Stories</a></li><li><a href="places.html">Places</a></li><li><a href="models.html">3D models</a></li><li><a href="factories.html">Factories</a></li><li><a href="puzzles.html" aria-current="page">Puzzles</a></li></ul></nav><script>/* own entry in sight on a phone */{const n=document.querySelector('nav[aria-label="Pages"]'),a=n.querySelector('[aria-current]');for(const e of n.querySelectorAll('a'))e.style.whiteSpace='nowrap',e.style.flex='none';for(let b=a.parentNode;b&&b!==document.body;b=b.parentNode)if(b.scrollWidth>b.clientWidth+1){const r=a.getBoundingClientRect(),q=b.getBoundingClientRect();b.scrollLeft+=r.left+r.width/2-q.left-q.width/2;break}}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <marker id="h-go" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--p-now)"/></marker><marker id="h-waterl" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--p-now)"/></marker><marker id="h-ghosta" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--p-ghost)"/></marker><marker id="h-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9" fill="none" stroke="var(--p-man)" stroke-width="1.4"/></marker>
 </defs></svg>
 <main>
-  <section><h1>Fourteen puzzles</h1><p class="lead">Each one rests on a single idea from the real world. The plans are drawn to scale from the design. <span id="count"></span></p>
-    <div class="legend"><span><i style="background:var(--p-now)"></i>what matters now</span><span><i style="background:var(--p-use)"></i>what can be used, and people</span><span><i style="background:var(--p-man)"></i>the hero</span></div>
-    <div class="index" id="index"></div></section>
-  <section class="card"><h2>The same in all of them</h2><div class="rules" style="margin-top:14px">
+  <nav class="pages" aria-label="Pages"><a href="./">Progress</a><a href="stories.html">Stories</a><a href="places.html">Places</a><a href="models.html">3D models</a><a href="factories.html">Factories</a><a href="puzzles.html" aria-current="page">Puzzles</a></nav><script>/* own entry in sight on a phone */{const n=document.querySelector('nav[aria-label="Pages"]'),a=n.querySelector('[aria-current]');for(const e of n.querySelectorAll('a'))e.style.whiteSpace='nowrap',e.style.flex='none';for(let b=a.parentNode;b&&b!==document.body;b=b.parentNode)if(b.scrollWidth>b.clientWidth+1){const r=a.getBoundingClientRect(),q=b.getBoundingClientRect();b.scrollLeft+=r.left+r.width/2-q.left-q.width/2;break}}</script>
+  <header class="top"><div><h1>Puzzles</h1></div><p class="note" id="when">…</p></header>
+  <section class="card" aria-labelledby="h-all">
+    <h2 id="h-all">…</h2>
+    <p class="note" style="margin-top:6px">Each puzzle rests on a single idea from the real world. The plans are drawn to scale. Tap a puzzle to see its plan, its hints and how it is solved.</p>
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <div class="chips" id="which"></div>
+    <input id="find" type="search" placeholder="Look for a puzzle or a place" aria-label="Look for a puzzle or a place" autocomplete="off">
+    <p class="note" id="found" role="status" style="margin-top:8px" hidden></p>
+  </section>
+  <div id="list"></div>
+  <section class="card" id="rest"><h2>The same in all of them</h2><div class="rules">
     <div><h3>Help on one button</h3><p>Y on the keyboard, cross right on the controller. First he looks at the thing that matters, then he says what is odd about it, then a list tells how to complete the puzzle. Asking costs nothing.</p></div>
-    <div><h3>Real physics</h3><p>Weights, water, ropes and light are calculated from real numbers. Nothing is marked "right": any way the numbers allow is a solution.</p></div>
+    <div><h3>Real physics</h3><p>Weights, water, ropes and light are calculated from real numbers. Nothing is marked “right”: any way the numbers allow is a solution.</p></div>
     <div><h3>No starting over</h3><p>Every change and every safe place is saved at once. After a death he stands at the last safe place inside the puzzle, and everything lies as he left it.</p></div></div></section>
-  <div id="list" style="display:grid;gap:34px"></div>
-  <p class="note" id="made"></p>
 </main>
+<dialog id="one" aria-labelledby="oname"><button id="x" aria-label="Close">×</button><div id="ob"></div></dialog>
 <script>
-const STATE = {plan: 'Designed', build: 'Being built', test: 'Playable in the test copy', game: 'In the game'};
-const h = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-const fact = (k, v) => v ? `<div><dt>${k}</dt><dd>${h(v)}</dd></div>` : '';
-fetch('pages/puzzles.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
-  const L = d.puzzles, n = s => L.filter(p => p.state === s).length, say = Object.keys(STATE).filter(n).map(s => `${n(s)} ${STATE[s].toLowerCase()}`);
-  document.getElementById('count').textContent = `Now: ${say.join(', ')}.`;
-  document.getElementById('index').innerHTML = L.map(p => `<a href="#p${p.n}"><span class="num">${p.n}</span><span><b>${h(p.en)}</b><br><span class="note">${h(p.line)}</span></span><span class="tag s-${p.state}">${STATE[p.state]}</span></a>`).join('');
-  document.getElementById('list').innerHTML = L.map(p => `<article class="card puz" id="p${p.n}"><div><div class="head"><h2>${p.n}. ${h(p.en)}<span class="zh" lang="zh">${h(p.zh)}</span></h2><span class="tag s-${p.state}">${STATE[p.state]}</span></div>
-    <p class="idea" style="margin-top:8px">${h(p.line)}</p>${p.now ? `<p class="note" style="margin-top:6px">${h(p.now)}</p>` : ''}${p.later ? '<p class="note" style="margin-top:6px">Waits for jumping, rope and wind, which come with version C.</p>' : ''}</div>
-    <div class="body"><div class="plan" tabindex="0">${p.plan}</div><dl class="facts">${fact('Place', p.place)}${fact('Why he does it', p.who)}${fact('Takes', p.long)}${fact('Reward', p.reward)}</dl></div>
-    ${p.pics.length ? `<div class="pics">${p.pics.map(q => `<figure><a href="${q.src}"><img loading="lazy" src="${q.src}" alt="${h(q.words)}"></a><figcaption>${h(q.words)}</figcaption></figure>`).join('')}</div>` : ''}
-    <div class="help"><div><h3>First help <span>he looks at it</span></h3><p>${h(p.look)}</p></div><div><h3>Second help <span>he says why</span></h3><p>${h(p.why)}</p></div>
-      <details class="how"><summary>Last help: how to complete it (${p.steps.length} steps)</summary><ol>${p.steps.map(s => `<li><span>${h(s)}</span></li>`).join('')}</ol>${p.other ? `<p class="other"><b>Another way that works:</b> ${h(p.other)}</p>` : ''}</details>
-      <details class="how"><summary>Mistakes, checkpoints and physics</summary><dl class="facts" style="max-width:78ch">${fact('When he does it wrong', p.mistake)}${fact('Saved', p.kept)}${fact('Does it hold in the real world?', p.true)}${fact('What the physics check changed', p.changed)}</dl></details></div></article>`).join('');
-  document.getElementById('made').textContent = `Made ${d.made} from the design paper.`;
-  if (location.hash) { const e = document.querySelector(location.hash); if (e) e.scrollIntoView(); }
-}).catch(() => { document.getElementById('list').innerHTML = '<p>The page has no data yet.</p>'; });
+const $ = i => document.getElementById(i), h = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const STATE = {game: 'In the game', test: 'Playable in the test copy', build: 'Being built', plan: 'Designed'};
+const fact = (k, v) => v ? `<div><dt>${k}</dt><dd>${h(v)}</dd></div>` : '', file = s => s.replace(/^\//, '');
+const short = (t, n) => { t = String(t || ''); if (t.length <= n) return t; const c = t.slice(0, n), e = c.lastIndexOf('. '); return e > 30 ? c.slice(0, e + 1) : c.slice(0, c.lastIndexOf(' ')) + '…'; };
+let D = null, raw = '', show = 'all', word = '';
+function card(p) {
+  const pic = (p.pics || [])[0];
+  return `<section class="card f" id="p${p.n}" aria-label="${h(p.en)}">${pic ? `<img class="ph" loading="lazy" src="${h(file(pic.src))}" alt="${h(pic.words)}">` : `<div class="ph" aria-hidden="true">${p.plan || ''}</div>`}
+    <div class="in"><h2>${p.n}. ${h(p.en)}<span lang="zh">${h(p.zh)}</span></h2><p>${h(p.line)}</p>
+      <span class="tag s-${p.state}"><span class="dot"></span>${STATE[p.state] || h(p.state)}${p.long ? ' · ' + h(short(p.long, 60)) : ''}</span>
+      <p class="d">${h(short(p.place, 130))}</p><button class="open" type="button" data-n="${p.n}">Plan, hints and solution</button></div></section>`;
+}
+function draw() {
+  const L = D.puzzles, n = s => L.filter(p => p.state === s).length, S = Object.keys(STATE).filter(n), g = n('game');
+  $('h-all').textContent = `${L.length} puzzles, ${g ? g + ' of them' : 'none of them yet'} in the game`;
+  $('bar').innerHTML = S.map(s => `<i class="s-${s}" style="flex:${n(s)}"></i>`).join('');
+  $('which').innerHTML = [['all', 'All', L.length], ...S.map(s => [s, STATE[s], n(s)])].map(([k, t, c]) => `<button class="chip s-${k}" type="button" data-s="${k}" aria-pressed="${show === k}">${k === 'all' ? '' : '<span class="dot"></span>'}${t}<i>${c}</i></button>`).join('');
+  const l = L.filter(p => (show === 'all' || p.state === show) && (!word || [p.en, p.zh, p.line, p.place].join(' ').toLowerCase().includes(word)));
+  $('found').hidden = !word; $('found').textContent = l.length + (l.length === 1 ? ' puzzle fits' : ' puzzles fit'); $('rest').hidden = !!word;
+  $('list').innerHTML = l.map(card).join('') || '<p class="card">Nothing fits. Empty the field or tap “All”.</p>';
+  const [day, time] = D.made.split(', '), d = new Date(); $('when').textContent = 'Last change ' + (day === `${d.getDate()} ${d.toLocaleDateString('en-US', {month: 'short'})} ${d.getFullYear()}` ? 'today' : day) + (time ? ', ' + time : '');
+}
+const one = $('one');
+function open_(n, back) {
+  const p = D.puzzles.find(p => p.n === +n); if (!p) return;
+  $('ob').innerHTML = `<h2 id="oname">${p.n}. ${h(p.en)}<span lang="zh">${h(p.zh)}</span></h2><p>${h(p.line)}</p><span class="tag s-${p.state}"><span class="dot"></span>${STATE[p.state] || h(p.state)}</span>
+    ${p.now ? `<p class="note" style="margin-top:6px">${h(p.now)}</p>` : ''}${p.later ? '<p class="note" style="margin-top:6px">Waits for jumping, rope and wind, which come with version C.</p>' : ''}
+    ${p.plan ? `<div class="plan" tabindex="0">${p.plan}</div><div class="legend note"><span><span class="dot" style="--c:var(--p-now)"></span>what matters now</span><span><span class="dot" style="--c:var(--p-use)"></span>what can be used, and people</span><span><span class="dot" style="--c:var(--p-man)"></span>the hero</span></div>` : ''}
+    ${(p.pics || []).length ? `<div class="pics">${p.pics.map(q => `<figure><a href="${h(file(q.src))}"><img loading="lazy" src="${h(file(q.src))}" alt="${h(q.words)}"></a><figcaption>${h(q.words)}</figcaption></figure>`).join('')}</div>` : ''}
+    <dl class="facts">${fact('Place', p.place)}${fact('Why he does it', p.who)}${fact('Takes', p.long)}${fact('Reward', p.reward)}</dl>
+    ${p.look ? `<h3>First help <span>he looks at it</span></h3><p>${h(p.look)}</p>` : ''}${p.why ? `<h3>Second help <span>he says why</span></h3><p>${h(p.why)}</p>` : ''}
+    ${(p.steps || []).length ? `<details><summary>Last help: how to complete it (${p.steps.length} steps)</summary><ol>${p.steps.map(s => `<li><span>${h(s)}</span></li>`).join('')}</ol>${p.other ? `<p style="margin-top:12px;max-width:78ch"><b>Another way that works:</b> ${h(p.other)}</p>` : ''}</details>` : ''}
+    ${p.mistake || p.kept || p.true || p.changed ? `<details><summary>Mistakes, checkpoints and physics</summary><dl class="facts" style="margin-top:0">${fact('When he does it wrong', p.mistake)}${fact('Saved', p.kept)}${fact('Does it hold in the real world?', p.true)}${fact('What the physics check changed', p.changed)}</dl></details>` : ''}`;
+  if (!one.open) { one.showModal(); if (!back) history.pushState({one: p.n}, '', '#p' + p.n); } one.scrollTop = 0;
+}
+function shut() { if (!one.open) return; one.close(); if (history.state && history.state.one) history.back(); else history.replaceState(null, '', location.pathname); }
+$('x').onclick = shut; one.addEventListener('cancel', e => { e.preventDefault(); shut(); }); one.addEventListener('click', e => { if (e.target === one) shut(); });
+addEventListener('popstate', () => { const m = location.hash.match(/^#p(\d+)$/); if (m && D) open_(m[1], 1); else if (one.open) one.close(); });
+$('list').onclick = e => { const b = e.target.closest('.open'); if (b) open_(b.dataset.n); }; $('which').onclick = e => { const b = e.target.closest('.chip'); if (b) { show = b.dataset.s; draw(); } };
+let typing; $('find').oninput = e => { clearTimeout(typing); typing = setTimeout(() => { word = e.target.value.trim().toLowerCase(); draw(); }, 150); };
+async function load() {
+  try {
+    const t = await (await fetch('pages/puzzles.json', {cache: 'no-store'})).text(); if (t === raw || one.open) return; const start = !D; D = JSON.parse(t); raw = t; draw();
+    const m = location.hash.match(/^#p(\d+)$/); if (start && m) open_(m[1], 1);
+  } catch (e) { if (!D) $('h-all').textContent = 'The list cannot be read at this moment'; }
+}
+load(); setInterval(() => document.hidden || load(), 60000);
 </script>
 </body>
 </html>

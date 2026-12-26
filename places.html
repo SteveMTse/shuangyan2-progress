@@ -29,13 +29,12 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 [hidden]{display:none!important}
 .note{color:var(--ink2);font-size:14px}
-main,.nav ul{max-width:1160px;margin:0 auto;padding:0 20px}
+main{max-width:1160px;margin:0 auto;padding:0 20px}
 main{padding-top:26px;padding-bottom:64px;display:grid;gap:34px;grid-template-columns:minmax(0,1fr)}
-.nav{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
-.nav ul{display:flex;gap:4px;overflow-x:auto}
-.nav a{display:flex;align-items:center;min-height:48px;padding:0 12px;color:var(--ink2);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
-.nav a[aria-current]{color:var(--ink);font-weight:650;border-color:var(--accent)}
-.nav li:first-child a{margin-left:-12px}
+.menu{max-width:1160px;margin:0 auto;padding:14px 20px 0}
+nav.pages{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav.pages::-webkit-scrollbar{display:none}
+nav.pages a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;font-size:15px;color:var(--ink);text-decoration:none}
+nav.pages a:hover{background:var(--wash)}nav.pages a[aria-current]{background:var(--wash);font-weight:650}
 .card{background:var(--surface);box-shadow:0 0 0 1px var(--ring);border-radius:14px;padding:20px;min-width:0}
 
 .lead{max-width:62ch;margin-top:10px}
@@ -127,12 +126,12 @@ details[open]>summary::before{transform:rotate(45deg)}
 @media (prefers-reduced-motion:reduce){#big-track.glide{transition:none}}
 
 @media (max-width:860px){.three,.spot{grid-template-columns:minmax(0,1fr)}.rows li{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.nav ul{gap:0}.nav a{padding:0 7px;font-size:15px}.nav li:first-child a{margin-left:-7px}main,.nav ul{padding-left:16px;padding-right:16px}main{gap:30px;padding-top:20px}.card{padding:16px}.mapbox{margin-left:-16px;margin-right:-16px;border-radius:0}.map{min-width:1250px}.jump{margin-right:-16px}
+@media (max-width:640px){.menu{padding:16px 14px 0}main{padding-left:16px;padding-right:16px}main{gap:30px;padding-top:20px}.card{padding:16px}.mapbox{margin-left:-16px;margin-right:-16px;border-radius:0}.map{min-width:1250px}.jump{margin-right:-16px}
   #big-prev,#big-next{width:44px;height:44px;background:rgba(0,0,0,.4)}#big-prev{left:6px}#big-next{right:6px}}
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Pages"><ul><li><a href="./">Progress</a></li><li><a href="stories.html">Stories</a></li><li><a href="places.html" aria-current="page">Places</a></li><li><a href="models.html">3D models</a></li><li><a href="factories.html">Factories</a></li><li><a href="puzzles.html">Puzzles</a></li></ul></nav><script>/* own entry in sight on a phone */{const n=document.querySelector('nav[aria-label="Pages"]'),a=n.querySelector('[aria-current]');for(const e of n.querySelectorAll('a'))e.style.whiteSpace='nowrap',e.style.flex='none';for(let b=a.parentNode;b&&b!==document.body;b=b.parentNode)if(b.scrollWidth>b.clientWidth+1){const r=a.getBoundingClientRect(),q=b.getBoundingClientRect();b.scrollLeft+=r.left+r.width/2-q.left-q.width/2;break}}</script>
+<div class="menu"><nav class="pages" aria-label="Pages"><a href="./">Progress</a><a href="stories.html">Stories</a><a href="places.html" aria-current="page">Places</a><a href="models.html">3D models</a><a href="factories.html">Factories</a><a href="puzzles.html">Puzzles</a></nav><script>/* own entry in sight on a phone */{const n=document.querySelector('nav[aria-label="Pages"]'),a=n.querySelector('[aria-current]');for(const e of n.querySelectorAll('a'))e.style.whiteSpace='nowrap',e.style.flex='none';for(let b=a.parentNode;b&&b!==document.body;b=b.parentNode)if(b.scrollWidth>b.clientWidth+1){const r=a.getBoundingClientRect(),q=b.getBoundingClientRect();b.scrollLeft+=r.left+r.width/2-q.left-q.width/2;break}}</script></div>
 <main>
   <p class="fail" id="fail" hidden></p>
   <header>
@@ -156,7 +155,7 @@ details[open]>summary::before{transform:rotate(45deg)}
     <div><h2>What comes next</h2><ol id="next"></ol></div>
   </section>
 
-  <section aria-labelledby="h-pairs" id="pairs-box"><h2 id="h-pairs">Before and after</h2><p class="note">Drag the line. Left: as it is in the game. Right: the new light under water, still in a test copy.</p><div class="pairs" id="pairs"></div></section>
+  <section aria-labelledby="h-pairs" id="pairs-box"><h2 id="h-pairs">Before and after</h2><p class="note">Drag the line. Left: as it is in the game. Right: the new look, still in a test copy.</p><div class="pairs" id="pairs"></div></section>
 
   <div id="groups" style="display:grid;gap:44px;grid-template-columns:minmax(0,1fr)"></div>
 
@@ -238,7 +237,7 @@ function spot() {
   const p = by[chosen], a = allPics(p); $('spot').replaceChildren(a.length ? shot(p, a[0], a.length) : el('div'), el('div', 'place', title(p), tags(p), el('p', '', p.about), facts(p)));
 }
 function pairs() {
-  const all = D.places.flatMap(p => p.pairs.map(x => [p, x])); $('pairs-box').hidden = !all.length;
+  const all = D.places.flatMap(p => p.pairs.map(x => [p, x])).sort((a, b) => (b[0].group === 'water') - (a[0].group === 'water')); $('pairs-box').hidden = !all.length;
   $('pairs').replaceChildren(...all.map(([p, x]) => {
     const a = el('img'), b = el('img', 'b'), r = el('input'), box = el('div', 'cmp'); a.src = url(x.after.file); b.src = url(x.before.file); a.alt = p.en + ', new'; b.alt = p.en + ', as it is in the game'; a.loading = b.loading = 'lazy';
     r.type = 'range'; r.min = 0; r.max = 100; r.value = 50; r.setAttribute('aria-label', 'Before and after: ' + x.text); r.oninput = () => box.style.setProperty('--at', r.value + '%');
@@ -309,7 +308,6 @@ stage.addEventListener('wheel', e => {
   if (now - wheelAt > 250) wheel = 0; wheelAt = now; wheel += d; if (Math.abs(wheel) > 60 && !busy) { const s = Math.sign(wheel); wheel = -s * 240; step(s); }
 }, { passive: false });
 
-for (const a of document.querySelectorAll('.nav a[href*=".html"]:not([aria-current])')) fetch(a.href, { method: 'HEAD' }).then(r => { a.parentNode.hidden = !r.ok; }).catch(() => {});      // a sister page shows as soon as it exists
 fetch('pages/places.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => {
   D = d; for (const p of D.places) by[p.key] = p; const c = D.counts;
   $('lead').textContent = `${D.total} places in ten groups. ${c.game} stand in the game, ${c.test} are built but only in a test copy, ${c.plan + c.idea} are plans. ${c.new} of those in the game are being made anew.`;
