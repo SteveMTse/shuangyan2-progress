@@ -162,9 +162,12 @@ async function use(l) {
   try { words = await (await fetch(AT + 'lang_' + l + '_' + PAGE + '.json')).json(); } catch { words = {}; }
   ready = true; missing.clear(); walk(document.documentElement); document.documentElement.classList.remove('lang-wait');
   for (const b of document.querySelectorAll('#lang button')) b.setAttribute('aria-pressed', b.value === l);
+  atOwn();
 }
+// on a phone the menu shows its own page; again after a change of language, the words have other lengths then
+function atOwn() { const nav = document.querySelector('nav.pages'), own = nav && nav.querySelector('[aria-current]'); if (own) nav.scrollLeft = own.offsetLeft - 40; }
 document.addEventListener('DOMContentLoaded', () => {
-  const nav = document.querySelector('nav.pages'), own = nav && nav.querySelector('[aria-current]'); if (own) nav.scrollLeft = own.offsetLeft - 40;
+  atOwn();
   for (const b of document.querySelectorAll('#lang button')) b.onclick = () => { put('sy_lang', b.value); if (b.value !== lang) use(b.value); };
 });
 use(lang);
