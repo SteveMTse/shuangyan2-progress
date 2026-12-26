@@ -392,7 +392,7 @@ function lists() {
 let reel = [], at = 0, drag = null, busy = false, held = 0, wheel = 0, wheelAt = 0;
 const big = $('big'), track = $('big-track'), stage = $('big-stage'), cells = [...track.children], turn = n => (n % reel.length + reel.length) % reel.length;
 function reelNew() {
-  reel = D.places.filter(shown).flatMap(p => allPics(p).map(x => ({ key: p.key, file: x.file, src: url(x.file), name: p.en + (p.zh ? '  ' + p.zh : ''), text: x.text, state: x.state })));
+  reel = D.places.filter(shown).flatMap(p => allPics(p).map(x => ({ key: p.key, file: x.file, src: url(x.file), name: p.en, text: x.text, state: x.state })));
   if (!only || only === 'game') reel.push(...D.films.map(f => ({ key: '', file: f.file, src: 'pics/' + encodeURIComponent(f.file), poster: 'pics/' + encodeURIComponent(f.poster), name: f.text, text: f.about, state: f.state })));
 }
 function fill(cell, p, here) {
