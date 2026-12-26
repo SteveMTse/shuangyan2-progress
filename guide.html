@@ -89,27 +89,30 @@ const value = m => {
   return (n[1] ? n[1] + '年' : '') + mon + '月' + n[0] + '日';
 };
 const fill = (t, v) => v.length ? t.replace(/\{([0-9]+)\}/g, (m, i) => i <= v.length ? value(v[i - 1]) : m) : t;
+const hours = s => lang === 'zh' ? s.replace(/~?([0-9½]) h\b/g, (m, n) => n + ' 小时') : s;
 const has = k => Object.prototype.hasOwnProperty.call(words, k);
-function whole(s) {                                          // a text as it stands, or without the signs around it
+function whole(s) {                                       // a text as it stands, or without the signs around it
   const [k, v] = norm(s); if (has(k)) return fill(words[k], v);
-  if (!LAT.test(k.replace(/\{[0-9]+\}/g, ''))) return CJK.test(k) && lang === 'en' ? null : fill(k, v);
+  if (!LAT.test(k.replace(/\{[0-9]+\}/g, ''))) return CJK.test(k) && lang === 'en' ? null : hours(fill(k, v));
+  const no = tidy(s).match(/^([0-9]+[a-z]? )(?=[A-Z])([\s\S]+)$/); if (no) { const r = whole(no[2]); if (r !== null) return no[1] + r; }   // 17b A Title
   const m = k.match(/^([^A-Za-z{\u3400-\u9fff]*)([\s\S]*?)([\s:.,…→←·)”"’]*)$/);
   return (m[1] || m[3]) && has(m[2]) ? fill(m[1] + words[m[2]] + (lang === 'zh' ? m[3].replace(/^\.$/, '。').replace(/^:$/, '：') : m[3]), v) : null;
 }
 const CUTS = [[/ · /, ' · '], [/(?<=[.!?;…]["”’)]?) (?=\S)/, ''], [/: /, '：'], [/ \((?=[^()]*\)$)/, '（'], [/, /, '，']];
 function tr(s, depth = 0) {                                    // the text in the other words; null when not known
-  const t = whole(s); if (t !== null) return t;
+  if (lang === 'en' && !CJK.test(s)) return tidy(s); const t = whole(s); if (t !== null) return t;
   for (let i = depth; i < CUTS.length; i++) {
     const p = tidy(s).split(CUTS[i][0]); if (p.length < 2) continue;
     const q = p.map(x => tr(x, i + 1)); if (q.every(x => x !== null) || (i < 2 && q.some(x => x !== null))) return q.map((x, j) => x === null ? (missing.add(norm(p[j])[0]), p[j] + ' ') : x).join(lang === 'zh' ? CUTS[i][1] : p.length && i === 1 ? ' ' : [' · ', ' ', ': ', ' (', ', '][i]);
   }
   return null;
 }
-const seen = new WeakMap(), src = n => { const o = seen.get(n); return o && o.out === n.data ? o.src : n.data; };
+const seen = new WeakMap(), made = new Map();                   // made: a page may copy its own translated text into a new element
+const src = n => { const o = seen.get(n); return o && o.out === n.data ? o.src : CJK.test(n.data) && made.get(tidy(n.data)) || n.data; };
 const onlyZh = s => CJK.test(s) && !LAT.test(s), onlyEn = s => LAT.test(s) && !CJK.test(s);
 function pair(n, s) {                                          // a name that stands there in both languages, side by side
   const zh = onlyZh(s), t = tidy(s); if (!zh && !onlyEn(s) || t.length > (zh ? 14 : 60) || (!zh && /[.:,;]$/.test(t))) return null;
-  let box = n.parentElement;
+  let box = n.parentElement; if (box.tagName === 'OPTION') return null;
   for (let up = 0; up < 2 && box && box !== document.body; up++, box = box.parentElement) {
     const l = [], w = document.createTreeWalker(box, 4); while (w.nextNode() && l.length < 40) if (/\S/.test(src(w.currentNode))) l.push(w.currentNode);
     const i = l.indexOf(n);
@@ -119,9 +122,10 @@ function pair(n, s) {                                          // a name that st
 }
 function say(s, n) {
   if (!ready || !/\S/.test(s) || (lang === 'en' ? !CJK.test(s) : !LAT.test(s) && !(n && onlyZh(s)))) return s;
+  if (lang === 'en') { s = s.replace(/霜炎传说 ?2/g, 'Legend of Frost and Flame II'); if (!CJK.test(s)) return s; }
   const a = s.match(/^\s*/)[0], b = s.match(/\s*$/)[0], p = n && pair(n, s);
   if (p) { if (onlyZh(s)) return ''; if (lang === 'zh') return a + (tidy(s).match(/^[0-9]+\. /) || [''])[0] + p + b; }
-  if (lang === 'zh' && !LAT.test(s)) return s;
+  if (lang === 'zh' && !LAT.test(s)) return hours(s);
   if (lang === 'en') { const q = tidy(s).split(' · '); if (q.length > 1 && q.some(x => LAT.test(x)) && q.some(onlyZh)) { const u = q.filter(x => !onlyZh(x)).join(' · '); if (!CJK.test(u)) return a + u + b; } }   // a second name that is there only in Chinese
   let t = tr(s);
   if (t === null) {
@@ -134,7 +138,7 @@ function text(n) {
   const p = n.parentElement; if (!p || p.closest('script,style,noscript,[data-nolang],.l')) return;
   const s = src(n), t = say(s, n);
   if (p.tagName === 'OPTION' && !p.hasAttribute('value')) p.setAttribute('value', s.trim());
-  seen.set(n, { src: s, out: t }); if (t !== n.data) n.data = t;
+  seen.set(n, { src: s, out: t }); if (t !== s && CJK.test(t)) made.set(tidy(t), s); if (t !== n.data) n.data = t;
 }
 const ATT = ['title', 'placeholder', 'aria-label', 'alt'], atts = new WeakMap();
 function attr(e, k) {
@@ -186,7 +190,7 @@ if (location.hash === '#harvest') setTimeout(async () => {
   <div class="l en" lang="en">
   <header>
     <h1>How to play, rules and background</h1>
-    <p class="note" style="margin-top:6px">Everything here is in the version you have, unless it is marked <span class="later">coming</span>.</p>
+    <p class="note" style="margin-top:6px">Everything here is in the present version, unless it is marked <span class="later">coming</span>.</p>
     <div class="jump"><a href="#play">How to play</a><a href="#rules">Rules</a><a href="#world">Background</a></div>
   </header>
 
@@ -335,14 +339,14 @@ if (location.hash === '#harvest') setTimeout(async () => {
         <p>Li Ji locks the lord of demons into his own body. Qingshuang follows him to Azure Cloud Mountain and learns on the way who he was before: Shuang, who once left heaven. Zhi Yan, driven by his mother and by a stone that feeds on desire, comes to burn the world of people and then heaven. Li Ji dies, and so does the father.</p>
         <p>Qingshuang can win only by giving up every desire, and with it every memory. The last blow of the two brothers ends the world. Yao Hong is left alone in the rain with a violet stone. Nüwa, who slept inside her, says that people who are spoiled never grow strong, and gives the souls back to a world without heaven.</p>
       </details>
-      <p class="note">Your original lines stay word for word. The longer story of about 33 hours is written, but not built yet <span class="later">coming</span>. <a href="stories.html">All stories</a></p>
+      <p class="note">The original lines stay word for word. The longer story of about 33 hours is written, but not built yet <span class="later">coming</span>. <a href="stories.html">All stories</a></p>
     </div>
   </section>
   </div>
   <div class="l zh" lang="zh-CN">
   <header>
     <h1>玩法 · 规则 · 背景</h1>
-    <p class="note" style="margin-top:6px">怎么玩，有哪些规矩，故事背后是个怎样的世界。这里写的都在你手上的版本里；还没有的，标着<span class="later">制作中</span>。</p>
+    <p class="note" style="margin-top:6px">怎么玩，有哪些规矩，故事背后是个怎样的世界。这里写的都在目前的版本里；还没有的，标着<span class="later">制作中</span>。</p>
     <div class="jump"><a href="#play-zh">玩法</a><a href="#rules-zh">规则</a><a href="#world-zh">背景</a></div>
   </header>
 
@@ -491,7 +495,7 @@ if (location.hash === '#harvest') setTimeout(async () => {
         <p>李吉把妖王锁进自己的身体。青霜跟到碧云山，一路上知道了自己从前是谁：霜，那个曾经离开仙界的人。织炎被母亲和一块靠欲望长大的石头推着，要烧掉人界，再烧掉仙界。李吉死了，父亲也死了。</p>
         <p>青霜要赢，只能放下所有欲望，也放下所有记忆。兄弟俩最后一击，世界到了尽头。雨里只剩下摇红和一块紫色的石头。睡在她身体里的女娲说，被宠坏的人不会变强，然后把灵魂还给了一个没有仙界的世界。</p>
       </details>
-      <p class="note">你写的原文一字不改。约 33 小时的长篇已经写好，还没有做进游戏<span class="later">制作中</span>。<a href="stories.html">看所有故事</a></p>
+      <p class="note">原文一字不改。约 33 小时的长篇已经写好，还没有做进游戏<span class="later">制作中</span>。<a href="stories.html">看所有故事</a></p>
     </div>
   </section>
   </div>

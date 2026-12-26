@@ -9,12 +9,12 @@
 <style>
 :root{
   color-scheme:light;
-  --plane:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#5f5f5f; --line:#e7e7e7; --accent:#257de0; --track:#e9eff6; --ring:rgba(11,11,11,.10); --wash:rgba(37,125,224,.10);
+  --track:#e9eff6;
   --game:#2fb457; --test:#f0a020; --new:#b061e6; --plan:#4a9cf0; --idea:#9a9a9a;
 }
 @media (prefers-color-scheme:dark){:root{
   color-scheme:dark;
-  --plane:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#a4a4a4; --line:#303030; --accent:#58a4f5; --track:#262b32; --ring:rgba(255,255,255,.10); --wash:rgba(51,140,237,.14);
+  --track:#262b32;
 }}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
@@ -22,19 +22,10 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64p
 body{margin:0;background:var(--plane);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 ul,ol{list-style:none}
-h1{font-size:clamp(28px,4.6vw,42px);line-height:1.12;font-weight:650}
-h2{font-size:22px;line-height:1.3;font-weight:650}
-h3{font-size:17px;line-height:1.35;font-weight:650}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 [hidden]{display:none!important}
 .note{color:var(--ink2);font-size:14px}
-main{max-width:1160px;margin:0 auto;padding:0 20px}
-main{padding-top:26px;padding-bottom:64px;display:grid;gap:34px;grid-template-columns:minmax(0,1fr)}
-.menu{max-width:1160px;margin:0 auto;padding:14px 20px 0}
-nav.pages{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav.pages::-webkit-scrollbar{display:none}
-nav.pages a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;font-size:15px;color:var(--ink);text-decoration:none}
-nav.pages a:hover{background:var(--wash)}nav.pages a[aria-current]{background:var(--wash);font-weight:650}
 .card{background:var(--surface);box-shadow:0 0 0 1px var(--ring);border-radius:14px;padding:20px;min-width:0}
 
 .lead{max-width:62ch;margin-top:10px}
@@ -126,7 +117,7 @@ details[open]>summary::before{transform:rotate(45deg)}
 @media (prefers-reduced-motion:reduce){#big-track.glide{transition:none}}
 
 @media (max-width:860px){.three,.spot{grid-template-columns:minmax(0,1fr)}.rows li{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.menu{padding:16px 14px 0}main{padding-left:16px;padding-right:16px}main{gap:30px;padding-top:20px}.card{padding:16px}.mapbox{margin-left:-16px;margin-right:-16px;border-radius:0}.map{min-width:1250px}.jump{margin-right:-16px}
+@media (max-width:640px){.card{padding:16px}.mapbox{margin-left:-14px;margin-right:-14px;border-radius:0}.map{min-width:1250px}.jump{margin-right:-16px}
   #big-prev,#big-next{width:44px;height:44px;background:rgba(0,0,0,.4)}#big-prev{left:6px}#big-next{right:6px}}
 </style>
 <!-- common head: Tools/progress/common.py -->
@@ -179,27 +170,30 @@ const value = m => {
   return (n[1] ? n[1] + '年' : '') + mon + '月' + n[0] + '日';
 };
 const fill = (t, v) => v.length ? t.replace(/\{([0-9]+)\}/g, (m, i) => i <= v.length ? value(v[i - 1]) : m) : t;
+const hours = s => lang === 'zh' ? s.replace(/~?([0-9½]) h\b/g, (m, n) => n + ' 小时') : s;
 const has = k => Object.prototype.hasOwnProperty.call(words, k);
-function whole(s) {                                          // a text as it stands, or without the signs around it
+function whole(s) {                                       // a text as it stands, or without the signs around it
   const [k, v] = norm(s); if (has(k)) return fill(words[k], v);
-  if (!LAT.test(k.replace(/\{[0-9]+\}/g, ''))) return CJK.test(k) && lang === 'en' ? null : fill(k, v);
+  if (!LAT.test(k.replace(/\{[0-9]+\}/g, ''))) return CJK.test(k) && lang === 'en' ? null : hours(fill(k, v));
+  const no = tidy(s).match(/^([0-9]+[a-z]? )(?=[A-Z])([\s\S]+)$/); if (no) { const r = whole(no[2]); if (r !== null) return no[1] + r; }   // 17b A Title
   const m = k.match(/^([^A-Za-z{\u3400-\u9fff]*)([\s\S]*?)([\s:.,…→←·)”"’]*)$/);
   return (m[1] || m[3]) && has(m[2]) ? fill(m[1] + words[m[2]] + (lang === 'zh' ? m[3].replace(/^\.$/, '。').replace(/^:$/, '：') : m[3]), v) : null;
 }
 const CUTS = [[/ · /, ' · '], [/(?<=[.!?;…]["”’)]?) (?=\S)/, ''], [/: /, '：'], [/ \((?=[^()]*\)$)/, '（'], [/, /, '，']];
 function tr(s, depth = 0) {                                    // the text in the other words; null when not known
-  const t = whole(s); if (t !== null) return t;
+  if (lang === 'en' && !CJK.test(s)) return tidy(s); const t = whole(s); if (t !== null) return t;
   for (let i = depth; i < CUTS.length; i++) {
     const p = tidy(s).split(CUTS[i][0]); if (p.length < 2) continue;
     const q = p.map(x => tr(x, i + 1)); if (q.every(x => x !== null) || (i < 2 && q.some(x => x !== null))) return q.map((x, j) => x === null ? (missing.add(norm(p[j])[0]), p[j] + ' ') : x).join(lang === 'zh' ? CUTS[i][1] : p.length && i === 1 ? ' ' : [' · ', ' ', ': ', ' (', ', '][i]);
   }
   return null;
 }
-const seen = new WeakMap(), src = n => { const o = seen.get(n); return o && o.out === n.data ? o.src : n.data; };
+const seen = new WeakMap(), made = new Map();                   // made: a page may copy its own translated text into a new element
+const src = n => { const o = seen.get(n); return o && o.out === n.data ? o.src : CJK.test(n.data) && made.get(tidy(n.data)) || n.data; };
 const onlyZh = s => CJK.test(s) && !LAT.test(s), onlyEn = s => LAT.test(s) && !CJK.test(s);
 function pair(n, s) {                                          // a name that stands there in both languages, side by side
   const zh = onlyZh(s), t = tidy(s); if (!zh && !onlyEn(s) || t.length > (zh ? 14 : 60) || (!zh && /[.:,;]$/.test(t))) return null;
-  let box = n.parentElement;
+  let box = n.parentElement; if (box.tagName === 'OPTION') return null;
   for (let up = 0; up < 2 && box && box !== document.body; up++, box = box.parentElement) {
     const l = [], w = document.createTreeWalker(box, 4); while (w.nextNode() && l.length < 40) if (/\S/.test(src(w.currentNode))) l.push(w.currentNode);
     const i = l.indexOf(n);
@@ -209,9 +203,10 @@ function pair(n, s) {                                          // a name that st
 }
 function say(s, n) {
   if (!ready || !/\S/.test(s) || (lang === 'en' ? !CJK.test(s) : !LAT.test(s) && !(n && onlyZh(s)))) return s;
+  if (lang === 'en') { s = s.replace(/霜炎传说 ?2/g, 'Legend of Frost and Flame II'); if (!CJK.test(s)) return s; }
   const a = s.match(/^\s*/)[0], b = s.match(/\s*$/)[0], p = n && pair(n, s);
   if (p) { if (onlyZh(s)) return ''; if (lang === 'zh') return a + (tidy(s).match(/^[0-9]+\. /) || [''])[0] + p + b; }
-  if (lang === 'zh' && !LAT.test(s)) return s;
+  if (lang === 'zh' && !LAT.test(s)) return hours(s);
   if (lang === 'en') { const q = tidy(s).split(' · '); if (q.length > 1 && q.some(x => LAT.test(x)) && q.some(onlyZh)) { const u = q.filter(x => !onlyZh(x)).join(' · '); if (!CJK.test(u)) return a + u + b; } }   // a second name that is there only in Chinese
   let t = tr(s);
   if (t === null) {
@@ -224,7 +219,7 @@ function text(n) {
   const p = n.parentElement; if (!p || p.closest('script,style,noscript,[data-nolang],.l')) return;
   const s = src(n), t = say(s, n);
   if (p.tagName === 'OPTION' && !p.hasAttribute('value')) p.setAttribute('value', s.trim());
-  seen.set(n, { src: s, out: t }); if (t !== n.data) n.data = t;
+  seen.set(n, { src: s, out: t }); if (t !== s && CJK.test(t)) made.set(tidy(t), s); if (t !== n.data) n.data = t;
 }
 const ATT = ['title', 'placeholder', 'aria-label', 'alt'], atts = new WeakMap();
 function attr(e, k) {
