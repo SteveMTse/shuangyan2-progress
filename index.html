@@ -369,7 +369,9 @@ if (location.hash === '#harvest') setTimeout(async () => {
   <nav id="more-pages" aria-label="More pages" style="display:flex;flex-wrap:wrap;gap:12px">
     <a href="guide.html" style="flex:1 1 260px;text-decoration:none;color:inherit;padding:14px 20px" class="card"><b style="color:var(--accent);font-weight:650">How to play →</b><br><span class="note">keys, rules, and the world behind the story</span></a>
     <a href="stories.html" style="flex:1 1 260px;text-decoration:none;color:inherit;padding:14px 20px" class="card"><b style="color:var(--accent);font-weight:650">Stories →</b><br><span class="note">all chapters and missions on one map, what each is about, how far it is</span></a>
+    <a href="quests.html" style="flex:1 1 260px;text-decoration:none;color:inherit;padding:14px 20px" class="card"><b style="color:var(--accent);font-weight:650">Quests →</b><br><span class="note">every kind of quest, what each one is about, and which are in the game</span></a>
     <a href="places.html" style="flex:1 1 260px;text-decoration:none;color:inherit;padding:14px 20px" class="card"><b style="color:var(--accent);font-weight:650">Places →</b><br><span class="note">regions, towns and houses in pictures, and how far each is</span></a>
+    <a href="islands.html" style="flex:1 1 260px;text-decoration:none;color:inherit;padding:14px 20px" class="card"><b style="color:var(--accent);font-weight:650">Islands →</b><br><span class="note">the ten islands: map, cities, villages, goods and missions</span></a>
     <a href="models.html" style="flex:1 1 260px;text-decoration:none;color:inherit;padding:14px 20px" class="card"><b style="color:var(--accent);font-weight:650">3D models →</b><br><span class="note">every model with its picture and its state</span></a>
     <a href="factories.html" style="flex:1 1 260px;text-decoration:none;color:inherit;padding:14px 20px" class="card"><b style="color:var(--accent);font-weight:650">Factories →</b><br><span class="note">what each one needs and what it makes</span></a>
     <a href="puzzles.html" style="flex:1 1 260px;text-decoration:none;color:inherit;padding:14px 20px" class="card"><b style="color:var(--accent);font-weight:650">Puzzles →</b><br><span class="note">every puzzle with its plan, its hints and how far it is</span></a>
@@ -729,7 +731,7 @@ async function renew() {
 }
 function say() {
   const s = Math.round((Date.now() - last) / 1000), off = $('live').classList.contains('off');
-  $('live').lastElementChild.textContent = off ? 'The page could not load its data' : !last ? 'Loading…' : 'State of 26 December 2026, 15:52';
+  $('live').lastElementChild.textContent = off ? 'The page could not load its data' : !last ? 'Loading…' : 'State of 26 December 2026, 16:13';
 }
 renew(); readQuests();
 
