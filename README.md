@@ -2,4 +2,4 @@
 
 Progress of the game: https://stevemtse.github.io/shuangyan2-progress/
 
-A read-only copy, state of 27 December 2026, 04:31. All pictures and texts belong to the author of the game.
+A read-only copy, state of 27 December 2026, 04:52. All pictures and texts belong to the author of the game.
