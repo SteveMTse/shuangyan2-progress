@@ -203,6 +203,8 @@ h3{font-size:15px;line-height:1.35;font-weight:600;color:var(--ink2)}
 .model .gauges{border:0;padding:0;margin:0;display:block}
 .model .rows li{grid-template-columns:20px minmax(0,1fr) auto;column-gap:12px;align-items:center}.model .rows .who{grid-column:2}
 @media (max-width:860px){.model .two{grid-template-columns:minmax(0,1fr)}}
+.share{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}.share li{display:grid;grid-template-columns:96px minmax(0,1fr) 210px;gap:4px 14px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums}.share .bar{display:flex;gap:2px;height:14px;border-radius:4px;overflow:hidden;background:var(--track)}.share .bar b{height:100%}.s-claude{background:#d9730d}.s-lm_{background:var(--accent)}.s-macs{background:#6b9a5b}.share-key{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}.share-key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+@media (max-width:640px){.share li{grid-template-columns:minmax(0,1fr)}}
 #more-pages[hidden],#more-pages a[hidden]{display:none!important}
 </style>
 <!-- common head: Tools/progress/common.py -->
@@ -376,6 +378,7 @@ if (location.hash === '#harvest') setTimeout(async () => {
     <a href="factories.html" style="flex:1 1 260px;text-decoration:none;color:inherit;padding:14px 20px" class="card"><b style="color:var(--accent);font-weight:650">Factories →</b><br><span class="note">what each one needs and what it makes</span></a>
     <a href="puzzles.html" style="flex:1 1 260px;text-decoration:none;color:inherit;padding:14px 20px" class="card"><b style="color:var(--accent);font-weight:650">Puzzles →</b><br><span class="note">every puzzle with its plan, its hints and how far it is</span></a>
   </nav>
+  
   
   
   
@@ -669,6 +672,20 @@ function show(n) {
   $('big-count').textContent = (spot + 1) + ' of ' + reel.length; $('big-name').textContent = p.name; $('big-text').textContent = p.about || '';
 }
 function look(file) { show(Math.max(0, reel.findIndex(p => p.file === file))); if (!big.open) { big.showModal(); history.pushState({ big: 1 }, ''); } stage.focus?.(); }
+// Who wrote how much, day by day (Tools/local/share.py). The public copy has no such file: there the card stays away.
+async function drawShare() {
+  if (!$('share-card')) return;
+  let s = null; try { const r = await fetch('share.json', { cache: 'no-store' }); if (r.ok) s = await r.json(); } catch { }
+  const days = s && s.days ? Object.keys(s.days).sort().slice(-5).reverse() : []; $('share-card').hidden = !days.length; if (!days.length) return;
+  const t = s.days[days[0]], m = v => (v / 1e6).toFixed(1); $('share-when').textContent = 'Measured ' + s.at.slice(11);
+  $('share-state').textContent = `Claude did ${t.claude_percent} % of the work today`;
+  $('share-days').replaceChildren(...days.map((d, i) => { const v = s.days[d], all = v.claude + v.lm_ + v.macs || 1, li = el('li'), bar = el('span', 'bar'), p = k => Math.round(100 * v[k] / all);
+    for (const k of ['claude', 'lm_', 'macs']) { const b = el('b', 's-' + k); b.style.width = 100 * v[k] / all + '%'; bar.append(b); }
+    const day = i ? new Date(d + 'T12:00').toLocaleDateString('en', { weekday: 'short', day: 'numeric', month: 'short' }) : 'Today so far', words = `${p('claude')} % · ${p('lm_')} % · ${p('macs')} %`;
+    bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', `Claude ${p('claude')} %, local model ${p('lm_')} %, other computers ${p('macs')} %`); bar.title = `Claude ${m(v.claude)}, local model ${m(v.lm_)}, other computers ${m(v.macs)} million tokens`;
+    li.append(el('span', '', day), bar, el('span', '', words)); return li; }));
+}
+drawShare(); setInterval(drawShare, 120000);
 function step(d) {
   if (busy || !big.open) return; busy = true; const v = cells[1].querySelector('video'); if (v) v.pause();
   track.className = 'glide'; track.style.transform = 'translateX(' + -100 * d + '%)'; setTimeout(() => { busy = false; if (big.open) show(spot + d); }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 240);
@@ -731,7 +748,7 @@ async function renew() {
 }
 function say() {
   const s = Math.round((Date.now() - last) / 1000), off = $('live').classList.contains('off');
-  $('live').lastElementChild.textContent = off ? 'The page could not load its data' : !last ? 'Loading…' : 'State of 27 December 2026, 08:49';
+  $('live').lastElementChild.textContent = off ? 'The page could not load its data' : !last ? 'Loading…' : 'State of 27 December 2026, 09:12';
 }
 renew(); readQuests();
 
