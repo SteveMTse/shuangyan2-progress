@@ -46,14 +46,6 @@ button{font:inherit;color:inherit}
 .jump a{display:flex;align-items:center;min-height:44px;color:var(--accent);text-decoration:none;white-space:nowrap}.jump a:hover{text-decoration:underline;text-underline-offset:3px}
 @media (min-width:861px){.jump{flex-wrap:wrap}}
 
-.mapbox{overflow-x:auto;border-radius:14px;margin-top:14px;background:#1c3440;overscroll-behavior-x:contain}
-.map{position:relative;min-width:1000px}
-.map img,.map svg{display:block;width:100%;height:auto}
-.map svg{position:absolute;inset:0;height:100%}
-.map button{position:absolute;transform:translate(-50%,-50%);border:2px solid var(--c);border-radius:9px;background:rgba(12,16,18,.82);color:#fff;padding:3px 9px;min-height:44px;font-size:14px;line-height:1.2;font-weight:650;cursor:pointer;white-space:nowrap}
-.map button small{display:block;font-weight:400;font-size:13px;color:#d3dade}
-.map button:hover{background:#000}
-.map button[aria-pressed=true]{background:#fff;color:#111}.map button[aria-pressed=true] small{color:#444}
 .spot{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:22px;margin-top:16px;align-items:start}
 
 .shot{position:relative;display:block;width:100%;padding:0;border:0;background:var(--track);border-radius:12px;overflow:hidden;cursor:zoom-in}
@@ -117,7 +109,7 @@ details[open]>summary::before{transform:rotate(45deg)}
 @media (prefers-reduced-motion:reduce){#big-track.glide{transition:none}}
 
 @media (max-width:860px){.three,.spot{grid-template-columns:minmax(0,1fr)}.rows li{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.card{padding:16px}.mapbox{margin-left:-14px;margin-right:-14px;border-radius:0}.map{min-width:1250px}.jump{margin-right:-16px}
+@media (max-width:640px){.card{padding:16px}.jump{margin-right:-16px}
   #big-prev,#big-next{width:44px;height:44px;background:rgba(0,0,0,.4)}#big-prev{left:6px}#big-next{right:6px}}
 </style>
 <!-- common head: Tools/progress/common.py -->
@@ -280,12 +272,204 @@ if (location.hash === '#harvest') setTimeout(async () => {
     <nav class="jump" id="jump" aria-label="Groups"></nav>
   </header>
 
-  <section aria-labelledby="h-map">
-    <h2 id="h-map">The whole land</h2>
-    <p class="note" id="map-note">Tap a region. The green frame is the land you can walk in the game today.</p>
-    <div class="mapbox" id="mapbox" tabindex="0" role="group" aria-label="Map of the land, scrolls sideways on a small screen"><div class="map" id="map"></div></div>
-    <div class="spot" id="spot" aria-live="polite"></div>
+  <!-- big map: Tools/progress/worldmap.py (data and ground), pages/worldmap_part.html (this part, put in by worldmap.py page) -->
+  <section aria-labelledby="h-map" id="wm-sec">
+    <h2 id="h-map">Map of the whole world</h2>
+    <p class="note" id="wm-lead" data-nolang></p>
+    <div id="wm" data-nolang>
+      <canvas id="wm-c" tabindex="0" role="application"></canvas>
+      <div id="wm-top"><input id="wm-find" type="search" autocomplete="off"><select id="wm-go"></select><button type="button" id="wm-lay" aria-expanded="false" aria-controls="wm-filter"></button></div>
+      <div id="wm-filter" hidden></div>
+      <div id="wm-zoom"><button type="button" id="wm-in">+</button><button type="button" id="wm-out">−</button><button type="button" id="wm-all">⌂</button><button type="button" id="wm-full">⛶</button></div>
+      <div id="wm-scale"><i></i><span></span></div><div id="wm-tip" hidden></div>
+      <aside id="wm-card" hidden aria-live="polite"><button type="button" id="wm-x">×</button><div id="wm-body"></div></aside>
+    </div>
+    <div id="wm-legend" data-nolang></div>
   </section>
+<style>
+#wm{position:relative;height:min(80vh,820px);min-height:440px;margin-top:14px;border-radius:14px;overflow:hidden;background:#26485f;user-select:none;-webkit-user-select:none}
+#wm.full{position:fixed;inset:0;z-index:60;height:100dvh;margin:0;border-radius:0}
+#wm-c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}#wm-c:focus-visible{box-shadow:inset 0 0 0 3px #fff}#wm-c.hit{cursor:pointer}#wm-c.drag{cursor:grabbing}
+#wm button,#wm select,#wm input{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;min-height:44px}
+#wm button{cursor:pointer;padding:0 14px}#wm button:hover{background:var(--plane)}
+#wm-top button{white-space:nowrap;flex:none}#wm-top{position:absolute;left:12px;top:12px;display:flex;gap:8px;max-width:calc(100% - 84px)}#wm-find{width:210px;min-width:0;padding:0 12px}#wm-go{max-width:190px;min-width:0;padding:0 8px}
+#wm-zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}#wm-zoom button{width:44px;padding:0;font-size:21px;line-height:1}
+#wm-filter{position:absolute;left:12px;top:64px;width:min(330px,calc(100% - 84px));max-height:calc(100% - 110px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overscroll-behavior:contain;z-index:3}
+#wm-filter h3{margin:10px 0 2px;font-size:14px;color:var(--ink2);font-weight:650}#wm-filter h3:first-child{margin-top:0}
+#wm-filter label{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;cursor:pointer}#wm-filter input[type=checkbox]{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--accent)}#wm-filter label span{flex:1}#wm-filter label b{font-weight:400;color:var(--ink2);font-variant-numeric:tabular-nums}
+#wm-filter canvas{width:24px;height:24px}#wm-filter select{width:100%;padding:0 8px;margin-top:4px}
+#wm-scale{position:absolute;left:14px;bottom:12px;color:#fff;font-size:13px;text-shadow:0 0 4px #000,0 0 2px #000;pointer-events:none}#wm-scale i{display:block;height:6px;border:2px solid #fff;border-top:0;margin-bottom:2px;filter:drop-shadow(0 0 2px #000)}
+#wm-tip{position:absolute;max-width:260px;padding:5px 10px;border-radius:8px;background:rgba(12,16,18,.9);color:#fff;font-size:14px;line-height:1.35;pointer-events:none;z-index:2}
+#wm-card{position:absolute;right:12px;top:12px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:16px;overscroll-behavior:contain;z-index:4;user-select:text;-webkit-user-select:text}
+#wm-x{float:right;width:44px;padding:0!important;font-size:22px!important;margin:-6px -6px 6px 10px}
+#wm-card h3{margin:0 0 4px;font-size:18px;line-height:1.3}#wm-card p{margin:8px 0;font-size:15px;line-height:1.5}#wm-card .q{color:var(--ink2);font-size:14px;margin:2px 0}#wm-card ol,#wm-card ul{margin:10px 0 0;padding:0;list-style:none}
+#wm-card li{border-top:1px solid var(--line);padding:10px 0}#wm-card li b{font-weight:650}#wm-card li p{margin:4px 0}#wm-card .open{color:#a35200;font-size:14px}@media (prefers-color-scheme:dark){#wm-card .open{color:#f0b060}}
+#wm-card button.at{min-height:36px;padding:0 10px;font-size:14px;margin:4px 6px 0 0;text-align:left}#wm-card button.row{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:8px 0;background:none}#wm-card img{max-width:100%;height:auto;border-radius:8px}
+#wm-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--ink2)}#wm-legend span{display:inline-flex;align-items:center;gap:6px}#wm-legend canvas{width:24px;height:24px}
+@media (max-width:640px){#wm{margin-left:-14px;margin-right:-14px;border-radius:0;height:74vh}#wm.full{margin:0;height:100dvh}#wm-find{width:118px}#wm-go{width:104px}#wm-card{left:0;right:0;top:auto;bottom:0;width:100%;max-height:58%;border-radius:14px 14px 0 0}}
+</style>
+<script>
+// ---- the big map. Metres from the ferry, x to the east, y to the south. v = {x, y, z}: the middle of the picture and pixels for a metre.
+(() => {
+const $ = id => document.getElementById(id), box = $('wm'), cv = $('wm-c'), g = cv.getContext('2d'), zh = () => document.documentElement.lang.startsWith('zh') ? 1 : 0, t = (e, z) => zh() ? z : e, nm = n => n[zh()] || n[0] || n[1] || '';
+const mk = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter(k => k !== null && k !== undefined && k !== '')); return e; };
+const KIND = { m: ['Missions', '任务', '#8b3fd0'], q: ['Quests', '委托', '#d98a00'], w: ['Workshops and factories', '作坊和工厂', '#7a5a3c'], s: ['Shops and banks', '店铺和钱庄', '#1c8a57'], z: ['Puzzles', '谜题', '#1f6fc9'], o: ['Way stones', '传送石', '#0e8f9c'], c: ['Camps of enemies', '敌人营地', '#c2362b'], l: ['Sights, caves, areas', '景点、山洞、地段', '#4d5a62'] };
+const ORDER = ['m', 'q', 'w', 's', 'z', 'o', 'c', 'l'], STATE = { g: ['In the game', '在游戏里'], t: ['In a test copy', '在测试副本里'], w: ['Planned or written', '计划中或已写好'] };
+let M, v = { x: 500, y: 0, z: .3 }, W = 0, H = 0, R = 1, dirty = false, shown = { b: true, n: true }, states = { g: true, t: true, w: true }, sort = '', pick = null, spots = [], tiles = new Map(), quests, tales, anim = 0, ZMIN = .02;
+const ZMAX = 14, css = () => getComputedStyle(document.body).fontFamily;
+for (const k of ORDER) shown[k] = true;
+const sx = x => (x - v.x) * v.z + W / 2, sy = y => (y - v.y) * v.z + H / 2, wx = x => (x - W / 2) / v.z + v.x, wy = y => (y - H / 2) / v.z + v.y;
+const redraw = () => { if (!dirty) { dirty = true; requestAnimationFrame(draw); } };
+function limit() { v.z = Math.min(ZMAX, Math.max(ZMIN, v.z)); v.x = Math.min(4500, Math.max(-11800, v.x)); v.y = Math.min(8200, Math.max(-8000, v.y)); }
+function zoomAt(f, px = W / 2, py = H / 2) { const a = wx(px), b = wy(py); v.z = Math.min(ZMAX, Math.max(ZMIN, v.z * f)); v.x = a - (px - W / 2) / v.z; v.y = b - (py - H / 2) / v.z; limit(); redraw(); }
+function fly(x, y, z) { cancelAnimationFrame(anim); z = Math.min(ZMAX, Math.max(ZMIN, z)); const a = { ...v }, t0 = performance.now(), far = Math.hypot(x - a.x, y - a.y) * Math.min(z, a.z), T = matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden ? 0 : Math.min(700, 250 + far / 8);
+  const go = now => { const p = T ? Math.min(1, (now - t0) / T) : 1, e = p * p * (3 - 2 * p); v.z = a.z * Math.pow(z / a.z, e); const k = Math.abs(z - a.z) < 1e-6 ? e : (1 / a.z - 1 / v.z) / (1 / a.z - 1 / z); v.x = a.x + (x - a.x) * k; v.y = a.y + (y - a.y) * k; limit(); redraw(); if (p < 1) anim = requestAnimationFrame(go); }; go(t0); }
+function fit(b, max = ZMAX) { const pad = W > 700 ? 60 : 30, right = !$('wm-card').hidden && W > 700 ? 380 : 0, low = !$('wm-card').hidden && W <= 700 ? H * .56 : 0; const z = Math.min(max, (W - right - 2 * pad) / Math.max(1, b[2] - b[0]), (H - low - 2 * pad) / Math.max(1, b[3] - b[1])); fly((b[0] + b[2]) / 2 + right / 2 / z, (b[1] + b[3]) / 2 + low / 2 / z, z); }
+function near(x, y, z = 3.2) { fit([x - 40, y - 40, x + 40, y + 40], Math.max(z, v.z)); }
+function tile(k, l, c, r) { const id = `${k}_${l}_${c}_${r}`; let i = tiles.get(id); if (!i) { i = new Image(); i.onload = redraw; i.src = 'pages/map_' + id + '.webp?' + M.v; tiles.set(id, i); if (tiles.size > 700) for (const q of tiles.keys()) { tiles.delete(q); break; } } return i.complete && i.naturalWidth ? i : null; }
+function ground() {
+  for (const [k, x0, y0, m, w, h, lv] of M.sheets) {
+    const X = sx(x0), Y = sy(y0), s = m * v.z; if (X > W || Y > H || X + w * s < 0 || Y + h * s < 0) continue;
+    const want = Math.min(lv, Math.max(0, Math.floor(Math.log2(1 / (s * R)) + .35)));
+    for (const l of new Set([lv, Math.min(lv, want + 1), want])) {
+      const f = 2 ** l, n = 512 * f * s, c0 = Math.max(0, Math.floor(-X / n)), r0 = Math.max(0, Math.floor(-Y / n)), c1 = Math.min(Math.ceil(w / f / 512) - 1, Math.floor((W - X) / n)), r1 = Math.min(Math.ceil(h / f / 512) - 1, Math.floor((H - Y) / n));
+      for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) { const i = tile(k, l, c, r); if (i) g.drawImage(i, X + c * n, Y + r * n, i.naturalWidth * f * s + .6, i.naturalHeight * f * s + .6); }
+    }
+  }
+  if (v.z > .12) { g.fillStyle = '#dccba4'; const e = 9; for (let i = M.pad[0]; i < M.pad[1]; i++) { const b = M.b[i], q = Math.max(b[2], b[3]) / 2 + e; if (states[b[6]]) g.fillRect(sx(b[0] - q), sy(b[1] - q), 2 * q * v.z, 2 * q * v.z); } }
+}
+const ROOF = ['#b3744c', '#c99a3a', '#8d5aa8', '#8a7a66'], ROOF2 = ['#8a5234', '#9c7424', '#6b4283', '#6a5c4b'];
+function houses() {
+  if (!shown.b || v.z < .16) return; const names = [];
+  for (const b of M.b) {
+    const [x, y, w, d, yaw, k, s, n] = b; if (!states[s]) continue; const X = sx(x), Y = sy(y), r = (w + d) * v.z / 2; if (X < -r || Y < -r || X > W + r || Y > H + r) continue;
+    const c = M.kinds[k][2], a = w * v.z / 2, e = d * v.z / 2; g.save(); g.translate(X, Y); g.rotate(yaw * Math.PI / 180); g.globalAlpha = s === 'w' ? .55 : 1;
+    if (v.z < .5) { g.fillStyle = ROOF2[c]; g.fillRect(-a, -e, 2 * a, 2 * e); } else {
+      g.fillStyle = ROOF[c]; g.fillRect(-a, -e, 2 * a, e); g.fillStyle = ROOF2[c]; g.fillRect(-a, 0, 2 * a, e); g.strokeStyle = '#34251a'; g.lineWidth = v.z > 2 ? 1.4 : .8; if (s === 'w') g.setLineDash([4, 3]); g.strokeRect(-a, -e, 2 * a, 2 * e);
+      if (v.z > 1.4) { g.beginPath(); g.moveTo(-a, 0); g.lineTo(a, 0); g.stroke(); } }
+    g.restore();
+    if (n ? v.z > 1.6 : c ? v.z > 3 : v.z > 7) names.push([X, Y, nm(n || M.kinds[k]), n ? 0 : c ? 1 : 2]);
+    if (v.z > 1.2 && pick && pick.b === b) { g.strokeStyle = '#fff'; g.lineWidth = 3; g.strokeRect(X - r / 1.6, Y - r / 1.6, r * 1.25, r * 1.25); }
+  }
+  return names;
+}
+function star(G, x, y, r) { G.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .45 : r; G.lineTo(x + q * Math.cos(a), y + q * Math.sin(a)); } G.closePath(); G.fill(); }
+function sign(G, k, x, y, r, s, ex, no) {   // one mark: colour and sign for the kind, filled = in the game, ring = test copy, pale = planned, dashed = only the region is known
+  const c = KIND[k][2], h = G; h.save(); h.beginPath(); if (k === 'o') { h.moveTo(x, y - r * 1.15); h.lineTo(x + r, y); h.lineTo(x, y + r * 1.15); h.lineTo(x - r, y); h.closePath(); } else if (k === 'w' || k === 's') h.rect(x - r * .92, y - r * .92, r * 1.84, r * 1.84); else h.arc(x, y, r, 0, 7);
+  h.shadowColor = 'rgba(0,0,0,.45)'; h.shadowBlur = 4; h.fillStyle = s === 'w' ? '#fffaf0' : c; h.fill(); h.shadowBlur = 0; h.lineWidth = s === 'w' ? 2.4 : 2; h.strokeStyle = s === 'w' ? c : '#fff'; if (ex < 1) h.setLineDash([3.2, 2.6]); if (s === 'w' || ex < 1) { if (!ex && s !== 'w') h.strokeStyle = '#fff'; } h.stroke(); h.setLineDash([]);
+  if (s === 't') { h.lineWidth = 1.6; h.strokeStyle = c; h.beginPath(); h.arc(x, y, r + 2.6, 0, 7); h.stroke(); }
+  h.fillStyle = s === 'w' ? c : '#fff'; h.strokeStyle = h.fillStyle; h.lineWidth = 2; h.textAlign = 'center'; h.textBaseline = 'middle';
+  const txt = (q, z) => { h.font = `700 ${r * z}px sans-serif`; h.fillText(q, x, y + r * .08); };
+  if (k === 'q') txt('!', 1.5); else if (k === 'z') txt('?', 1.45); else if (k === 's') { h.beginPath(); h.arc(x, y, r * .5, 0, 7); h.moveTo(x - r * .18, y - r * .18); h.rect(x - r * .18, y - r * .18, r * .36, r * .36); h.stroke(); }
+  else if (k === 'm') { if (no && no.length < 4) txt(no, no.length > 2 ? .85 : 1.05); else star(h, x, y, r * .72); }
+  else if (k === 'w') { h.beginPath(); h.moveTo(x - r * .6, y + r * .55); h.lineTo(x - r * .6, y - r * .1); h.lineTo(x - r * .1, y + r * .15); h.lineTo(x - r * .1, y - r * .1); h.lineTo(x + r * .25, y + r * .15); h.lineTo(x + r * .3, y - r * .6); h.lineTo(x + r * .6, y - r * .6); h.lineTo(x + r * .6, y + r * .55); h.closePath(); h.fill(); }
+  else if (k === 'c') { h.beginPath(); h.moveTo(x - r * .45, y - r * .45); h.lineTo(x + r * .45, y + r * .45); h.moveTo(x + r * .45, y - r * .45); h.lineTo(x - r * .45, y + r * .45); h.stroke(); }
+  else if (k === 'l') { h.beginPath(); h.arc(x, y, r * .35, 0, 7); h.fill(); }
+  h.restore();
+}
+const okay = p => shown[p.t] && states[p.s] && (p.t !== 'q' || !sort || p.y2 === sort);
+function marks() {
+  spots = []; const cell = 46, bins = new Map(), single = v.z >= 7, put = [];
+  for (const p of M.p) {
+    if (!okay(p) || (p.t === 'l' && v.z < .22 && p !== pick)) continue; const X = sx(p.x), Y = sy(p.y); if (X < -30 || Y < -30 || X > W + 30 || Y > H + 30) continue;
+    if (single || p === pick || p.t === 'l') { put.push([p, X, Y]); continue; }
+    const k = Math.floor(p.x * v.z / cell) + ',' + Math.floor(p.y * v.z / cell); let b = bins.get(k); if (!b) bins.set(k, b = []); b.push([p, X, Y]);
+  }
+  const heap = b => { const n = b.reduce((a, q) => a + (q[0].k || 1), 0); return { b, n, X: b.reduce((a, q) => a + q[1], 0) / b.length, Y: b.reduce((a, q) => a + q[2], 0) / b.length, r: b.length === 1 ? 12 : 13 + Math.min(11, Math.log2(n) * 1.5) }; };
+  let rings = []; let heaps = [...bins.values()].map(heap); for (let more = true, turns = 0; more && turns < 12; turns++) { more = false; heaps.sort((a, b) => b.b.length - a.b.length); for (let i = 0; i < heaps.length; i++) for (let j = i + 1; j < heaps.length; j++) { const a = heaps[i], b = heaps[j]; if (Math.hypot(a.X - b.X, a.Y - b.Y) < a.r + b.r + 3) { heaps[i] = heap(a.b.concat(b.b)); heaps.splice(j, 1); j--; more = true; } } }
+  for (const { b, n, X, Y, r } of heaps) {
+    if (b.length === 1) { put.push(b[0]); continue; }
+    rings.push([X, Y, r]); const c = {}; for (const q of b) c[q[0].t] = (c[q[0].t] || 0) + (q[0].k || 1);
+    let a = -Math.PI / 2; for (const k of ORDER) if (c[k]) { const e = a + c[k] / n * Math.PI * 2; g.beginPath(); g.moveTo(X, Y); g.arc(X, Y, r + 4, a, e); g.closePath(); g.fillStyle = KIND[k][2]; g.fill(); a = e; }
+    g.beginPath(); g.arc(X, Y, r, 0, 7); g.fillStyle = '#fffaf0'; g.fill(); g.fillStyle = '#241a12'; g.font = `650 ${n > 999 ? 12 : 14}px ${font}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, X, Y + .5); spots.push({ x: X, y: Y, r: r + 6, many: b.map(q => q[0]) });
+  }
+  put.sort((a, b) => (a[0].t === 'l' ? 0 : 1) - (b[0].t === 'l' ? 0 : 1) || a[2] - b[2]);
+  for (const [p, X, Y] of put) { if (p.t === 'l' && p !== pick && rings.some(q => Math.hypot(q[0] - X, q[1] - Y) < q[2] + 6)) continue; const r = p.t === 'l' ? 5.5 : p === pick ? 15 : 11.5; if (p === pick) { g.beginPath(); g.arc(X, Y, r + 7, 0, 7); g.fillStyle = 'rgba(255,255,255,.6)'; g.fill(); } sign(g, p.t, X, Y, r, p.s, p.ex, p.no ? String(p.no) : ''); spots.push({ x: X, y: Y, r: Math.max(16, r + 4), p }); }
+}
+function route() {
+  if (!pick || !pick.t) return; const l = pick.t === 'm' ? pick.stops : pick.go ? [[pick.x, pick.y], ...pick.go.flat()] : null; if (!l || l.length < 2) return;
+  g.save(); g.lineJoin = 'round'; for (const [c, w] of [['rgba(255,255,255,.85)', 6], [KIND[pick.t][2], 3]]) { g.beginPath(); l.forEach((s, i) => i ? g.lineTo(sx(s[0]), sy(s[1])) : g.moveTo(sx(s[0]), sy(s[1]))); g.strokeStyle = c; g.lineWidth = w; g.setLineDash(w === 3 ? [9, 6] : []); g.stroke(); } g.setLineDash([]);
+  if (pick.t === 'm') { const at = new Map(); l.forEach((s, i) => { const k = s[0] + ',' + s[1]; at.set(k, [...(at.get(k) || []), i + 1]); }); for (const [k, q] of at) { const [x, y] = k.split(',').map(Number), X = sx(x), Y = sy(y), s = q.length > 3 ? q[0] + '…' : q.join('·'); g.font = `700 13px ${font}`; const w = Math.max(22, g.measureText(s).width + 12); g.fillStyle = KIND.m[2]; g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.roundRect(X - w / 2, Y - 34, w, 22, 11); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, X, Y - 22.5); } }
+  g.restore();
+}
+let font = 'sans-serif';
+function words(extra) {
+  const used = spots.filter(s => s.many).map(s => [s.x - s.r, s.y - s.r, s.x + s.r, s.y + s.r]), room = (a, b, c, d) => !used.some(u => a < u[2] && c > u[0] && b < u[3] && d > u[1]) && used.push([a, b, c, d]); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  const said = []; const say = (s, X, Y, f, col, halo) => { if (said.some(q => q[0] === s && Math.hypot(q[1] - X, q[2] - Y) < 160)) return; said.push([s, X, Y]); g.font = f; const w = g.measureText(s).width / 2 + 4; for (const dy of [0, 26, -26, 40]) if (room(X - w, Y + dy - 10, X + w, Y + dy + 10)) { g.strokeStyle = halo; g.lineWidth = 4; g.strokeText(s, X, Y + dy); g.fillStyle = col; g.fillText(s, X, Y + dy); return; } };
+  if (shown.n) for (const n of [...M.names].sort((a, b) => a[4] - b[4])) { const c = n[4], X = sx(n[0]), Y = sy(n[1]); if (X < -80 || Y < -20 || X > W + 80 || Y > H + 20 || v.z < [0, .1, .16, .7, 0][c] || (c === 0 && v.z > 2.5) || (c === 4 && v.z > .22)) continue; say(nm([n[2], n[3]]), X, Y - (c && c < 3 ? 20 : 0), `650 ${[17, 15, 14, 13, 17][c]}px ${font}`, '#fff', 'rgba(24,18,12,.85)'); }
+  if (v.z > .75) for (const s of spots) if (s.p && s.p.t === 'l' && nm(s.p.n)) say(nm(s.p.n), s.x, s.y + 15, `500 13px ${font}`, '#201710', 'rgba(255,248,230,.9)');
+  for (const e of (extra || []).sort((a, b) => a[3] - b[3])) say(e[2], e[0], e[1], `${e[3] ? 500 : 650} 12.5px ${font}`, '#201710', 'rgba(255,248,230,.9)');
+  if (v.z > 7) for (const s of spots) if (s.p && s.p.t !== 'l') say(nm(s.p.n), s.x, s.y + 22, `500 13px ${font}`, '#201710', 'rgba(255,248,230,.9)');
+}
+function draw() {
+  dirty = false; if (!M || !W) return; g.setTransform(R, 0, 0, R, 0, 0); g.imageSmoothingQuality = 'high'; g.fillStyle = '#26485f'; g.fillRect(0, 0, W, H); font = css(); ground(); const e = houses(); route(); marks(); words(e);
+  let m = 100 / v.z; const p = 10 ** Math.floor(Math.log10(m)), q = m / p >= 5 ? 5 : m / p >= 2 ? 2 : 1; m = q * p; $('wm-scale').firstChild.style.width = m * v.z + 'px'; $('wm-scale').lastChild.textContent = m >= 1000 ? m / 1000 + t(' km', ' 公里') : m + t(' m', ' 米');
+}
+function size() { const r = box.getBoundingClientRect(); if (!r.width) return; const first = !W; W = r.width; H = r.height; R = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * R); cv.height = Math.round(H * R); ZMIN = Math.min(W / 15800, H / 16800); if (first && M) start(); redraw(); }
+function hit(x, y) { let b = null, d = 1e9; for (const s of spots) { const q = Math.hypot(s.x - x, s.y - y); if (q < s.r + 3 && q - (s.p && s.p.t === 'l' ? -6 : 0) < d) { d = q; b = s; } } if (b) return b; if (shown.b && v.z > .9) { const X = wx(x), Y = wy(y); for (const h of M.b) { if (!states[h[6]] || Math.abs(h[0] - X) > 40 || Math.abs(h[1] - Y) > 40) continue; const a = h[4] * Math.PI / 180, u = (X - h[0]) * Math.cos(a) + (Y - h[1]) * Math.sin(a), w = -(X - h[0]) * Math.sin(a) + (Y - h[1]) * Math.cos(a); if (Math.abs(u) < h[2] / 2 && Math.abs(w) < h[3] / 2) return { x, y, b: h }; } } return null; }
+// ---- the card
+const load = async () => { if (!quests) quests = fetch('quests_all.json').then(r => r.json()).then(d => d.chains); if (!tales) tales = fetch('pages/stories.json').then(r => r.json()).then(d => Object.fromEntries(d.items.map(i => [i.id, i]))); };
+const place = (x, y, n) => { const b = mk('button', 'at', '⌖ ' + (nm(n) || t('Show', '看位置'))); b.type = 'button'; b.onclick = () => near(x, y); return b; };
+const typeName = k => { const q = M.types.find(q => q[0] === k); return q ? q[1 + zh()] : k; };
+function card(...kids) { $('wm-body').replaceChildren(...kids.filter(Boolean)); $('wm-card').hidden = false; $('wm-card').scrollTop = 0; $('wm-filter').hidden = true; $('wm-lay').setAttribute('aria-expanded', 'false'); }
+const line = (...s) => mk('p', 'q', s.filter(Boolean).join(' · ')), open = p => p.ex === 1 ? null : p.ex ? mk('p', 'open', t('Only the village or area is fixed so far, not the exact spot.', '目前只定了村镇或一带，具体位置还没有定。')) : mk('p', 'open', p.free ? t('This one plays in another world, or its place is not fixed yet.', '它发生在别的世界，或者地方还没有定。') : t('Only the region is fixed so far, not the exact place.', '目前只定了地区，具体地点还没有定。'));
+async function show(p, move) {
+  pick = p; redraw(); const k = KIND[p.t], head = mk('h3', '', nm(p.n) || nm(k)), st = p.t === 'q' && p.s === 'w' ? t('Written, not in the game yet', '写好了，还没放进游戏') : nm(STATE[p.s]);
+  if (p.t === 'q') { card(head, line(t('Quest', '委托'), typeName(p.y2), nm(M.lands[p.r]), st), open(p), mk('p', 'q', t('Loading…', '正在读取…'))); if (move) near(p.x, p.y); await load(); const c = (await quests)[p.c]; if (pick !== p) return;
+    card(head, line(t('Quest', '委托'), typeName(p.y2), nm(M.lands[p.r]), p.k > 1 ? t(p.k + ' parts', p.k + ' 段') : ''), open(p), mk('ol', '', ...c.q.map((q, i) => { const at = p.go && p.go[i] || []; return mk('li', '', mk('b', '', (p.k > 1 ? i + 1 + '. ' : '') + nm(q.t)), line(nm(q.h || ['', '']), typeName(q.y), q.w === 'w' ? t('Written, not in the game yet', '写好了，还没放进游戏') : q.w === 'x' ? t('In the game, but it cannot be finished yet', '在游戏里，但现在还做不完') : nm(STATE.g)), mk('p', '', nm(q.s)), q.g ? mk('p', 'q', t('To do: ', '要做的：') + nm(q.g)) : null, ...at.map(a => place(a[0], a[1], a[2]))); }))); return; }
+  if (p.t === 'm') { const G = { orig: ['Original story', '原来的故事'], long: ['Main story', '主线'], side: ['Long side mission', '长支线'], letters: ['Mission with a secret target', '密信任务'], capital: ['Mission in the capital', '京城任务'], isle: ['Mission of the island', '岛上的任务'] }[p.g], S = { game: STATE.g, tested: STATE.g, built: STATE.t, script: ['Script written, being built', '剧本写好，正在做'], read: ['Script written, being built', '剧本写好，正在做'], outline: ['Outlined', '有大纲'], idea: ['Idea', '想法'], plan: ['Planned', '计划中'] }[p.st];
+    const info = d => [head, line(nm(G) + (p.no && p.no.length < 4 ? ' ' + p.no : ''), nm(S), p.min ? t('about ' + p.min + ' min', '约 ' + p.min + ' 分钟') : ''), open(p), d ? mk('p', '', d) : null, p.stops.length ? mk('p', 'q', t('Where it plays, in order:', '依次发生在：')) : null, p.stops.length ? mk('ol', '', ...p.stops.map((s, i) => mk('li', '', i + 1 + '. ', place(s[0], s[1], s[2])))) : null];
+    card(...info(p.d ? nm(p.d) : '')); if (move !== false) { if (p.stops.length > 1) { const X = p.stops.map(s => s[0]), Y = p.stops.map(s => s[1]); fit([Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)], 3); } else if (move) near(p.x, p.y, p.ex ? 3.2 : 1); }
+    if (!p.d) { await load(); const i = (await tales)[p.id]; if (pick === p && i) card(...info(zh() ? i.about_zh || i.goal_zh || '' : i.about)); } return; }
+  const kids = [head, line(nm([k[0].replace(/^Sights, caves, areas$/, 'Place').replace('Workshops and factories', 'Workshop').replace('Shops and banks', 'Shop').replace('Puzzles', 'Puzzle').replace('Way stones', 'Way stone: travel here from any other stone').replace('Camps of enemies', 'Camp of enemies'), k[1]]), st), open(p)];
+  if (p.d && nm(p.d) && !(zh() && !p.d[1])) kids.push(mk('p', '', nm(p.d)));
+  if (p.list) kids.push(mk('p', '', t(`${p.plots} building plots. You choose what stands on each one:`, `${p.plots} 块地，每块盖什么由你来定：`)), mk('ul', '', ...p.list.map(f => mk('li', '', mk('b', '', nm(f)), line(nm(STATE[f[2]]))))));
+  card(...kids); if (move) near(p.x, p.y);
+}
+function many(l, x, y) {
+  const X = l.map(p => p.x), Y = l.map(p => p.y), b = [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)]; if (Math.max(b[2] - b[0], b[3] - b[1]) * v.z > 24 && v.z < 7) { const z = Math.min(8, Math.max(v.z * 2.2, Math.min((W - 120) / (b[2] - b[0] + 1), (H - 120) / (b[3] - b[1] + 1)))); fly((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, z); return; } list(l, t('At this place', '在这个地方'));
+}
+function list(l, name) { pick = null; const top = l.slice(0, 80); card(mk('h3', '', name), line(l.length > 80 ? t('The first 80 of ' + l.length, '共 ' + l.length + ' 个，先列 80 个') : t(l.length + ' found', l.length + ' 个')), mk('div', '', ...top.map(p => { const b = mk('button', 'row', mk('b', '', nm(p.n || p.b[7] || M.kinds[p.b[5]])), document.createElement('br'), mk('span', 'q', p.b ? t('Building', '房屋') + ' · ' + nm(STATE[p.b[6]]) : nm(KIND[p.t]) + ' · ' + nm(STATE[p.s]) + (p.r ? ' · ' + nm(M.lands[p.r]) : ''))); b.type = 'button'; b.onclick = () => p.b ? house(p.b, true) : show(p, true); return b; }))); redraw(); }
+function house(b, move) { pick = { b, x: b[0], y: b[1] }; card(mk('h3', '', nm(b[7] || M.kinds[b[5]])), line(t('Building', '房屋'), nm(M.kinds[b[5]]), nm(STATE[b[6]])), b[8] ? null : mk('p', 'q', t(`${b[2]} × ${b[3]} m`, `${b[2]} × ${b[3]} 米`))); if (move) near(b[0], b[1], 5); redraw(); }
+function shut() { $('wm-card').hidden = true; pick = null; redraw(); }
+// ---- hand, wheel, keys
+const fingers = new Map(); let moved = 0, gap = 0;
+const at = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); cancelAnimationFrame(anim); fingers.set(e.pointerId, at(e)); if (fingers.size === 1) moved = 0; gap = 0; };
+cv.onpointermove = e => { const p = at(e), o = fingers.get(e.pointerId); if (!o) { if (e.pointerType === 'mouse') tip(p); return; } $('wm-tip').hidden = true; cv.classList.add('drag');
+  if (fingers.size === 1) { moved += Math.hypot(p[0] - o[0], p[1] - o[1]); if (moved > 4) { v.x -= (p[0] - o[0]) / v.z; v.y -= (p[1] - o[1]) / v.z; limit(); redraw(); } fingers.set(e.pointerId, p); }
+  else { const q0 = [...fingers.values()], m0 = [(q0[0][0] + q0[1][0]) / 2, (q0[0][1] + q0[1][1]) / 2]; fingers.set(e.pointerId, p); const q = [...fingers.values()], d = Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]), m = [(q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2]; v.x -= (m[0] - m0[0]) / v.z; v.y -= (m[1] - m0[1]) / v.z; if (gap) zoomAt(d / gap, ...m); gap = d; moved = 99; redraw(); } };
+const up = e => { const p = fingers.get(e.pointerId); fingers.delete(e.pointerId); gap = 0; cv.classList.remove('drag'); if (e.type === 'pointerup' && p && !fingers.size && moved <= 6) tap(p); };
+cv.onpointerup = up; cv.onpointercancel = up; cv.onpointerleave = () => $('wm-tip').hidden = true;
+function tap([x, y]) { cv.focus({ preventScroll: true }); $('wm-filter').hidden = true; const h = hit(x, y); if (!h) return shut(); if (h.many) many(h.many, h.x, h.y); else if (h.b) house(h.b); else show(h.p); }
+function tip([x, y]) { const h = hit(x, y), e = $('wm-tip'); cv.classList.toggle('hit', !!h); if (!h) { e.hidden = true; return; } if (h.many) { const c = {}; h.many.forEach(p => c[p.t] = (c[p.t] || 0) + (p.k || 1)); e.textContent = ORDER.filter(k => c[k]).map(k => nm(KIND[k]) + ' ' + c[k]).join(' · '); } else e.textContent = h.b ? nm(h.b[7] || M.kinds[h.b[5]]) : nm(h.p.n) || nm(KIND[h.p.t]); e.hidden = false; e.style.left = Math.min(W - 270, x + 14) + 'px'; e.style.top = Math.min(H - 50, y + 16) + 'px'; }
+cv.addEventListener('wheel', e => { e.preventDefault(); cancelAnimationFrame(anim); const [x, y] = at(e); zoomAt(Math.exp(-e.deltaY * (e.deltaMode ? 30 : 1) * (e.ctrlKey ? .01 : .0016)), x, y); }, { passive: false });
+cv.ondblclick = e => zoomAt(2, ...at(e));
+cv.onkeydown = e => { const s = 90 / v.z, k = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key]; if (k) { v.x += k[0]; v.y += k[1]; limit(); redraw(); } else if (e.key === '+' || e.key === '=') zoomAt(1.5); else if (e.key === '-') zoomAt(1 / 1.5); else if (e.key === '0') whole(); else if (e.key === 'Escape') { if (!$('wm-card').hidden) shut(); else full(false); } else return; e.preventDefault(); };
+const whole = () => fit([-10900, -7700, 4400, 7500]), full = on => { box.classList.toggle('full', on); document.documentElement.style.overflow = on ? 'hidden' : ''; size(); };
+$('wm-in').onclick = () => fly(v.x, v.y, v.z * 1.8); $('wm-out').onclick = () => fly(v.x, v.y, v.z / 1.8); $('wm-all').onclick = whole; $('wm-full').onclick = () => full(!box.classList.contains('full')); $('wm-x').onclick = shut;
+$('wm-lay').onclick = () => { const f = $('wm-filter'); f.hidden = !f.hidden; $('wm-lay').setAttribute('aria-expanded', String(!f.hidden)); };
+$('wm-go').onchange = e => { const j = M.jump.find(j => j[0] === e.target.value); shut(); if (j) fit(j[3]); else whole(); };
+let late; $('wm-find').oninput = e => { clearTimeout(late); late = setTimeout(async () => { const s = e.target.value.trim().toLowerCase(); if (!s) return shut(); await load(); const c = await quests, has = n => (n[0] + ' ' + n[1]).toLowerCase().includes(s); if (e.target.value.trim().toLowerCase() !== s) return; list([...M.p.filter(p => p.n && has(p.n) || p.t === 'q' && c[p.c].q.some(q => has(q.t) || q.h && has(q.h))), ...M.b.filter(b => b[7] && has(b[7]) || M.kinds[b[5]][2] && has(M.kinds[b[5]])).map(b => ({ b }))], t('Search: ', '搜索：') + e.target.value.trim()); }, 220); };
+// ---- words and filters in the language of the page
+function dress() {
+  const C = M.count, num = n => n.toLocaleString('en-US'), sum = k => M.p.reduce((a, p) => a + (p.t === k ? k === 'w' && p.list ? p.list.length : p.k || 1 : 0), 0), icon = (k, s = 'g', ex = 1) => { const c = document.createElement('canvas'); c.width = c.height = 48; const h = c.getContext('2d'); h.scale(2, 2); sign(h, k, 12, 12, 8, s, ex, ''); return c; };
+  $('wm-lead').textContent = t(`All ${num(C.quests)} quests, ${C.missions} missions and ${num(C.buildings)} buildings of the game, the test copies and the plans. Zoom with the wheel, two fingers or + and −; drag to move; tap a mark to read about it. A circle with a number holds several marks: tap it to come closer.`, `游戏、测试副本和计划里的全部 ${num(C.quests)} 个委托、${C.missions} 个任务和 ${num(C.buildings)} 座房屋。用滚轮、双指或 + − 缩放，拖动来移动，点标记看内容。带数字的圆圈里有好几个标记，点一下就靠近。`);
+  cv.setAttribute('aria-label', t('Map. Arrow keys move, plus and minus zoom, 0 shows everything.', '地图。方向键移动，加减键缩放，0 看全部。')); $('wm-find').placeholder = t('Search', '搜索'); $('wm-find').setAttribute('aria-label', t('Search the map', '搜索地图')); $('wm-go').setAttribute('aria-label', t('Go to', '前往')); $('wm-lay').textContent = t('Show', '显示');
+  for (const [i, e, z] of [['wm-in', 'Zoom in', '放大'], ['wm-out', 'Zoom out', '缩小'], ['wm-all', 'Show everything', '看全部'], ['wm-full', 'Full screen', '全屏'], ['wm-x', 'Close', '关闭']]) { $(i).title = t(e, z); $(i).setAttribute('aria-label', t(e, z)); }
+  const keep = $('wm-go').value; $('wm-go').replaceChildren(new Option(t('Whole world', '整个世界'), ''), ...M.jump.map(j => new Option(j[1 + zh()], j[0]))); $('wm-go').value = keep;
+  const tick = (o, k, name, n, pic) => { const i = document.createElement('input'); i.type = 'checkbox'; i.checked = o[k]; i.onchange = () => { o[k] = i.checked; redraw(); }; return mk('label', '', i, pic || '', mk('span', '', name), mk('b', '', n === undefined ? '' : num(n))); };
+  const sel = mk('select', '', new Option(t('All kinds of quests', '各种委托'), ''), ...M.types.filter(q => M.p.some(p => p.y2 === q[0])).map(q => new Option(q[1 + zh()], q[0]))); sel.value = sort; sel.setAttribute('aria-label', t('Kind of quest', '委托种类')); sel.onchange = () => { sort = sel.value; redraw(); };
+  $('wm-filter').replaceChildren(mk('h3', '', t('On the map', '地图上')), ...ORDER.map(k => tick(shown, k, nm(KIND[k]), sum(k), icon(k))), tick(shown, 'b', t('Buildings', '房屋'), C.buildings), tick(shown, 'n', t('Names of places', '地名')), sel, mk('h3', '', t('How far it is', '做到哪一步')), ...Object.keys(STATE).map(k => tick(states, k, nm(STATE[k]), undefined, icon('q', k))));
+  const leg = (c, s) => mk('span', '', c, s); $('wm-legend').replaceChildren(leg(icon('q', 'g'), t('filled: in the game', '实心：在游戏里')), leg(icon('q', 't'), t('with a ring: in a test copy', '带圈：在测试副本里')), leg(icon('q', 'w'), t('pale: planned or written', '浅色：计划中或已写好')), leg(icon('q', 'w', 0), t('dashed: only the village or region is fixed', '虚线：只定了村镇或地区')));
+  redraw();
+}
+function start() { const j = M.jump.find(j => j[0] === 'home')[3], z = Math.min(W / (j[2] - j[0]), H / (j[3] - j[1])) * (W < 700 ? 1.6 : 1); v = { x: (j[0] + j[2]) / 2, y: (j[1] + j[3]) / 2, z }; }
+fetch('pages/worldmap.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { M = d; if (W) start(); dress(); size(); window.WM = { v, show, fit, get view() { return v; }, get data() { return M; }, get spots() { return spots; } }; new MutationObserver(() => { dress(); if (pick && pick.t) show(pick, false); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); }).catch(e => { console.error(e); $('wm-lead').textContent = t('The map could not be loaded.', '地图没有读出来。'); });
+new ResizeObserver(size).observe(box);
+})();
+</script>
+  <!-- end of the big map -->
 
   <section class="card three" aria-label="Strongest, weakest, next">
     <div><h2>Strongest today</h2><ol id="strong"></ol></div>
@@ -356,23 +540,8 @@ function groups() {
 function keys() {
   $('keys').replaceChildren(...['', ...ORDER].filter(k => !k || D.counts[k]).map(k => {
     const b = el('button', 's-' + k, k ? el('i', 'dot') : null, k ? D.states[k] : 'All places', el('b', '', String(k ? D.counts[k] : D.total)));
-    b.type = 'button'; b.setAttribute('aria-pressed', String(only === k)); b.onclick = () => { only = only === k ? '' : k; keys(); map(); groups(); reelNew(); }; return b;
+    b.type = 'button'; b.setAttribute('aria-pressed', String(only === k)); b.onclick = () => { only = only === k ? '' : k; keys(); groups(); reelNew(); }; return b;
   }));
-}
-function map() {
-  const L = D.land, W = L.x1 - L.x0, H = L.y1 - L.y0, i = el('img'); i.src = url(L.file); i.alt = 'The land from above, north is up'; i.width = L.w; i.height = L.h;
-  const px = (x, y) => [(x - L.x0) / W * 100, (y - L.y0) / H * 100], NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), add = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); svg.append(e); };
-  svg.setAttribute('viewBox', `${L.x0} ${L.y0} ${W} ${H}`); svg.setAttribute('aria-hidden', 'true');
-  const f = L.frame; add('rect', { x: f[0], y: f[1], width: f[2] - f[0], height: f[3] - f[1], fill: 'none', stroke: 'var(--game)', 'stroke-width': 9 });
-  const land = D.places.filter(p => p.group === 'land' && p.at), names = land.map(p => {
-    const at = LABEL[p.key] || p.at, [x, y] = px(...at), b = el('button', 's-' + p.state, p.en, el('small', '', p.zh)), far = f[0] <= p.at[0] && p.at[0] <= f[2] && f[1] <= p.at[1] && p.at[1] <= f[3];
-    if (LABEL[p.key] && far) { add('line', { x1: at[0], y1: at[1], x2: p.at[0], y2: p.at[1], stroke: `var(--${p.state})`, 'stroke-width': 7 }); add('circle', { cx: p.at[0], cy: p.at[1], r: 18, fill: `var(--${p.state})`, stroke: '#0c1012', 'stroke-width': 6 }); }
-    b.type = 'button'; b.style.left = x + '%'; b.style.top = y + '%'; b.style.opacity = shown(p) ? 1 : .35; b.setAttribute('aria-pressed', String(p.key === chosen)); b.onclick = () => { chosen = p.key; map.mark(); spot(); $('spot').scrollIntoView({ block: 'nearest' }); }; b.dataset.key = p.key; return b;
-  });
-  $('map').replaceChildren(i, svg, ...names); map.mark = () => names.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.key === chosen)));
-}
-function spot() {
-  const p = by[chosen], a = allPics(p); $('spot').replaceChildren(a.length ? shot(p, a[0], a.length) : el('div'), el('div', 'place', title(p), tags(p), el('p', '', p.about), facts(p)));
 }
 function pairs() {
   const all = D.places.flatMap(p => p.pairs.map(x => [p, x])).sort((a, b) => (b[0].group === 'water') - (a[0].group === 'water')); $('pairs-box').hidden = !all.length;
@@ -383,7 +552,7 @@ function pairs() {
   }));
 }
 function lists() {
-  const link = x => { const a = el('a', '', x.name); a.href = '#' + x.key; a.onclick = () => { if (only) { only = ''; keys(); map(); groups(); reelNew(); } }; return a; };
+  const link = x => { const a = el('a', '', x.name); a.href = '#' + x.key; a.onclick = () => { if (only) { only = ''; keys(); groups(); reelNew(); } }; return a; };
   $('strong').replaceChildren(...D.strong.map(x => el('li', '', link(x), el('span', 'why', x.why), tag(by[x.key].anew && x.state === 'new' ? 'new' : by[x.key].state))));
   $('weak').replaceChildren(...D.weak.map(x => el('li', '', link(x), el('span', 'why', x.why))));
   $('next').replaceChildren(...D.next.map(x => el('li', '', x)));
@@ -409,7 +578,7 @@ function show(n) {
   $('big-count').textContent = (at + 1) + ' of ' + reel.length; $('big-name').textContent = p.name; $('big-text').textContent = p.text; $('big-state').replaceChildren(tag(p.state));
 }
 function look(key, file) {
-  let n = reel.findIndex(p => p.key === key && p.file === file); if (n < 0) { only = ''; keys(); map(); groups(); reelNew(); n = Math.max(0, reel.findIndex(p => p.key === key && p.file === file)); }
+  let n = reel.findIndex(p => p.key === key && p.file === file); if (n < 0) { only = ''; keys(); groups(); reelNew(); n = Math.max(0, reel.findIndex(p => p.key === key && p.file === file)); }
   show(n); if (!big.open) { big.showModal(); history.pushState({ big: 1 }, ''); }
 }
 function step(d) {
@@ -450,9 +619,8 @@ fetch('pages/places.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw E
   D = d; for (const p of D.places) by[p.key] = p; const c = D.counts;
   $('lead').textContent = `${D.total} places in ten groups. ${c.game} stand in the game, ${c.test} only in a test copy, ${c.plan} are plans, ${c.idea} is an idea.${c.new ? ` ${c.new} of those in the game are being made anew.` : ''}`;
   $('bar').replaceChildren(...['game', 'test', 'plan', 'idea'].filter(k => c[k]).map(k => { const i = el('i', 's-' + k); i.style.flex = c[k]; return i; })); $('bar').setAttribute('aria-label', $('lead').textContent);
-  keys(); map(); spot(); lists(); pairs(); groups(); reelNew();
+  keys(); lists(); pairs(); groups(); reelNew();
   $('foot').textContent = `States are read from the game's own files. Page made ${D.made_at}. Pictures marked "test copy" show places that you cannot visit yet.`;
-  const box = $('mapbox'), L = D.land; box.scrollLeft = (600 - L.x0) / (L.x1 - L.x0) * box.scrollWidth - box.clientWidth / 2;
   if (location.hash.length > 1) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
 }).catch(e => { $('fail').hidden = false; $('fail').textContent = 'The list of places could not be read (' + e.message + '). Load the page again in a moment.'; });
 </script>
