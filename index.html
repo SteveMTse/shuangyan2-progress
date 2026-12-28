@@ -513,7 +513,7 @@ function draw(d) {
     }));
   }
   if (d.mode) who(d.mode, d.now, d.live);
-  if (d.mode) lm_(d.mode.model || {}, d.now);
+  if (d.mode) lm_(d.mode.model || {}, d.now, ((d.jobs || {}).jobs || []).filter(j => /^local model: /.test(j.name) && j.state === 'running' && !/^local model: hands in/.test(j.name)));
   if (d.checked) $('checked').textContent = 'Texts and times checked ' + ago(d.now, d.checked);
   if (fresh('news', [d.news, Math.floor(d.now / 60)])) $('news').replaceChildren(...d.news.slice(0, 8).map(n => { const li = el('li'); li.append(el('span', '', n[1]), el('span', 'ago', ago(d.now, n[0]))); return li; }));
   if (fresh('events', [d.events, Math.floor(d.now / 60)])) $('events').replaceChildren(...d.events.slice(0, 5).map(e => { const li = el('li'); li.append(el('span', '', e[2]), el('span', 'ago', ago(d.now, e[0])), el('span', 'who', e[1])); return li; }));
@@ -725,7 +725,7 @@ const many = n => n.toLocaleString('en-US');
 const GOODS = { cartridge: 'pistol cartridge', riflecartridge: 'rifle cartridge', shotshell: 'shotgun shell', longshell: 'long shell', ball: 'lead ball', gall: 'snake gall', sting: 'scorpion sting' };
 const plainName = n => n.replace(/^Model: good (\S+)/, (_, k) => 'Model of a good: ' + (GOODS[k] || k)), plainState = s => s.replace(/^gave up/, 'Given up, Claude decides what next');
 let allTasks = false;
-function lm_(m, now) { }
+function lm_(m, now, J = []) { }
 function macs(M, now) { }
 function bars() { }
 $('lm_-all').onclick = () => { allTasks = !allTasks; seen['lm_-tasks'] = ''; renew(); };
@@ -748,7 +748,7 @@ async function renew() {
 }
 function say() {
   const s = Math.round((Date.now() - last) / 1000), off = $('live').classList.contains('off');
-  $('live').lastElementChild.textContent = off ? 'The page could not load its data' : !last ? 'Loading…' : 'State of 28 December 2026, 13:59';
+  $('live').lastElementChild.textContent = off ? 'The page could not load its data' : !last ? 'Loading…' : 'State of 28 December 2026, 14:20';
 }
 renew(); readQuests();
 
