@@ -364,7 +364,7 @@ function map() {
   const px = (x, y) => [(x - L.x0) / W * 100, (y - L.y0) / H * 100], NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), add = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); svg.append(e); };
   svg.setAttribute('viewBox', `${L.x0} ${L.y0} ${W} ${H}`); svg.setAttribute('aria-hidden', 'true');
   const f = L.frame; add('rect', { x: f[0], y: f[1], width: f[2] - f[0], height: f[3] - f[1], fill: 'none', stroke: 'var(--game)', 'stroke-width': 9 });
-  const land = D.places.filter(p => p.group === 'land'), names = land.map(p => {
+  const land = D.places.filter(p => p.group === 'land' && p.at), names = land.map(p => {
     const at = LABEL[p.key] || p.at, [x, y] = px(...at), b = el('button', 's-' + p.state, p.en, el('small', '', p.zh)), far = f[0] <= p.at[0] && p.at[0] <= f[2] && f[1] <= p.at[1] && p.at[1] <= f[3];
     if (LABEL[p.key] && far) { add('line', { x1: at[0], y1: at[1], x2: p.at[0], y2: p.at[1], stroke: `var(--${p.state})`, 'stroke-width': 7 }); add('circle', { cx: p.at[0], cy: p.at[1], r: 18, fill: `var(--${p.state})`, stroke: '#0c1012', 'stroke-width': 6 }); }
     b.type = 'button'; b.style.left = x + '%'; b.style.top = y + '%'; b.style.opacity = shown(p) ? 1 : .35; b.setAttribute('aria-pressed', String(p.key === chosen)); b.onclick = () => { chosen = p.key; map.mark(); spot(); $('spot').scrollIntoView({ block: 'nearest' }); }; b.dataset.key = p.key; return b;
