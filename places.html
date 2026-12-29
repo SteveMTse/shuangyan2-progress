@@ -313,8 +313,8 @@ if (location.hash === '#harvest') setTimeout(async () => {
 (() => {
 const $ = id => document.getElementById(id), box = $('wm'), cv = $('wm-c'), g = cv.getContext('2d'), zh = () => document.documentElement.lang.startsWith('zh') ? 1 : 0, t = (e, z) => zh() ? z : e, nm = n => n[zh()] || n[0] || n[1] || '';
 const mk = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter(k => k !== null && k !== undefined && k !== '')); return e; };
-const KIND = { m: ['Missions', '任务', '#8b3fd0'], q: ['Quests', '委托', '#d98a00'], w: ['Workshops and factories', '作坊和工厂', '#7a5a3c'], s: ['Shops and banks', '店铺和钱庄', '#1c8a57'], z: ['Puzzles', '谜题', '#1f6fc9'], o: ['Way stones', '传送石', '#0e8f9c'], c: ['Camps of enemies', '敌人营地', '#c2362b'], l: ['Sights, caves, areas', '景点、山洞、地段', '#4d5a62'] };
-const ORDER = ['m', 'q', 'w', 's', 'z', 'o', 'c', 'l'], STATE = { g: ['In the game', '在游戏里'], t: ['In a test copy', '在测试副本里'], w: ['Planned or written', '计划中或已写好'] };
+const KIND = { m: ['Missions', '任务', '#8b3fd0'], q: ['Quests', '委托', '#d98a00'], w: ['Workshops and factories', '作坊和工厂', '#7a5a3c'], s: ['Shops and banks', '店铺和钱庄', '#1c8a57'], z: ['Puzzles', '谜题', '#1f6fc9'], o: ['Way stones', '传送石', '#0e8f9c'], h: ['Bridges', '桥', '#9a4d1f'], c: ['Camps of enemies', '敌人营地', '#c2362b'], l: ['Sights, caves, areas', '景点、山洞、地段', '#4d5a62'] };
+const ORDER = ['m', 'q', 'w', 's', 'z', 'o', 'h', 'c', 'l'], STATE = { g: ['In the game', '在游戏里'], t: ['In a test copy', '在测试副本里'], w: ['Planned or written', '计划中或已写好'] };
 let M, v = { x: 500, y: 0, z: .3 }, W = 0, H = 0, R = 1, dirty = false, shown = { b: true, n: true }, states = { g: true, t: true, w: true }, sort = '', pick = null, spots = [], tiles = new Map(), quests, tales, anim = 0, ZMIN = .02;
 const ZMAX = 14, css = () => getComputedStyle(document.body).fontFamily;
 for (const k of ORDER) shown[k] = true;
@@ -337,6 +337,9 @@ function ground() {
     }
   }
   if (v.z > .12 && shown.b) { g.fillStyle = '#dccba4'; const e = 9; for (let i = M.pad[0]; i < M.pad[1]; i++) { const b = M.b[i], q = Math.max(b[2], b[3]) / 2 + e; if (states[b[6]]) g.fillRect(sx(b[0] - q), sy(b[1] - q), 2 * q * v.z, 2 * q * v.z); } }
+}
+function bridges() {   // each bridge is drawn where it stands, bank to bank; dashed = planned
+  if (!shown.h) return; for (const p of M.p) if (p.ln && states[p.s]) { const [a, b, c, d, w] = p.ln, put = (col, wide) => { g.beginPath(); g.moveTo(sx(a), sy(b)); g.lineTo(sx(c), sy(d)); g.strokeStyle = col; g.lineWidth = wide; g.stroke(); }, wide = Math.max(3, w * v.z); g.save(); put('rgba(255,250,235,.9)', wide + 3); if (p.s === 'w') g.setLineDash([8, 5]); put('#9a4d1f', wide); g.restore(); }
 }
 const ROOF = ['#b3744c', '#c99a3a', '#8d5aa8', '#8a7a66'], ROOF2 = ['#8a5234', '#9c7424', '#6b4283', '#6a5c4b'];
 function houses() {
@@ -365,6 +368,7 @@ function sign(G, k, x, y, r, s, ex, no) {   // one mark: colour and sign for the
   else if (k === 'w') { h.beginPath(); h.moveTo(x - r * .6, y + r * .55); h.lineTo(x - r * .6, y - r * .1); h.lineTo(x - r * .1, y + r * .15); h.lineTo(x - r * .1, y - r * .1); h.lineTo(x + r * .25, y + r * .15); h.lineTo(x + r * .3, y - r * .6); h.lineTo(x + r * .6, y - r * .6); h.lineTo(x + r * .6, y + r * .55); h.closePath(); h.fill(); }
   else if (k === 'c') { h.beginPath(); h.moveTo(x - r * .45, y - r * .45); h.lineTo(x + r * .45, y + r * .45); h.moveTo(x + r * .45, y - r * .45); h.lineTo(x - r * .45, y + r * .45); h.stroke(); }
   else if (k === 'l') { h.beginPath(); h.arc(x, y, r * .35, 0, 7); h.fill(); }
+  else if (k === 'h') { h.beginPath(); h.moveTo(x - r * .62, y - r * .12); h.quadraticCurveTo(x, y - r * .62, x + r * .62, y - r * .12); h.moveTo(x - r * .62, y + r * .42); h.quadraticCurveTo(x, y - r * .3, x + r * .62, y + r * .42); h.stroke(); }
   h.restore();
 }
 const okay = p => shown[p.t] && states[p.s] && (p.t !== 'q' || !sort || p.y2 === sort);
@@ -402,7 +406,7 @@ function words(extra) {
   if (v.z > 7) for (const s of spots) if (s.p && s.p.t !== 'l') say(nm(s.p.n), s.x, s.y + 22, `500 13px ${font}`, '#201710', 'rgba(255,248,230,.9)');
 }
 function draw() {
-  dirty = false; if (!M || !W) return; g.setTransform(R, 0, 0, R, 0, 0); g.imageSmoothingQuality = 'high'; g.fillStyle = '#26485f'; g.fillRect(0, 0, W, H); font = css(); ground(); const e = houses(); route(); marks(); words(e);
+  dirty = false; if (!M || !W) return; g.setTransform(R, 0, 0, R, 0, 0); g.imageSmoothingQuality = 'high'; g.fillStyle = '#26485f'; g.fillRect(0, 0, W, H); font = css(); ground(); const e = houses(); bridges(); route(); marks(); words(e);
   let m = 100 / v.z; const p = 10 ** Math.floor(Math.log10(m)), q = m / p >= 5 ? 5 : m / p >= 2 ? 2 : 1; m = q * p; $('wm-scale').firstChild.style.width = m * v.z + 'px'; $('wm-scale').lastChild.textContent = m >= 1000 ? m / 1000 + t(' km', ' 公里') : m + t(' m', ' 米');
 }
 function size() { const r = box.getBoundingClientRect(); if (!r.width) return; const first = !W; W = r.width; H = r.height; R = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * R); cv.height = Math.round(H * R); ZMIN = Math.min(W / 15800, H / 16800); if (first && M) start(); redraw(); }
