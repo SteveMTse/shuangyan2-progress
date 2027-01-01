@@ -247,7 +247,7 @@ if (location.hash === '#harvest') setTimeout(async () => {
 <dialog id="one" aria-labelledby="oname"><button id="x" aria-label="Close">×</button><div id="ob"></div></dialog>
 <script>
 const $ = i => document.getElementById(i), h = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-const STATE = {game: 'In the game', test: 'Playable in the test copy', build: 'Being built', plan: 'Designed'};
+const STATE = {game: 'In the game', get test() { return 'In trial version ' + ((D && D.trial) || ''); }, build: 'Being built', plan: 'Designed'};
 const fact = (k, v) => v ? `<div><dt>${k}</dt><dd>${h(v)}</dd></div>` : '', file = s => s.replace(/^\//, '');
 const short = (t, n) => { t = String(t || ''); if (t.length <= n) return t; const c = t.slice(0, n), e = c.lastIndexOf('. '); return e > 30 ? c.slice(0, e + 1) : c.slice(0, c.lastIndexOf(' ')) + '…'; };
 let D = null, raw = '', show = 'all', word = '';
@@ -279,7 +279,7 @@ const one = $('one');
 function open_(n, back) {
   const p = D.puzzles.find(p => p.n === +n); if (!p) return;
   $('ob').innerHTML = `<h2 id="oname">${p.n}. ${h(p.en)}<span lang="zh">${h(p.zh)}</span></h2><p>${h(p.line)}</p><span class="tag s-${p.state}"><span class="dot"></span>${STATE[p.state] || h(p.state)}</span>
-    ${p.now ? `<p class="note" style="margin-top:6px">${h(p.now)}</p>` : ''}${p.later ? '<p class="note" style="margin-top:6px">Needs jumping, rope and wind. They are in the game since version C, so it can be built now.</p>' : ''}
+    ${p.now ? `<p class="note" style="margin-top:6px">${h(p.now)}</p>` : ''}${p.later && p.state !== 'game' && p.state !== 'test' ? '<p class="note" style="margin-top:6px">Needs jumping, rope and wind. They are in the game since version C, so it can be built now.</p>' : ''}
     ${p.plan ? `<div class="plan" tabindex="0">${p.plan}</div><div class="legend note"><span><span class="dot" style="--c:var(--p-now)"></span>what matters now</span><span><span class="dot" style="--c:var(--p-use)"></span>what can be used, and people</span><span><span class="dot" style="--c:var(--p-man)"></span>the hero</span></div>` : ''}
     ${(p.pics || []).length ? `<div class="pics">${p.pics.map(q => `<figure><a href="${h(file(q.src))}"><img loading="lazy" src="${h(file(q.src))}" alt="${h(q.words)}"></a><figcaption>${h(q.words)}</figcaption></figure>`).join('')}</div>` : ''}
     <dl class="facts">${fact('Place', p.place)}${fact('Why he does it', p.who)}${fact('Takes', p.long)}${fact('Reward', p.reward)}</dl>
