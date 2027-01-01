@@ -209,8 +209,11 @@ use(lang);
 if (location.hash === '#harvest') setTimeout(async () => {
   const wait = ms => new Promise(r => setTimeout(r, ms));
   if (PAGE !== 'index') {
-    document.querySelectorAll('details').forEach(d => d.open = true); let done = 0;
-    for (const b of [...document.querySelectorAll('main button, main [role=button], main summary')]) { if (done > (PAGE === 'stories' ? 45 : 260)) break; if (!b.isConnected || b.closest('#lang')) continue; done++; try { b.click(); await wait(25); document.querySelectorAll('details').forEach(d => d.open = true); for (const d of document.querySelectorAll('dialog[open]')) { await wait(40); d.close(); } } catch {} }
+    // windows first, filters last: a filter builds the list anew, and the buttons picked up before it are gone (1 Jan 2027: no window of the puzzles page was ever opened)
+    const open = () => document.querySelectorAll('details').forEach(d => d.open = true), pick = () => [...document.querySelectorAll('main button, main [role=button], main summary')].filter(b => !b.closest('#lang')), filter = b => b.hasAttribute('aria-pressed') || b.hasAttribute('aria-selected');
+    const press = async b => { if (!b.isConnected) return; try { b.click(); await wait(25); open(); for (const d of document.querySelectorAll('dialog[open]')) { await wait(40); d.close(); } } catch {} };
+    open(); const all = pick(); for (const b of all.filter(b => !filter(b)).slice(0, PAGE === 'stories' ? 45 : 260)) await press(b);
+    for (const b of all.filter(filter).slice(0, 40)) { await press(b); for (const c of pick().filter(b => !filter(b)).slice(0, 4)) await press(c); }
   }
   await wait(500); const p = document.createElement('pre'); p.id = 'harvested'; p.dataset.nolang = ''; p.textContent = JSON.stringify([...missing]); document.body.append(p);
 }, 4000);
